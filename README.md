@@ -2,7 +2,7 @@
 
 Code, data and logs for the paper *From Benchmarks to Real Databases: Cross-Dialect and Cross-Domain Generalization of a Small Text-to-SQL Model*.
 
-Everything was run on a single laptop (NVIDIA RTX 5070 Ti, 12 GB) with Qwen2.5-Coder-1.5B-Instruct. LoRA adapters are on Hugging Face: see the link in the paper's Reproducibility section.
+Everything was run on a single laptop (NVIDIA RTX 5070 Ti, 12 GB) with Qwen2.5-Coder-1.5B-Instruct. LoRA adapters (ten, ~74 MB each): https://huggingface.co/ayeshmaffi/entsql-adapters
 
 ## What is here
 
