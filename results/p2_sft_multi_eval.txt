@@ -1,0 +1,195 @@
+
+preds/p2/sft_multi_ent_sqlite.jsonl: n=400 dialect=sqlite  EX = 27.0%  (108/400)  non-executing = 63  [4s]
+  by difficulty/type:
+    date          20.0%  (6/30)
+    groupby       32.0%  (16/50)
+    having         8.0%  (2/25)
+    join2         31.7%  (19/60)
+    join3         10.0%  (5/50)
+    negation      26.7%  (8/30)
+    nested        10.0%  (4/40)
+    percent       36.0%  (9/25)
+    simple        74.0%  (37/50)
+    topn           5.0%  (2/40)
+  by database:
+    banking                       23.8%  (19/80)  errors 9
+    ecommerce                     36.2%  (29/80)  errors 11
+    hospital                      23.8%  (19/80)  errors 12
+    manufacturing                 25.0%  (20/80)  errors 16
+    university                    26.2%  (21/80)  errors 15
+
+preds/p2/sft_multi_ent_mysql.jsonl: n=392 dialect=mysql  EX = 24.0%  (94/392)  non-executing = 55  [70s]
+  by difficulty/type:
+    date          28.6%  (8/28)
+    groupby       20.0%  (10/50)
+    having         4.0%  (1/25)
+    join2         21.7%  (13/60)
+    join3         14.3%  (7/49)
+    negation      26.7%  (8/30)
+    nested        12.5%  (5/40)
+    percent       20.0%  (5/25)
+    simple        72.0%  (36/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                       19.0%  (15/79)  errors 6
+    ecommerce                     28.8%  (23/80)  errors 12
+    hospital                      25.6%  (20/78)  errors 7
+    manufacturing                 22.1%  (17/77)  errors 17
+    university                    24.4%  (19/78)  errors 13
+
+preds/p2/sft_multi_ent_postgres.jsonl: n=380 dialect=postgres  EX = 23.7%  (90/380)  non-executing = 79  [33s]
+  by difficulty/type:
+    date           0.0%  (0/21)
+    groupby       25.5%  (12/47)
+    having         8.0%  (2/25)
+    join2         21.7%  (13/60)
+    join3         12.5%  (6/48)
+    negation      30.0%  (9/30)
+    nested        10.0%  (4/40)
+    percent       29.2%  (7/24)
+    simple        72.0%  (36/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                       22.1%  (17/77)  errors 11
+    ecommerce                     25.3%  (19/75)  errors 16
+    hospital                      26.7%  (20/75)  errors 13
+    manufacturing                 22.1%  (17/77)  errors 18
+    university                    22.4%  (17/76)  errors 21
+
+preds/p2/sft_multi_spider_sqlite.jsonl: n=1034 dialect=sqlite  EX = 76.8%  (794/1034)  non-executing = 48  [4s]
+  by difficulty/type:
+    easy          89.1%  (221/248)
+    extra         59.6%  (99/166)
+    hard          71.3%  (124/174)
+    medium        78.5%  (350/446)
+  by database:
+    battle_death                  68.8%  (11/16)  errors 0
+    car_1                         60.9%  (56/92)  errors 12
+    concert_singer                91.1%  (41/45)  errors 0
+    course_teach                  93.3%  (28/30)  errors 0
+    cre_Doc_Template_Mgt          86.9%  (73/84)  errors 3
+    dog_kennels                   69.5%  (57/82)  errors 4
+    employee_hire_evaluation      97.4%  (37/38)  errors 0
+    flight_2                      88.8%  (71/80)  errors 0
+    museum_visit                  94.4%  (17/18)  errors 0
+    network_1                     89.3%  (50/56)  errors 0
+    orchestra                     85.0%  (34/40)  errors 4
+    pets_1                        61.9%  (26/42)  errors 9
+    poker_player                 100.0%  (40/40)  errors 0
+    real_estate_properties        75.0%  (3/4)  errors 0
+    singer                        86.7%  (26/30)  errors 1
+    student_transcripts_tracking  74.4%  (58/78)  errors 4
+    tvshow                        88.7%  (55/62)  errors 2
+    voter_1                       93.3%  (14/15)  errors 0
+    world_1                       49.2%  (59/120)  errors 3
+    wta_1                         61.3%  (38/62)  errors 6
+
+preds/p2/sft_multi_spider_mysql.jsonl: n=981 dialect=mysql  EX = 76.0%  (746/981)  non-executing = 41  [5s]
+  by difficulty/type:
+    easy          88.4%  (214/242)
+    extra         59.7%  (86/144)
+    hard          70.6%  (113/160)
+    medium        76.6%  (333/435)
+  by database:
+    battle_death                  62.5%  (10/16)  errors 0
+    car_1                         54.2%  (39/72)  errors 8
+    concert_singer                92.9%  (39/42)  errors 1
+    course_teach                  89.3%  (25/28)  errors 0
+    cre_Doc_Template_Mgt          87.5%  (70/80)  errors 4
+    dog_kennels                   64.6%  (53/82)  errors 7
+    employee_hire_evaluation      97.4%  (37/38)  errors 1
+    flight_2                      92.1%  (70/76)  errors 0
+    museum_visit                  94.4%  (17/18)  errors 0
+    network_1                     75.0%  (39/52)  errors 1
+    orchestra                     95.0%  (38/40)  errors 0
+    pets_1                        78.6%  (33/42)  errors 3
+    poker_player                  95.0%  (38/40)  errors 0
+    real_estate_properties        50.0%  (2/4)  errors 0
+    singer                        90.0%  (27/30)  errors 0
+    student_transcripts_tracking  69.4%  (50/72)  errors 6
+    tvshow                        77.4%  (48/62)  errors 7
+    voter_1                       80.0%  (12/15)  errors 2
+    world_1                       53.4%  (62/116)  errors 0
+    wta_1                         66.1%  (37/56)  errors 1
+
+preds/p2/sft_multi_spider_postgres.jsonl: n=979 dialect=postgres  EX = 75.7%  (741/979)  non-executing = 57  [1s]
+  by difficulty/type:
+    easy          89.6%  (215/240)
+    extra         59.9%  (85/142)
+    hard          70.0%  (112/160)
+    medium        75.3%  (329/437)
+  by database:
+    battle_death                  66.7%  (10/15)  errors 0
+    car_1                         63.9%  (46/72)  errors 13
+    concert_singer                81.0%  (34/42)  errors 1
+    course_teach                  89.3%  (25/28)  errors 0
+    cre_Doc_Template_Mgt          86.2%  (69/80)  errors 4
+    dog_kennels                   63.8%  (51/80)  errors 9
+    employee_hire_evaluation     100.0%  (38/38)  errors 0
+    flight_2                      90.8%  (69/76)  errors 1
+    museum_visit                  94.4%  (17/18)  errors 0
+    network_1                     70.4%  (38/54)  errors 3
+    orchestra                     94.7%  (36/38)  errors 0
+    pets_1                        73.8%  (31/42)  errors 6
+    poker_player                  95.0%  (38/40)  errors 0
+    real_estate_properties        75.0%  (3/4)  errors 0
+    singer                        90.0%  (27/30)  errors 0
+    student_transcripts_tracking  72.2%  (52/72)  errors 5
+    tvshow                        75.8%  (47/62)  errors 8
+    voter_1                       78.6%  (11/14)  errors 2
+    world_1                       56.0%  (65/116)  errors 0
+    wta_1                         58.6%  (34/58)  errors 5
+
+preds/p2/sft_multi_bird_sqlite.jsonl: n=1534 dialect=sqlite  EX = 39.2%  (601/1534)  non-executing = 249  [96s]
+  by difficulty/type:
+    challenging   22.8%  (33/145)
+    moderate      29.7%  (138/464)
+    simple        46.5%  (430/925)
+  by database:
+    california_schools            23.6%  (21/89)  errors 30
+    card_games                    25.1%  (48/191)  errors 17
+    codebase_community            55.4%  (103/186)  errors 18
+    debit_card_specializing       39.1%  (25/64)  errors 7
+    european_football_2           41.9%  (54/129)  errors 17
+    financial                     29.2%  (31/106)  errors 25
+    formula_1                     30.5%  (53/174)  errors 22
+    student_club                  58.2%  (92/158)  errors 17
+    superhero                     57.4%  (74/129)  errors 26
+    thrombosis_prediction         31.3%  (51/163)  errors 33
+    toxicology                    33.8%  (49/145)  errors 37
+
+preds/p2/sft_multi_bird_mysql.jsonl: n=1456 dialect=mysql  EX = 38.8%  (565/1456)  non-executing = 237  [201s]
+  by difficulty/type:
+    challenging   25.0%  (34/136)
+    moderate      31.3%  (136/435)
+    simple        44.6%  (395/885)
+  by database:
+    california_schools            31.9%  (23/72)  errors 18
+    card_games                    18.5%  (34/184)  errors 30
+    codebase_community            50.0%  (90/180)  errors 14
+    debit_card_specializing       33.3%  (21/63)  errors 13
+    european_football_2           42.4%  (50/118)  errors 28
+    financial                     29.4%  (30/102)  errors 29
+    formula_1                     26.3%  (44/167)  errors 30
+    student_club                  59.7%  (92/154)  errors 16
+    superhero                     68.5%  (87/127)  errors 23
+    thrombosis_prediction         31.8%  (47/148)  errors 32
+    toxicology                    33.3%  (47/141)  errors 4
+
+preds/p2/sft_multi_bird_postgres.jsonl: n=1423 dialect=postgres  EX = 38.7%  (550/1423)  non-executing = 326  [15s]
+  by difficulty/type:
+    challenging   22.1%  (27/122)
+    moderate      31.1%  (132/425)
+    simple        44.6%  (391/876)
+  by database:
+    california_schools            25.4%  (18/71)  errors 21
+    card_games                    15.9%  (28/176)  errors 67
+    codebase_community            48.3%  (86/178)  errors 21
+    debit_card_specializing       34.4%  (21/61)  errors 26
+    european_football_2           42.7%  (50/117)  errors 32
+    financial                     33.3%  (34/102)  errors 33
+    formula_1                     26.5%  (43/162)  errors 38
+    student_club                  58.6%  (92/157)  errors 20
+    superhero                     69.5%  (89/128)  errors 25
+    thrombosis_prediction         34.6%  (45/130)  errors 30
+    toxicology                    31.2%  (44/141)  errors 13

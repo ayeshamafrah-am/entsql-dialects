@@ -1,0 +1,100 @@
+{
+ "bird_mysql": {
+  "wrong result": 527,
+  "syntax": 77,
+  "unknown column": 299,
+  "correct": 436,
+  "group-by rule": 26,
+  "other error": 6,
+  "unknown table": 16,
+  "dialect function/operator": 61,
+  "type mismatch": 4,
+  "subquery rows": 3,
+  "ambiguous column": 1
+ },
+ "bird_postgres": {
+  "syntax": 118,
+  "unknown column": 327,
+  "correct": 402,
+  "type mismatch": 7,
+  "wrong result": 453,
+  "other error": 13,
+  "dialect function/operator": 61,
+  "unknown table": 14,
+  "group-by rule": 26,
+  "timeout": 1,
+  "subquery rows": 1
+ },
+ "bird_sqlite": {
+  "wrong result": 662,
+  "unknown column": 287,
+  "correct": 544,
+  "syntax": 14,
+  "unknown table": 15,
+  "gold error": 3,
+  "dialect function/operator": 5,
+  "group-by rule": 1,
+  "other error": 2,
+  "ambiguous column": 1
+ },
+ "ent_mysql": {
+  "correct": 94,
+  "wrong result": 194,
+  "unknown column": 70,
+  "group-by rule": 15,
+  "other error": 7,
+  "dialect function/operator": 2,
+  "unknown table": 7,
+  "subquery rows": 3
+ },
+ "ent_postgres": {
+  "correct": 76,
+  "wrong result": 183,
+  "unknown column": 71,
+  "group-by rule": 12,
+  "dialect function/operator": 17,
+  "type mismatch": 11,
+  "other error": 5,
+  "unknown table": 3,
+  "subquery rows": 2
+ },
+ "ent_sqlite": {
+  "correct": 96,
+  "wrong result": 221,
+  "unknown column": 72,
+  "group-by rule": 4,
+  "dialect function/operator": 1,
+  "unknown table": 5,
+  "syntax": 1
+ },
+ "spider_mysql": {
+  "correct": 644,
+  "wrong result": 178,
+  "group-by rule": 89,
+  "unknown column": 58,
+  "other error": 1,
+  "unknown table": 6,
+  "subquery rows": 1,
+  "syntax": 3,
+  "ambiguous column": 1
+ },
+ "spider_postgres": {
+  "correct": 661,
+  "wrong result": 160,
+  "group-by rule": 89,
+  "unknown column": 62,
+  "type mismatch": 1,
+  "dialect function/operator": 1,
+  "unknown table": 3,
+  "other error": 2
+ },
+ "spider_sqlite": {
+  "correct": 771,
+  "wrong result": 203,
+  "unknown column": 55,
+  "group-by rule": 1,
+  "unknown table": 2,
+  "other error": 1,
+  "ambiguous column": 1
+ }
+}

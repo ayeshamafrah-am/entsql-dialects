@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/zs15_ent_postgres.jsonl",
+ "n": 380,
+ "correct": 85,
+ "ex": 22.37,
+ "errors": 121,
+ "by_difficulty": {
+  "simple": [
+   32,
+   50
+  ],
+  "groupby": [
+   23,
+   47
+  ],
+  "join2": [
+   7,
+   60
+  ],
+  "join3": [
+   5,
+   48
+  ],
+  "topn": [
+   1,
+   35
+  ],
+  "nested": [
+   5,
+   40
+  ],
+  "negation": [
+   0,
+   30
+  ],
+  "date": [
+   2,
+   21
+  ],
+  "percent": [
+   6,
+   24
+  ],
+  "having": [
+   4,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   18,
+   76,
+   29
+  ],
+  "hospital": [
+   20,
+   75,
+   19
+  ],
+  "ecommerce": [
+   17,
+   75,
+   25
+  ],
+  "banking": [
+   16,
+   77,
+   23
+  ],
+  "manufacturing": [
+   14,
+   77,
+   25
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/sft_multi_notag_ent_postgres.jsonl",
+ "n": 380,
+ "correct": 87,
+ "ex": 22.89,
+ "errors": 57,
+ "by_difficulty": {
+  "simple": [
+   36,
+   50
+  ],
+  "groupby": [
+   12,
+   47
+  ],
+  "join2": [
+   13,
+   60
+  ],
+  "join3": [
+   6,
+   48
+  ],
+  "topn": [
+   1,
+   35
+  ],
+  "nested": [
+   2,
+   40
+  ],
+  "negation": [
+   9,
+   30
+  ],
+  "date": [
+   1,
+   21
+  ],
+  "percent": [
+   4,
+   24
+  ],
+  "having": [
+   3,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   13,
+   76,
+   9
+  ],
+  "hospital": [
+   19,
+   75,
+   13
+  ],
+  "ecommerce": [
+   20,
+   75,
+   12
+  ],
+  "banking": [
+   16,
+   77,
+   10
+  ],
+  "manufacturing": [
+   19,
+   77,
+   13
+  ]
+ }
+}

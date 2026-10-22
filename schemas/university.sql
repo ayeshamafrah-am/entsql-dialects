@@ -1,0 +1,17 @@
+-- Domain 1: University administration.  Style: tbl_ prefix, CamelCase, status codes, audit columns.
+CREATE TABLE tbl_Campus (CampusID INTEGER PRIMARY KEY, CampusCode TEXT NOT NULL, CampusName TEXT, City TEXT, State TEXT, EstablishedYear INTEGER);
+CREATE TABLE tbl_Department (DeptID INTEGER PRIMARY KEY, DeptCode TEXT NOT NULL, DeptName TEXT, CampusID INTEGER REFERENCES tbl_Campus(CampusID), HeadFacultyID INTEGER, BudgetLakh REAL);
+CREATE TABLE tbl_Faculty (FacultyID INTEGER PRIMARY KEY, EmpCode TEXT NOT NULL, FullName TEXT, Gender TEXT, Designation TEXT, DeptID INTEGER REFERENCES tbl_Department(DeptID), JoinDate TEXT, Qualification TEXT, Email TEXT, Status TEXT DEFAULT 'A');
+CREATE TABLE tbl_Program (ProgramID INTEGER PRIMARY KEY, ProgramCode TEXT, ProgramName TEXT, Level TEXT, DurationYears INTEGER, DeptID INTEGER REFERENCES tbl_Department(DeptID), TotalCredits INTEGER, AnnualFeeINR REAL);
+CREATE TABLE tbl_Student (StudentID INTEGER PRIMARY KEY, RollNo TEXT NOT NULL, FullName TEXT, Gender TEXT, DOB TEXT, Category TEXT, State TEXT, ProgramID INTEGER REFERENCES tbl_Program(ProgramID), AdmissionYear INTEGER, CurrentSemester INTEGER, Status TEXT, HostelFlag INTEGER, Email TEXT, CreatedDt TEXT);
+CREATE TABLE tbl_Course (CourseID INTEGER PRIMARY KEY, CourseCode TEXT NOT NULL, CourseTitle TEXT, DeptID INTEGER REFERENCES tbl_Department(DeptID), Credits INTEGER, CourseType TEXT, Semester INTEGER);
+CREATE TABLE tbl_Section (SectionID INTEGER PRIMARY KEY, CourseID INTEGER REFERENCES tbl_Course(CourseID), AcademicYear TEXT, Term TEXT, FacultyID INTEGER REFERENCES tbl_Faculty(FacultyID), RoomNo TEXT, MaxSeats INTEGER);
+CREATE TABLE tbl_Enrollment (EnrollmentID INTEGER PRIMARY KEY, StudentID INTEGER REFERENCES tbl_Student(StudentID), SectionID INTEGER REFERENCES tbl_Section(SectionID), EnrollDate TEXT, Status TEXT, InternalMarks REAL, ExternalMarks REAL, TotalMarks REAL, Grade TEXT, GradePoint REAL);
+CREATE TABLE tbl_Attendance (AttendanceID INTEGER PRIMARY KEY, EnrollmentID INTEGER REFERENCES tbl_Enrollment(EnrollmentID), ClassDate TEXT, Present INTEGER);
+CREATE TABLE tbl_FeeStructure (FeeStructID INTEGER PRIMARY KEY, ProgramID INTEGER REFERENCES tbl_Program(ProgramID), AcademicYear TEXT, TuitionFee REAL, HostelFee REAL, ExamFee REAL, OtherFee REAL);
+CREATE TABLE tbl_FeePayment (PaymentID INTEGER PRIMARY KEY, StudentID INTEGER REFERENCES tbl_Student(StudentID), AcademicYear TEXT, Semester INTEGER, AmountDue REAL, AmountPaid REAL, PaymentDate TEXT, PaymentMode TEXT, ReceiptNo TEXT, LateFee REAL);
+CREATE TABLE tbl_Scholarship (ScholarshipID INTEGER PRIMARY KEY, SchemeName TEXT, SponsorType TEXT, AmountPerYear REAL, MinCGPA REAL);
+CREATE TABLE tbl_StudentScholarship (ID INTEGER PRIMARY KEY, StudentID INTEGER REFERENCES tbl_Student(StudentID), ScholarshipID INTEGER REFERENCES tbl_Scholarship(ScholarshipID), AcademicYear TEXT, AmountAwarded REAL, Status TEXT);
+CREATE TABLE tbl_Hostel (HostelID INTEGER PRIMARY KEY, HostelName TEXT, CampusID INTEGER REFERENCES tbl_Campus(CampusID), Gender TEXT, Capacity INTEGER, WardenFacultyID INTEGER REFERENCES tbl_Faculty(FacultyID));
+CREATE TABLE tbl_HostelAllocation (AllocID INTEGER PRIMARY KEY, StudentID INTEGER REFERENCES tbl_Student(StudentID), HostelID INTEGER REFERENCES tbl_Hostel(HostelID), RoomNo TEXT, FromDate TEXT, ToDate TEXT);
+CREATE TABLE tbl_Placement (PlacementID INTEGER PRIMARY KEY, StudentID INTEGER REFERENCES tbl_Student(StudentID), CompanyName TEXT, JobRole TEXT, PackageLPA REAL, OfferDate TEXT, Accepted INTEGER);

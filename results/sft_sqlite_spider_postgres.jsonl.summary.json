@@ -1,0 +1,127 @@
+{
+ "file": "preds/p2/sft_sqlite_spider_postgres.jsonl",
+ "n": 979,
+ "correct": 661,
+ "ex": 67.52,
+ "errors": 158,
+ "by_difficulty": {
+  "easy": [
+   211,
+   240
+  ],
+  "medium": [
+   287,
+   437
+  ],
+  "hard": [
+   113,
+   160
+  ],
+  "extra": [
+   50,
+   142
+  ]
+ },
+ "by_db": {
+  "concert_singer": [
+   30,
+   42,
+   8
+  ],
+  "pets_1": [
+   26,
+   42,
+   9
+  ],
+  "car_1": [
+   33,
+   72,
+   28
+  ],
+  "flight_2": [
+   65,
+   76,
+   5
+  ],
+  "employee_hire_evaluation": [
+   34,
+   38,
+   2
+  ],
+  "cre_Doc_Template_Mgt": [
+   60,
+   80,
+   12
+  ],
+  "course_teach": [
+   19,
+   28,
+   5
+  ],
+  "museum_visit": [
+   11,
+   18,
+   5
+  ],
+  "wta_1": [
+   42,
+   58,
+   5
+  ],
+  "battle_death": [
+   8,
+   15,
+   2
+  ],
+  "student_transcripts_tracking": [
+   36,
+   72,
+   21
+  ],
+  "tvshow": [
+   50,
+   62,
+   4
+  ],
+  "poker_player": [
+   39,
+   40,
+   0
+  ],
+  "voter_1": [
+   8,
+   14,
+   2
+  ],
+  "world_1": [
+   60,
+   116,
+   10
+  ],
+  "orchestra": [
+   32,
+   38,
+   2
+  ],
+  "network_1": [
+   29,
+   54,
+   16
+  ],
+  "dog_kennels": [
+   48,
+   80,
+   19
+  ],
+  "singer": [
+   28,
+   30,
+   2
+  ],
+  "real_estate_properties": [
+   3,
+   4,
+   1
+  ]
+ }
+}

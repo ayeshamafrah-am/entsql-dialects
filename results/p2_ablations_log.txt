@@ -1,0 +1,835 @@
+bird_mysql.jsonl 1456
+bird_postgres.jsonl 1423
+bird_sqlite.jsonl 1534
+ent_mysql.jsonl 392
+ent_postgres.jsonl 380
+ent_sqlite.jsonl 400
+spider_mysql.jsonl 981
+spider_postgres.jsonl 979
+spider_sqlite.jsonl 1034
+=== sft_multi_nohints ent / sqlite
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:52,  6.37it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:02, 136.36it/s]Loading weights:  17%|█▋        | 58/338 [00:00<00:01, 196.58it/s]Loading weights:  25%|██▌       | 85/338 [00:00<00:01, 218.31it/s]Loading weights:  36%|███▌      | 120/338 [00:00<00:00, 250.47it/s]Loading weights:  46%|████▌     | 156/338 [00:00<00:00, 279.72it/s]Loading weights:  55%|█████▍    | 185/338 [00:00<00:00, 277.85it/s]Loading weights:  64%|██████▍   | 217/338 [00:00<00:00, 284.21it/s]Loading weights:  75%|███████▍  | 252/338 [00:01<00:00, 290.73it/s]Loading weights:  84%|████████▍ | 285/338 [00:01<00:00, 299.23it/s]Loading weights:  93%|█████████▎| 316/338 [00:01<00:00, 286.86it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 263.84it/s]
+  50/400  62s
+  100/400  111s
+  150/400  170s
+  200/400  224s
+  250/400  275s
+  300/400  335s
+  350/400  385s
+  400/400  443s
+done 400 -> preds/p2/sft_multi_nohints_ent_sqlite.jsonl  (443s)
+
+preds/p2/sft_multi_nohints_ent_sqlite.jsonl: n=400 dialect=sqlite  EX = 16.2%  (65/400)  non-executing = 68  [3s]
+  by difficulty/type:
+    date          20.0%  (6/30)
+    groupby       30.0%  (15/50)
+    having         0.0%  (0/25)
+    join2         16.7%  (10/60)
+    join3          6.0%  (3/50)
+    negation      13.3%  (4/30)
+    nested         2.5%  (1/40)
+    percent       20.0%  (5/25)
+    simple        38.0%  (19/50)
+    topn           5.0%  (2/40)
+  by database:
+    banking                       17.5%  (14/80)  errors 8
+    ecommerce                     21.2%  (17/80)  errors 18
+    hospital                      11.2%  (9/80)  errors 15
+    manufacturing                 15.0%  (12/80)  errors 10
+    university                    16.2%  (13/80)  errors 17
+=== sft_multi_nohints ent / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:40,  8.37it/s]Loading weights:  17%|█▋        | 59/338 [00:00<00:00, 301.68it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 437.25it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 487.18it/s]Loading weights:  72%|███████▏  | 242/338 [00:00<00:00, 495.94it/s]Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 518.79it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 475.39it/s]
+  50/392  81s
+  100/392  153s
+  150/392  236s
+  200/392  318s
+  250/392  383s
+  300/392  465s
+  350/392  538s
+done 392 -> preds/p2/sft_multi_nohints_ent_mysql.jsonl  (608s)
+
+preds/p2/sft_multi_nohints_ent_mysql.jsonl: n=392 dialect=mysql  EX = 16.6%  (65/392)  non-executing = 43  [42s]
+  by difficulty/type:
+    date          32.1%  (9/28)
+    groupby       22.0%  (11/50)
+    having         0.0%  (0/25)
+    join2         15.0%  (9/60)
+    join3         16.3%  (8/49)
+    negation      13.3%  (4/30)
+    nested         2.5%  (1/40)
+    percent       12.0%  (3/25)
+    simple        38.0%  (19/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                        6.3%  (5/79)  errors 9
+    ecommerce                     18.8%  (15/80)  errors 10
+    hospital                      17.9%  (14/78)  errors 8
+    manufacturing                 19.5%  (15/77)  errors 8
+    university                    20.5%  (16/78)  errors 8
+=== sft_multi_nohints ent / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:37,  9.04it/s]Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 338.11it/s]Loading weights:  37%|███▋      | 124/338 [00:00<00:00, 454.25it/s]Loading weights:  54%|█████▍    | 184/338 [00:00<00:00, 506.28it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 534.06it/s]Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 556.82it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 502.23it/s]
+  50/380  87s
+  100/380  163s
+  150/380  246s
+  200/380  323s
+  250/380  393s
+  300/380  478s
+  350/380  555s
+done 380 -> preds/p2/sft_multi_nohints_ent_postgres.jsonl  (598s)
+
+preds/p2/sft_multi_nohints_ent_postgres.jsonl: n=380 dialect=postgres  EX = 15.3%  (58/380)  non-executing = 95  [3s]
+  by difficulty/type:
+    date           0.0%  (0/21)
+    groupby       29.8%  (14/47)
+    having         0.0%  (0/25)
+    join2         13.3%  (8/60)
+    join3         12.5%  (6/48)
+    negation      13.3%  (4/30)
+    nested         7.5%  (3/40)
+    percent       12.5%  (3/24)
+    simple        38.0%  (19/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                        6.5%  (5/77)  errors 17
+    ecommerce                     16.0%  (12/75)  errors 18
+    hospital                      17.3%  (13/75)  errors 21
+    manufacturing                 16.9%  (13/77)  errors 17
+    university                    19.7%  (15/76)  errors 22
+=== sft_multi_nohints spider / sqlite
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:00, 379.61it/s]Loading weights:  44%|████▍     | 148/338 [00:00<00:00, 761.73it/s]Loading weights:  79%|███████▊  | 266/338 [00:00<00:00, 929.95it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 905.57it/s]
+  50/1034  41s
+  100/1034  94s
+  150/1034  139s
+  200/1034  184s
+  250/1034  236s
+  300/1034  268s
+  350/1034  307s
+  400/1034  340s
+  450/1034  385s
+  500/1034  429s
+  550/1034  481s
+  600/1034  529s
+  650/1034  563s
+  700/1034  597s
+  750/1034  642s
+  800/1034  694s
+  850/1034  724s
+  900/1034  756s
+  950/1034  820s
+  1000/1034  857s
+done 1034 -> preds/p2/sft_multi_nohints_spider_sqlite.jsonl  (880s)
+
+preds/p2/sft_multi_nohints_spider_sqlite.jsonl: n=1034 dialect=sqlite  EX = 71.8%  (742/1034)  non-executing = 79  [4s]
+  by difficulty/type:
+    easy          86.7%  (215/248)
+    extra         53.0%  (88/166)
+    hard          64.9%  (113/174)
+    medium        73.1%  (326/446)
+  by database:
+    battle_death                  75.0%  (12/16)  errors 0
+    car_1                         44.6%  (41/92)  errors 26
+    concert_singer                82.2%  (37/45)  errors 2
+    course_teach                  83.3%  (25/30)  errors 0
+    cre_Doc_Template_Mgt          86.9%  (73/84)  errors 2
+    dog_kennels                   62.2%  (51/82)  errors 7
+    employee_hire_evaluation      92.1%  (35/38)  errors 2
+    flight_2                      87.5%  (70/80)  errors 0
+    museum_visit                  94.4%  (17/18)  errors 0
+    network_1                     82.1%  (46/56)  errors 0
+    orchestra                     85.0%  (34/40)  errors 5
+    pets_1                        52.4%  (22/42)  errors 11
+    poker_player                 100.0%  (40/40)  errors 0
+    real_estate_properties        50.0%  (2/4)  errors 1
+    singer                        86.7%  (26/30)  errors 1
+    student_transcripts_tracking  57.7%  (45/78)  errors 9
+    tvshow                        80.6%  (50/62)  errors 3
+    voter_1                       86.7%  (13/15)  errors 0
+    world_1                       54.2%  (65/120)  errors 2
+    wta_1                         61.3%  (38/62)  errors 8
+=== sft_multi_nohints spider / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 39/338 [00:00<00:00, 368.31it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 690.21it/s]Loading weights:  72%|███████▏  | 244/338 [00:00<00:00, 846.59it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 830.55it/s]
+  50/981  64s
+  100/981  143s
+  150/981  213s
+  200/981  269s
+  250/981  330s
+  300/981  376s
+  350/981  437s
+  400/981  489s
+  450/981  551s
+  500/981  620s
+  550/981  697s
+  600/981  747s
+  650/981  792s
+  700/981  853s
+  750/981  937s
+  800/981  983s
+  850/981  1037s
+  900/981  1126s
+  950/981  1170s
+done 981 -> preds/p2/sft_multi_nohints_spider_mysql.jsonl  (1201s)
+
+preds/p2/sft_multi_nohints_spider_mysql.jsonl: n=981 dialect=mysql  EX = 72.7%  (713/981)  non-executing = 48  [6s]
+  by difficulty/type:
+    easy          86.8%  (210/242)
+    extra         54.2%  (78/144)
+    hard          66.9%  (107/160)
+    medium        73.1%  (318/435)
+  by database:
+    battle_death                  50.0%  (8/16)  errors 0
+    car_1                         54.2%  (39/72)  errors 6
+    concert_singer                81.0%  (34/42)  errors 3
+    course_teach                  78.6%  (22/28)  errors 0
+    cre_Doc_Template_Mgt          87.5%  (70/80)  errors 3
+    dog_kennels                   64.6%  (53/82)  errors 5
+    employee_hire_evaluation      94.7%  (36/38)  errors 2
+    flight_2                      85.5%  (65/76)  errors 0
+    museum_visit                  94.4%  (17/18)  errors 0
+    network_1                     73.1%  (38/52)  errors 4
+    orchestra                     90.0%  (36/40)  errors 0
+    pets_1                        81.0%  (34/42)  errors 2
+    poker_player                  97.5%  (39/40)  errors 0
+    real_estate_properties        50.0%  (2/4)  errors 0
+    singer                        86.7%  (26/30)  errors 0
+    student_transcripts_tracking  62.5%  (45/72)  errors 10
+    tvshow                        79.0%  (49/62)  errors 6
+    voter_1                       73.3%  (11/15)  errors 2
+    world_1                       45.7%  (53/116)  errors 1
+    wta_1                         64.3%  (36/56)  errors 4
+=== sft_multi_nohints spider / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   1%|          | 4/338 [00:00<00:08, 38.11it/s]Loading weights:  20%|██        | 69/338 [00:00<00:00, 387.53it/s]Loading weights:  39%|███▉      | 131/338 [00:00<00:00, 485.71it/s]Loading weights:  59%|█████▉    | 201/338 [00:00<00:00, 567.94it/s]Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 600.05it/s]Loading weights:  97%|█████████▋| 329/338 [00:00<00:00, 600.26it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 548.24it/s]
+  50/979  59s
+  100/979  138s
+  150/979  207s
+  200/979  261s
+  250/979  322s
+  300/979  369s
+  350/979  431s
+  400/979  482s
+  450/979  542s
+  500/979  610s
+  550/979  690s
+  600/979  737s
+  650/979  783s
+  700/979  844s
+  750/979  929s
+  800/979  969s
+  850/979  1022s
+  900/979  1114s
+  950/979  1156s
+done 979 -> preds/p2/sft_multi_nohints_spider_postgres.jsonl  (1187s)
+
+preds/p2/sft_multi_nohints_spider_postgres.jsonl: n=979 dialect=postgres  EX = 71.1%  (696/979)  non-executing = 78  [1s]
+  by difficulty/type:
+    easy          85.0%  (204/240)
+    extra         55.6%  (79/142)
+    hard          66.2%  (106/160)
+    medium        70.3%  (307/437)
+  by database:
+    battle_death                  60.0%  (9/15)  errors 0
+    car_1                         51.4%  (37/72)  errors 15
+    concert_singer                81.0%  (34/42)  errors 1
+    course_teach                  78.6%  (22/28)  errors 0
+    cre_Doc_Template_Mgt          86.2%  (69/80)  errors 6
+    dog_kennels                   66.2%  (53/80)  errors 9
+    employee_hire_evaluation      94.7%  (36/38)  errors 2
+    flight_2                      85.5%  (65/76)  errors 1
+    museum_visit                  77.8%  (14/18)  errors 2
+    network_1                     68.5%  (37/54)  errors 5
+    orchestra                     92.1%  (35/38)  errors 1
+    pets_1                        76.2%  (32/42)  errors 3
+    poker_player                  97.5%  (39/40)  errors 0
+    real_estate_properties        50.0%  (2/4)  errors 1
+    singer                        86.7%  (26/30)  errors 0
+    student_transcripts_tracking  56.9%  (41/72)  errors 12
+    tvshow                        79.0%  (49/62)  errors 5
+    voter_1                       85.7%  (12/14)  errors 1
+    world_1                       45.7%  (53/116)  errors 4
+    wta_1                         53.4%  (31/58)  errors 10
+=== sft_multi_nohints bird / sqlite
+Could not reach the Hub ([Errno -3] Temporary failure in name resolution). Using cached commit hash for 'Qwen/Qwen2.5-Coder-1.5B-Instruct'.
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main/additional_chat_templates
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/main
+Could not reach the Hub ([Errno -3] Temporary failure in name resolution). Using cached commit hash for 'Qwen/Qwen2.5-Coder-1.5B-Instruct'.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:55,  6.11it/s]Loading weights:  10%|▉         | 33/338 [00:00<00:02, 140.44it/s]Loading weights:  19%|█▉        | 65/338 [00:00<00:01, 205.18it/s]Loading weights:  29%|██▊       | 97/338 [00:00<00:01, 239.75it/s]Loading weights:  39%|███▉      | 132/338 [00:00<00:00, 269.17it/s]Loading weights:  50%|████▉     | 168/338 [00:00<00:00, 297.03it/s]Loading weights:  60%|█████▉    | 202/338 [00:00<00:00, 310.16it/s]Loading weights:  69%|██████▉   | 234/338 [00:00<00:00, 295.43it/s]Loading weights:  78%|███████▊  | 265/338 [00:01<00:00, 298.72it/s]Loading weights:  88%|████████▊ | 297/338 [00:01<00:00, 304.45it/s]Loading weights:  97%|█████████▋| 329/338 [00:01<00:00, 306.75it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 275.41it/s]
+  50/1534  89s
+  100/1534  175s
+  150/1534  257s
+  200/1534  332s
+  250/1534  416s
+  300/1534  495s
+  350/1534  572s
+  400/1534  631s
+  450/1534  699s
+  500/1534  763s
+  550/1534  830s
+  600/1534  891s
+  650/1534  952s
+  700/1534  1014s
+  750/1534  1080s
+  800/1534  1153s
+  850/1534  1225s
+  900/1534  1306s
+  950/1534  1388s
+  1000/1534  1466s
+  1050/1534  1556s
+  1100/1534  1637s
+  1150/1534  1728s
+  1200/1534  1813s
+  1250/1534  1897s
+  1300/1534  1968s
+  1350/1534  2040s
+  1400/1534  2107s
+  1450/1534  2180s
+  1500/1534  2270s
+done 1534 -> preds/p2/sft_multi_nohints_bird_sqlite.jsonl  (2333s)
+
+preds/p2/sft_multi_nohints_bird_sqlite.jsonl: n=1534 dialect=sqlite  EX = 37.2%  (571/1534)  non-executing = 270  [97s]
+  by difficulty/type:
+    challenging   27.6%  (40/145)
+    moderate      27.6%  (128/464)
+    simple        43.6%  (403/925)
+  by database:
+    california_schools            21.3%  (19/89)  errors 25
+    card_games                    27.7%  (53/191)  errors 30
+    codebase_community            55.9%  (104/186)  errors 19
+    debit_card_specializing       21.9%  (14/64)  errors 12
+    european_football_2           38.0%  (49/129)  errors 24
+    financial                     24.5%  (26/106)  errors 27
+    formula_1                     23.6%  (41/174)  errors 36
+    student_club                  60.8%  (96/158)  errors 14
+    superhero                     64.3%  (83/129)  errors 19
+    thrombosis_prediction         33.1%  (54/163)  errors 29
+    toxicology                    22.1%  (32/145)  errors 35
+=== sft_multi_nohints bird / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:37,  8.96it/s]Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 344.49it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 452.45it/s]Loading weights:  54%|█████▍    | 182/338 [00:00<00:00, 502.05it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 535.99it/s]Loading weights:  90%|████████▉ | 303/338 [00:00<00:00, 554.90it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 497.72it/s]
+  50/1456  104s
+  100/1456  213s
+  150/1456  318s
+  200/1456  422s
+  250/1456  535s
+  300/1456  646s
+  350/1456  734s
+  400/1456  821s
+  450/1456  903s
+  500/1456  1006s
+  550/1456  1089s
+  600/1456  1170s
+  650/1456  1259s
+  700/1456  1351s
+  750/1456  1448s
+  800/1456  1544s
+  850/1456  1648s
+  900/1456  1766s
+  950/1456  1866s
+  1000/1456  1989s
+  1050/1456  2099s
+  1100/1456  2219s
+  1150/1456  2330s
+  1200/1456  2442s
+  1250/1456  2539s
+  1300/1456  2629s
+  1350/1456  2714s
+  1400/1456  2818s
+  1450/1456  2940s
+done 1456 -> preds/p2/sft_multi_nohints_bird_mysql.jsonl  (2955s)
+
+preds/p2/sft_multi_nohints_bird_mysql.jsonl: n=1456 dialect=mysql  EX = 35.4%  (516/1456)  non-executing = 292  [137s]
+  by difficulty/type:
+    challenging   19.9%  (27/136)
+    moderate      26.0%  (113/435)
+    simple        42.5%  (376/885)
+  by database:
+    california_schools            26.4%  (19/72)  errors 18
+    card_games                    15.8%  (29/184)  errors 33
+    codebase_community            50.0%  (90/180)  errors 25
+    debit_card_specializing       33.3%  (21/63)  errors 14
+    european_football_2           34.7%  (41/118)  errors 37
+    financial                     24.5%  (25/102)  errors 26
+    formula_1                     27.5%  (46/167)  errors 33
+    student_club                  55.8%  (86/154)  errors 22
+    superhero                     63.8%  (81/127)  errors 17
+    thrombosis_prediction         30.4%  (45/148)  errors 33
+    toxicology                    23.4%  (33/141)  errors 34
+=== sft_multi_nohints bird / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:35,  9.60it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 349.40it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 462.44it/s]Loading weights:  54%|█████▍    | 182/338 [00:00<00:00, 499.22it/s]Loading weights:  73%|███████▎  | 248/338 [00:00<00:00, 555.82it/s]Loading weights:  91%|█████████▏| 309/338 [00:00<00:00, 572.93it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 513.41it/s]
+  50/1423  105s
+  100/1423  211s
+  150/1423  314s
+  200/1423  425s
+  250/1423  538s
+  300/1423  655s
+  350/1423  745s
+  400/1423  840s
+  450/1423  936s
+  500/1423  1050s
+  550/1423  1157s
+  600/1423  1268s
+  650/1423  1374s
+  700/1423  1492s
+  750/1423  1611s
+  800/1423  1732s
+  850/1423  1874s
+  900/1423  2018s
+  950/1423  2158s
+  1000/1423  2306s
+  1050/1423  2459s
+  1100/1423  2602s
+  1150/1423  2738s
+  1200/1423  2965s
+  1250/1423  3059s
+  1300/1423  3147s
+  1350/1423  3237s
+  1400/1423  3355s
+done 1423 -> preds/p2/sft_multi_nohints_bird_postgres.jsonl  (3413s)
+
+preds/p2/sft_multi_nohints_bird_postgres.jsonl: n=1423 dialect=postgres  EX = 34.6%  (493/1423)  non-executing = 385  [138s]
+  by difficulty/type:
+    challenging   20.5%  (25/122)
+    moderate      25.2%  (107/425)
+    simple        41.2%  (361/876)
+  by database:
+    california_schools            26.8%  (19/71)  errors 18
+    card_games                    14.2%  (25/176)  errors 64
+    codebase_community            43.8%  (78/178)  errors 37
+    debit_card_specializing       26.2%  (16/61)  errors 26
+    european_football_2           37.6%  (44/117)  errors 38
+    financial                     27.5%  (28/102)  errors 30
+    formula_1                     27.2%  (44/162)  errors 34
+    student_club                  56.7%  (89/157)  errors 27
+    superhero                     63.3%  (81/128)  errors 23
+    thrombosis_prediction         33.1%  (43/130)  errors 30
+    toxicology                    18.4%  (26/141)  errors 58
+EVAL DONE sft_multi_nohints
+{'loss': '0.04175', 'grad_norm': '0.3115', 'learning_rate': '3.749e-09', 'entropy': '0.04991', 'mean_token_accuracy': '0.987', 'num_tokens': '2.979e+07', 'epoch': '0.998'}
+{'train_runtime': '1.119e+04', 'train_samples_per_second': '2.636', 'train_steps_per_second': '0.165', 'train_loss': '0.07883', 'entropy': '0.05716', 'mean_token_accuracy': '0.9853', 'num_tokens': '2.985e+07', 'epoch': '1'}
+saved adapter to ckpt/p2_sft_multi_notag; wall-clock 3.11 h; peak VRAM 4.4 GB
+=== sft_multi_notag ent / sqlite
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:30,  3.73it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:03, 94.47it/s]Loading weights:  18%|█▊        | 61/338 [00:00<00:01, 171.54it/s]Loading weights:  25%|██▌       | 85/338 [00:00<00:01, 190.66it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:01, 209.27it/s]Loading weights:  42%|████▏     | 141/338 [00:00<00:00, 232.21it/s]Loading weights:  51%|█████     | 173/338 [00:00<00:00, 252.65it/s]Loading weights:  60%|██████    | 203/338 [00:01<00:00, 263.61it/s]Loading weights:  68%|██████▊   | 231/338 [00:01<00:00, 250.99it/s]Loading weights:  79%|███████▉  | 267/338 [00:01<00:00, 277.43it/s]Loading weights:  90%|████████▉ | 303/338 [00:01<00:00, 283.26it/s]Loading weights:  98%|█████████▊| 332/338 [00:01<00:00, 284.86it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 231.29it/s]
+  50/400  73s
+  100/400  136s
+  150/400  217s
+  200/400  284s
+  250/400  343s
+  300/400  415s
+  350/400  474s
+  400/400  546s
+done 400 -> preds/p2/sft_multi_notag_ent_sqlite.jsonl  (546s)
+
+preds/p2/sft_multi_notag_ent_sqlite.jsonl: n=400 dialect=sqlite  EX = 24.5%  (98/400)  non-executing = 69  [3s]
+  by difficulty/type:
+    date          23.3%  (7/30)
+    groupby       28.0%  (14/50)
+    having         8.0%  (2/25)
+    join2         25.0%  (15/60)
+    join3         10.0%  (5/50)
+    negation      23.3%  (7/30)
+    nested         7.5%  (3/40)
+    percent       24.0%  (6/25)
+    simple        74.0%  (37/50)
+    topn           5.0%  (2/40)
+  by database:
+    banking                       21.2%  (17/80)  errors 10
+    ecommerce                     32.5%  (26/80)  errors 11
+    hospital                      20.0%  (16/80)  errors 14
+    manufacturing                 22.5%  (18/80)  errors 16
+    university                    26.2%  (21/80)  errors 18
+=== sft_multi_notag ent / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:00, 388.34it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 852.94it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 982.12it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 959.86it/s]
+  50/392  95s
+  100/392  172s
+  150/392  267s
+  200/392  363s
+  250/392  437s
+  300/392  538s
+  350/392  621s
+done 392 -> preds/p2/sft_multi_notag_ent_mysql.jsonl  (703s)
+
+preds/p2/sft_multi_notag_ent_mysql.jsonl: n=392 dialect=mysql  EX = 26.5%  (104/392)  non-executing = 50  [39s]
+  by difficulty/type:
+    date          21.4%  (6/28)
+    groupby       30.0%  (15/50)
+    having        12.0%  (3/25)
+    join2         25.0%  (15/60)
+    join3         12.2%  (6/49)
+    negation      36.7%  (11/30)
+    nested        10.0%  (4/40)
+    percent       28.0%  (7/25)
+    simple        72.0%  (36/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                       21.5%  (17/79)  errors 8
+    ecommerce                     27.5%  (22/80)  errors 10
+    hospital                      29.5%  (23/78)  errors 11
+    manufacturing                 31.2%  (24/77)  errors 10
+    university                    23.1%  (18/78)  errors 11
+=== sft_multi_notag ent / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 51/338 [00:00<00:00, 496.74it/s]Loading weights:  53%|█████▎    | 180/338 [00:00<00:00, 957.03it/s]Loading weights:  90%|████████▉ | 303/338 [00:00<00:00, 1072.68it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1015.18it/s]
+  50/380  101s
+  100/380  179s
+  150/380  275s
+  200/380  369s
+  250/380  451s
+  300/380  547s
+  350/380  638s
+done 380 -> preds/p2/sft_multi_notag_ent_postgres.jsonl  (691s)
+
+preds/p2/sft_multi_notag_ent_postgres.jsonl: n=380 dialect=postgres  EX = 22.9%  (87/380)  non-executing = 57  [3s]
+  by difficulty/type:
+    date           4.8%  (1/21)
+    groupby       25.5%  (12/47)
+    having        12.0%  (3/25)
+    join2         21.7%  (13/60)
+    join3         12.5%  (6/48)
+    negation      30.0%  (9/30)
+    nested         5.0%  (2/40)
+    percent       16.7%  (4/24)
+    simple        72.0%  (36/50)
+    topn           2.9%  (1/35)
+  by database:
+    banking                       20.8%  (16/77)  errors 10
+    ecommerce                     26.7%  (20/75)  errors 12
+    hospital                      25.3%  (19/75)  errors 13
+    manufacturing                 24.7%  (19/77)  errors 13
+    university                    17.1%  (13/76)  errors 9
+=== sft_multi_notag spider / sqlite
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 513.72it/s]Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 841.49it/s]Loading weights:  81%|████████  | 273/338 [00:00<00:00, 966.03it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 930.25it/s]
+  50/1034  42s
+  100/1034  96s
+  150/1034  141s
+  200/1034  191s
+  250/1034  243s
+  300/1034  275s
+  350/1034  312s
+  400/1034  344s
+  450/1034  385s
+  500/1034  429s
+  550/1034  484s
+  600/1034  535s
+  650/1034  573s
+  700/1034  607s
+  750/1034  650s
+  800/1034  701s
+  850/1034  733s
+  900/1034  765s
+  950/1034  828s
+  1000/1034  872s
+done 1034 -> preds/p2/sft_multi_notag_spider_sqlite.jsonl  (895s)
+
+preds/p2/sft_multi_notag_spider_sqlite.jsonl: n=1034 dialect=sqlite  EX = 74.9%  (774/1034)  non-executing = 61  [4s]
+  by difficulty/type:
+    easy          88.7%  (220/248)
+    extra         61.4%  (102/166)
+    hard          66.7%  (116/174)
+    medium        75.3%  (336/446)
+  by database:
+    battle_death                  75.0%  (12/16)  errors 1
+    car_1                         59.8%  (55/92)  errors 18
+    concert_singer                82.2%  (37/45)  errors 0
+    course_teach                  73.3%  (22/30)  errors 4
+    cre_Doc_Template_Mgt          85.7%  (72/84)  errors 3
+    dog_kennels                   69.5%  (57/82)  errors 5
+    employee_hire_evaluation     100.0%  (38/38)  errors 0
+    flight_2                      92.5%  (74/80)  errors 0
+    museum_visit                  88.9%  (16/18)  errors 0
+    network_1                     75.0%  (42/56)  errors 1
+    orchestra                     85.0%  (34/40)  errors 4
+    pets_1                        52.4%  (22/42)  errors 9
+    poker_player                  97.5%  (39/40)  errors 1
+    real_estate_properties        50.0%  (2/4)  errors 0
+    singer                        93.3%  (28/30)  errors 0
+    student_transcripts_tracking  71.8%  (56/78)  errors 2
+    tvshow                        87.1%  (54/62)  errors 1
+    voter_1                       86.7%  (13/15)  errors 1
+    world_1                       51.7%  (62/120)  errors 6
+    wta_1                         62.9%  (39/62)  errors 5
+=== sft_multi_notag spider / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:39,  8.51it/s]Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 347.49it/s]Loading weights:  38%|███▊      | 129/338 [00:00<00:00, 474.26it/s]Loading weights:  56%|█████▌    | 189/338 [00:00<00:00, 522.25it/s]Loading weights:  74%|███████▍  | 250/338 [00:00<00:00, 553.14it/s]Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 571.03it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 510.85it/s]
+  50/981  56s
+  100/981  130s
+  150/981  201s
+  200/981  255s
+  250/981  309s
+  300/981  353s
+  350/981  410s
+  400/981  460s
+  450/981  512s
+  500/981  574s
+  550/981  649s
+  600/981  701s
+  650/981  744s
+  700/981  794s
+  750/981  869s
+  800/981  911s
+  850/981  960s
+  900/981  1047s
+  950/981  1098s
+done 981 -> preds/p2/sft_multi_notag_spider_mysql.jsonl  (1128s)
+
+preds/p2/sft_multi_notag_spider_mysql.jsonl: n=981 dialect=mysql  EX = 76.1%  (747/981)  non-executing = 29  [5s]
+  by difficulty/type:
+    easy          89.7%  (217/242)
+    extra         56.2%  (81/144)
+    hard          68.8%  (110/160)
+    medium        77.9%  (339/435)
+  by database:
+    battle_death                  75.0%  (12/16)  errors 0
+    car_1                         55.6%  (40/72)  errors 7
+    concert_singer                81.0%  (34/42)  errors 0
+    course_teach                  85.7%  (24/28)  errors 1
+    cre_Doc_Template_Mgt          85.0%  (68/80)  errors 2
+    dog_kennels                   67.1%  (55/82)  errors 5
+    employee_hire_evaluation      94.7%  (36/38)  errors 1
+    flight_2                      90.8%  (69/76)  errors 0
+    museum_visit                  88.9%  (16/18)  errors 0
+    network_1                     71.2%  (37/52)  errors 2
+    orchestra                     95.0%  (38/40)  errors 0
+    pets_1                        73.8%  (31/42)  errors 3
+    poker_player                  97.5%  (39/40)  errors 0
+    real_estate_properties        50.0%  (2/4)  errors 0
+    singer                        93.3%  (28/30)  errors 0
+    student_transcripts_tracking  72.2%  (52/72)  errors 1
+    tvshow                        87.1%  (54/62)  errors 2
+    voter_1                       80.0%  (12/15)  errors 1
+    world_1                       53.4%  (62/116)  errors 2
+    wta_1                         67.9%  (38/56)  errors 2
+=== sft_multi_notag spider / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 46/338 [00:00<00:00, 457.33it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 840.60it/s]Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 957.09it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 944.26it/s]
+  50/979  58s
+  100/979  135s
+  150/979  207s
+  200/979  262s
+  250/979  319s
+  300/979  365s
+  350/979  426s
+  400/979  477s
+  450/979  531s
+  500/979  596s
+  550/979  678s
+  600/979  730s
+  650/979  775s
+  700/979  832s
+  750/979  914s
+  800/979  957s
+  850/979  1007s
+  900/979  1098s
+  950/979  1144s
+done 979 -> preds/p2/sft_multi_notag_spider_postgres.jsonl  (1174s)
+
+preds/p2/sft_multi_notag_spider_postgres.jsonl: n=979 dialect=postgres  EX = 76.8%  (752/979)  non-executing = 36  [1s]
+  by difficulty/type:
+    easy          91.2%  (219/240)
+    extra         57.7%  (82/142)
+    hard          69.4%  (111/160)
+    medium        77.8%  (340/437)
+  by database:
+    battle_death                  80.0%  (12/15)  errors 0
+    car_1                         58.3%  (42/72)  errors 11
+    concert_singer                83.3%  (35/42)  errors 0
+    course_teach                  82.1%  (23/28)  errors 1
+    cre_Doc_Template_Mgt          86.2%  (69/80)  errors 2
+    dog_kennels                   67.5%  (54/80)  errors 5
+    employee_hire_evaluation      94.7%  (36/38)  errors 1
+    flight_2                      89.5%  (68/76)  errors 1
+    museum_visit                  88.9%  (16/18)  errors 0
+    network_1                     74.1%  (40/54)  errors 2
+    orchestra                     94.7%  (36/38)  errors 0
+    pets_1                        71.4%  (30/42)  errors 4
+    poker_player                  97.5%  (39/40)  errors 0
+    real_estate_properties        75.0%  (3/4)  errors 0
+    singer                        96.7%  (29/30)  errors 0
+    student_transcripts_tracking  70.8%  (51/72)  errors 3
+    tvshow                        87.1%  (54/62)  errors 1
+    voter_1                       78.6%  (11/14)  errors 2
+    world_1                       57.8%  (67/116)  errors 0
+    wta_1                         63.8%  (37/58)  errors 3
+=== sft_multi_notag bird / sqlite
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 46/338 [00:00<00:00, 455.30it/s]Loading weights:  45%|████▌     | 153/338 [00:00<00:00, 814.53it/s]Loading weights:  79%|███████▉  | 267/338 [00:00<00:00, 957.25it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 915.95it/s]
+  50/1534  97s
+  100/1534  193s
+  150/1534  276s
+  200/1534  352s
+  250/1534  435s
+  300/1534  512s
+  350/1534  597s
+  400/1534  666s
+  450/1534  744s
+  500/1534  819s
+  550/1534  895s
+  600/1534  963s
+  650/1534  1030s
+  700/1534  1097s
+  750/1534  1165s
+  800/1534  1234s
+  850/1534  1300s
+  900/1534  1379s
+  950/1534  1458s
+  1000/1534  1536s
+  1050/1534  1635s
+  1100/1534  1719s
+  1150/1534  1817s
+  1200/1534  1905s
+  1250/1534  1986s
+  1300/1534  2055s
+  1350/1534  2126s
+  1400/1534  2199s
+  1450/1534  2270s
+  1500/1534  2363s
+done 1534 -> preds/p2/sft_multi_notag_bird_sqlite.jsonl  (2417s)
+
+preds/p2/sft_multi_notag_bird_sqlite.jsonl: n=1534 dialect=sqlite  EX = 37.6%  (577/1534)  non-executing = 246  [129s]
+  by difficulty/type:
+    challenging   22.8%  (33/145)
+    moderate      30.0%  (139/464)
+    simple        43.8%  (405/925)
+  by database:
+    california_schools            21.3%  (19/89)  errors 31
+    card_games                    27.7%  (53/191)  errors 19
+    codebase_community            54.3%  (101/186)  errors 20
+    debit_card_specializing       25.0%  (16/64)  errors 9
+    european_football_2           39.5%  (51/129)  errors 19
+    financial                     33.0%  (35/106)  errors 24
+    formula_1                     31.0%  (54/174)  errors 21
+    student_club                  51.9%  (82/158)  errors 23
+    superhero                     51.2%  (66/129)  errors 36
+    thrombosis_prediction         31.3%  (51/163)  errors 29
+    toxicology                    33.8%  (49/145)  errors 15
+=== sft_multi_notag bird / mysql
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:38,  8.75it/s]Loading weights:  17%|█▋        | 57/338 [00:00<00:00, 313.73it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 408.10it/s]Loading weights:  51%|█████     | 172/338 [00:00<00:00, 460.57it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 496.54it/s]Loading weights:  86%|████████▋ | 292/338 [00:00<00:00, 526.14it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 473.93it/s]
+  50/1456  115s
+  100/1456  223s
+  150/1456  334s
+  200/1456  435s
+  250/1456  534s
+  300/1456  625s
+  350/1456  718s
+  400/1456  819s
+  450/1456  916s
+  500/1456  1026s
+  550/1456  1115s
+  600/1456  1207s
+  650/1456  1301s
+  700/1456  1394s
+  750/1456  1493s
+  800/1456  1592s
+  850/1456  1699s
+  900/1456  1814s
+  950/1456  1912s
+  1000/1456  2027s
+  1050/1456  2144s
+  1100/1456  2275s
+  1150/1456  2386s
+  1200/1456  2487s
+  1250/1456  2593s
+  1300/1456  2692s
+  1350/1456  2784s
+  1400/1456  2890s
+  1450/1456  3007s
+done 1456 -> preds/p2/sft_multi_notag_bird_mysql.jsonl  (3021s)
+
+preds/p2/sft_multi_notag_bird_mysql.jsonl: n=1456 dialect=mysql  EX = 37.5%  (546/1456)  non-executing = 246  [181s]
+  by difficulty/type:
+    challenging   17.6%  (24/136)
+    moderate      29.4%  (128/435)
+    simple        44.5%  (394/885)
+  by database:
+    california_schools            26.4%  (19/72)  errors 24
+    card_games                    20.1%  (37/184)  errors 20
+    codebase_community            49.4%  (89/180)  errors 19
+    debit_card_specializing       30.2%  (19/63)  errors 11
+    european_football_2           47.5%  (56/118)  errors 21
+    financial                     29.4%  (30/102)  errors 28
+    formula_1                     28.7%  (48/167)  errors 31
+    student_club                  61.7%  (95/154)  errors 16
+    superhero                     62.2%  (79/127)  errors 29
+    thrombosis_prediction         25.0%  (37/148)  errors 38
+    toxicology                    26.2%  (37/141)  errors 9
+=== sft_multi_notag bird / postgres
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   7%|▋         | 25/338 [00:00<00:01, 249.66it/s]Loading weights:  30%|██▉       | 101/338 [00:00<00:00, 544.55it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 722.85it/s]Loading weights:  86%|████████▌ | 290/338 [00:00<00:00, 802.60it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 745.22it/s]
+  50/1423  119s
+  100/1423  231s
+  150/1423  344s
+  200/1423  447s
+  250/1423  542s
+  300/1423  631s
+  350/1423  725s
+  400/1423  833s
+  450/1423  933s
+  500/1423  1034s
+  550/1423  1128s
+  600/1423  1226s
+  650/1423  1319s
+  700/1423  1418s
+  750/1423  1519s
+  800/1423  1619s
+  850/1423  1736s
+  900/1423  1842s
+  950/1423  1952s
+  1000/1423  2069s
+  1050/1423  2201s
+  1100/1423  2316s
+  1150/1423  2422s
+  1200/1423  2520s
+  1250/1423  2620s
+  1300/1423  2716s
+  1350/1423  2816s
+  1400/1423  2924s
+done 1423 -> preds/p2/sft_multi_notag_bird_postgres.jsonl  (2979s)
+
+preds/p2/sft_multi_notag_bird_postgres.jsonl: n=1423 dialect=postgres  EX = 37.0%  (526/1423)  non-executing = 296  [16s]
+  by difficulty/type:
+    challenging   18.0%  (22/122)
+    moderate      29.6%  (126/425)
+    simple        43.2%  (378/876)
+  by database:
+    california_schools            23.9%  (17/71)  errors 24
+    card_games                    18.8%  (33/176)  errors 35
+    codebase_community            49.4%  (88/178)  errors 24
+    debit_card_specializing       26.2%  (16/61)  errors 31
+    european_football_2           41.0%  (48/117)  errors 23
+    financial                     28.4%  (29/102)  errors 35
+    formula_1                     28.4%  (46/162)  errors 35
+    student_club                  57.3%  (90/157)  errors 20
+    superhero                     60.9%  (78/128)  errors 31
+    thrombosis_prediction         33.8%  (44/130)  errors 31
+    toxicology                    26.2%  (37/141)  errors 7
+EVAL DONE sft_multi_notag
+ABLATIONS DONE

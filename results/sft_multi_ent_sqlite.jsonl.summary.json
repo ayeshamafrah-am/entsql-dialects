@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/sft_multi_ent_sqlite.jsonl",
+ "n": 400,
+ "correct": 108,
+ "ex": 27.0,
+ "errors": 63,
+ "by_difficulty": {
+  "simple": [
+   37,
+   50
+  ],
+  "groupby": [
+   16,
+   50
+  ],
+  "join2": [
+   19,
+   60
+  ],
+  "join3": [
+   5,
+   50
+  ],
+  "topn": [
+   2,
+   40
+  ],
+  "nested": [
+   4,
+   40
+  ],
+  "negation": [
+   8,
+   30
+  ],
+  "date": [
+   6,
+   30
+  ],
+  "percent": [
+   9,
+   25
+  ],
+  "having": [
+   2,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   21,
+   80,
+   15
+  ],
+  "hospital": [
+   19,
+   80,
+   12
+  ],
+  "ecommerce": [
+   29,
+   80,
+   11
+  ],
+  "banking": [
+   19,
+   80,
+   9
+  ],
+  "manufacturing": [
+   20,
+   80,
+   16
+  ]
+ }
+}

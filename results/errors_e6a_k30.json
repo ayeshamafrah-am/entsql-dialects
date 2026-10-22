@@ -1,0 +1,31 @@
+{
+ "ent_test_mysql": {
+  "correct": 108,
+  "wrong result": 113,
+  "unknown column": 16,
+  "unknown table": 4,
+  "other error": 4,
+  "subquery rows": 1,
+  "syntax": 1
+ },
+ "ent_test_postgres": {
+  "correct": 109,
+  "wrong result": 96,
+  "unknown column": 15,
+  "other error": 5,
+  "unknown table": 6,
+  "group-by rule": 1,
+  "dialect function/operator": 5,
+  "syntax": 2,
+  "subquery rows": 1
+ },
+ "ent_test_sqlite": {
+  "correct": 110,
+  "wrong result": 104,
+  "unknown column": 26,
+  "group-by rule": 3,
+  "unknown table": 4,
+  "ambiguous column": 1,
+  "timeout": 2
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e7_k10_ent_test_sqlite.jsonl",
+ "n": 250,
+ "correct": 64,
+ "ex": 25.6,
+ "errors": 53,
+ "by_difficulty": {
+  "simple": [
+   22,
+   32
+  ],
+  "groupby": [
+   18,
+   30
+  ],
+  "join2": [
+   10,
+   40
+  ],
+  "join3": [
+   2,
+   29
+  ],
+  "topn": [
+   1,
+   16
+  ],
+  "nested": [
+   2,
+   29
+  ],
+  "negation": [
+   4,
+   19
+  ],
+  "date": [
+   1,
+   19
+  ],
+  "percent": [
+   4,
+   18
+  ],
+  "having": [
+   0,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   16,
+   50,
+   11
+  ],
+  "hospital": [
+   9,
+   50,
+   11
+  ],
+  "ecommerce": [
+   10,
+   50,
+   14
+  ],
+  "banking": [
+   14,
+   50,
+   7
+  ],
+  "manufacturing": [
+   15,
+   50,
+   10
+  ]
+ }
+}

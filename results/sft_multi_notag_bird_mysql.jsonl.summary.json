@@ -1,0 +1,78 @@
+{
+ "file": "preds/p2/sft_multi_notag_bird_mysql.jsonl",
+ "n": 1456,
+ "correct": 546,
+ "ex": 37.5,
+ "errors": 246,
+ "by_difficulty": {
+  "simple": [
+   394,
+   885
+  ],
+  "moderate": [
+   128,
+   435
+  ],
+  "challenging": [
+   24,
+   136
+  ]
+ },
+ "by_db": {
+  "california_schools": [
+   19,
+   72,
+   24
+  ],
+  "financial": [
+   30,
+   102,
+   28
+  ],
+  "toxicology": [
+   37,
+   141,
+   9
+  ],
+  "card_games": [
+   37,
+   184,
+   20
+  ],
+  "codebase_community": [
+   89,
+   180,
+   19
+  ],
+  "superhero": [
+   79,
+   127,
+   29
+  ],
+  "formula_1": [
+   48,
+   167,
+   31
+  ],
+  "european_football_2": [
+   56,
+   118,
+   21
+  ],
+  "thrombosis_prediction": [
+   37,
+   148,
+   38
+  ],
+  "student_club": [
+   95,
+   154,
+   16
+  ],
+  "debit_card_specializing": [
+   19,
+   63,
+   11
+  ]
+ }
+}

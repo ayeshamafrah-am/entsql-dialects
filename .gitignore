@@ -1,0 +1,7 @@
+venv/
+data/
+ckpt/
+preds/
+__pycache__/
+*.zip
+*.sqlite

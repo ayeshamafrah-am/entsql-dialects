@@ -1,0 +1,11 @@
+transformers
+peft
+trl
+datasets
+accelerate
+bitsandbytes
+sqlglot
+pymysql
+psycopg[binary]
+openpyxl
+numpy

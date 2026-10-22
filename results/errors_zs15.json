@@ -1,0 +1,103 @@
+{
+ "bird_mysql": {
+  "syntax": 39,
+  "unknown column": 691,
+  "correct": 310,
+  "wrong result": 359,
+  "other error": 11,
+  "dialect function/operator": 6,
+  "group-by rule": 25,
+  "unknown table": 9,
+  "timeout": 3,
+  "ambiguous column": 1,
+  "subquery rows": 2
+ },
+ "bird_postgres": {
+  "syntax": 21,
+  "unknown column": 631,
+  "correct": 301,
+  "wrong result": 332,
+  "group-by rule": 23,
+  "dialect function/operator": 64,
+  "unknown table": 5,
+  "other error": 34,
+  "type mismatch": 5,
+  "ambiguous column": 4,
+  "subquery rows": 2,
+  "timeout": 1
+ },
+ "bird_sqlite": {
+  "unknown column": 683,
+  "wrong result": 419,
+  "syntax": 29,
+  "correct": 361,
+  "unknown table": 11,
+  "dialect function/operator": 15,
+  "timeout": 2,
+  "group-by rule": 9,
+  "ambiguous column": 1,
+  "gold error": 3,
+  "other error": 1
+ },
+ "ent_mysql": {
+  "correct": 93,
+  "wrong result": 192,
+  "unknown column": 87,
+  "syntax": 2,
+  "group-by rule": 7,
+  "unknown table": 7,
+  "other error": 3,
+  "subquery rows": 1
+ },
+ "ent_postgres": {
+  "correct": 85,
+  "wrong result": 174,
+  "unknown column": 87,
+  "dialect function/operator": 11,
+  "group-by rule": 3,
+  "unknown table": 6,
+  "type mismatch": 7,
+  "syntax": 1,
+  "subquery rows": 1,
+  "other error": 5
+ },
+ "ent_sqlite": {
+  "correct": 84,
+  "unknown table": 12,
+  "wrong result": 184,
+  "unknown column": 107,
+  "group-by rule": 6,
+  "dialect function/operator": 6,
+  "syntax": 1
+ },
+ "spider_mysql": {
+  "correct": 567,
+  "unknown column": 169,
+  "wrong result": 185,
+  "group-by rule": 39,
+  "ambiguous column": 5,
+  "other error": 7,
+  "unknown table": 4,
+  "syntax": 5
+ },
+ "spider_postgres": {
+  "correct": 564,
+  "unknown column": 162,
+  "wrong result": 194,
+  "group-by rule": 28,
+  "ambiguous column": 4,
+  "type mismatch": 9,
+  "dialect function/operator": 4,
+  "other error": 12,
+  "syntax": 1,
+  "unknown table": 1
+ },
+ "spider_sqlite": {
+  "correct": 631,
+  "unknown column": 166,
+  "wrong result": 218,
+  "unknown table": 6,
+  "group-by rule": 11,
+  "dialect function/operator": 2
+ }
+}

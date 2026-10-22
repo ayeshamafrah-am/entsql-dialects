@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6b_lodo_manufacturing_ent_test_sqlite.jsonl",
+ "n": 250,
+ "correct": 110,
+ "ex": 44.0,
+ "errors": 37,
+ "by_difficulty": {
+  "simple": [
+   27,
+   32
+  ],
+  "groupby": [
+   22,
+   30
+  ],
+  "join2": [
+   15,
+   40
+  ],
+  "join3": [
+   6,
+   29
+  ],
+  "topn": [
+   9,
+   16
+  ],
+  "nested": [
+   2,
+   29
+  ],
+  "negation": [
+   8,
+   19
+  ],
+  "date": [
+   4,
+   19
+  ],
+  "percent": [
+   9,
+   18
+  ],
+  "having": [
+   8,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   25,
+   50,
+   7
+  ],
+  "hospital": [
+   21,
+   50,
+   8
+  ],
+  "ecommerce": [
+   24,
+   50,
+   8
+  ],
+  "banking": [
+   23,
+   50,
+   8
+  ],
+  "manufacturing": [
+   17,
+   50,
+   6
+  ]
+ }
+}

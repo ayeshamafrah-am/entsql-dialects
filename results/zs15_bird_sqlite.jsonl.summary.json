@@ -1,0 +1,78 @@
+{
+ "file": "preds/p2/zs15_bird_sqlite.jsonl",
+ "n": 1534,
+ "correct": 361,
+ "ex": 23.53,
+ "errors": 751,
+ "by_difficulty": {
+  "simple": [
+   267,
+   925
+  ],
+  "moderate": [
+   75,
+   464
+  ],
+  "challenging": [
+   19,
+   145
+  ]
+ },
+ "by_db": {
+  "california_schools": [
+   1,
+   89,
+   79
+  ],
+  "financial": [
+   22,
+   106,
+   49
+  ],
+  "toxicology": [
+   33,
+   145,
+   72
+  ],
+  "card_games": [
+   37,
+   191,
+   88
+  ],
+  "codebase_community": [
+   68,
+   186,
+   71
+  ],
+  "superhero": [
+   48,
+   129,
+   66
+  ],
+  "formula_1": [
+   26,
+   174,
+   74
+  ],
+  "european_football_2": [
+   40,
+   129,
+   53
+  ],
+  "thrombosis_prediction": [
+   26,
+   163,
+   95
+  ],
+  "student_club": [
+   45,
+   158,
+   79
+  ],
+  "debit_card_specializing": [
+   15,
+   64,
+   25
+  ]
+ }
+}

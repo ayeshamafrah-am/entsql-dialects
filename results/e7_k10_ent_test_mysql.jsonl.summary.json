@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e7_k10_ent_test_mysql.jsonl",
+ "n": 247,
+ "correct": 82,
+ "ex": 33.2,
+ "errors": 38,
+ "by_difficulty": {
+  "simple": [
+   25,
+   32
+  ],
+  "groupby": [
+   20,
+   30
+  ],
+  "join2": [
+   9,
+   40
+  ],
+  "join3": [
+   1,
+   29
+  ],
+  "topn": [
+   6,
+   15
+  ],
+  "nested": [
+   3,
+   29
+  ],
+  "negation": [
+   6,
+   19
+  ],
+  "date": [
+   4,
+   17
+  ],
+  "percent": [
+   5,
+   18
+  ],
+  "having": [
+   3,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   18,
+   49,
+   10
+  ],
+  "hospital": [
+   16,
+   49,
+   8
+  ],
+  "ecommerce": [
+   12,
+   50,
+   7
+  ],
+  "banking": [
+   16,
+   50,
+   7
+  ],
+  "manufacturing": [
+   20,
+   49,
+   6
+  ]
+ }
+}

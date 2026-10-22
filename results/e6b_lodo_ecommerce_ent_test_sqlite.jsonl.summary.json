@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6b_lodo_ecommerce_ent_test_sqlite.jsonl",
+ "n": 250,
+ "correct": 102,
+ "ex": 40.8,
+ "errors": 44,
+ "by_difficulty": {
+  "simple": [
+   27,
+   32
+  ],
+  "groupby": [
+   22,
+   30
+  ],
+  "join2": [
+   10,
+   40
+  ],
+  "join3": [
+   5,
+   29
+  ],
+  "topn": [
+   7,
+   16
+  ],
+  "nested": [
+   2,
+   29
+  ],
+  "negation": [
+   11,
+   19
+  ],
+  "date": [
+   5,
+   19
+  ],
+  "percent": [
+   10,
+   18
+  ],
+  "having": [
+   3,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   22,
+   50,
+   12
+  ],
+  "hospital": [
+   19,
+   50,
+   11
+  ],
+  "ecommerce": [
+   23,
+   50,
+   10
+  ],
+  "banking": [
+   18,
+   50,
+   7
+  ],
+  "manufacturing": [
+   20,
+   50,
+   4
+  ]
+ }
+}

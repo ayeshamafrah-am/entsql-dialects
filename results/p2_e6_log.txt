@@ -1,0 +1,595 @@
+  ent_test_sqlite: 250
+  ent_test_mysql: 247
+  ent_test_postgres: 240
+  ent_adapt_k30_sqlite: 150
+  ent_adapt_k30_mysql: 145
+  ent_adapt_k30_postgres: 140
+  ent_adapt_k10_sqlite: 50
+  ent_adapt_k10_mysql: 50
+  ent_adapt_k10_postgres: 49
+  lodo_banking_adapt_sqlite: 120
+  lodo_banking_adapt_mysql: 116
+  lodo_banking_adapt_postgres: 112
+  lodo_ecommerce_adapt_sqlite: 120
+  lodo_ecommerce_adapt_mysql: 115
+  lodo_ecommerce_adapt_postgres: 112
+  lodo_hospital_adapt_sqlite: 120
+  lodo_hospital_adapt_mysql: 116
+  lodo_hospital_adapt_postgres: 112
+  lodo_manufacturing_adapt_sqlite: 120
+  lodo_manufacturing_adapt_mysql: 117
+  lodo_manufacturing_adapt_postgres: 112
+  lodo_university_adapt_sqlite: 120
+  lodo_university_adapt_mysql: 116
+  lodo_university_adapt_postgres: 112
+split -> {'banking': (30, 50), 'ecommerce': (30, 50), 'hospital': (30, 50), 'manufacturing': (30, 50), 'university': (30, 50)}
+{'loss': '0.01972', 'grad_norm': '0.2571', 'learning_rate': '7.53e-09', 'entropy': '0.03008', 'mean_token_accuracy': '0.9962', 'num_tokens': '2.914e+06', 'epoch': '2.989'}
+{'train_runtime': '1018', 'train_samples_per_second': '1.025', 'train_steps_per_second': '0.256', 'train_loss': '0.07397', 'entropy': '0.02375', 'mean_token_accuracy': '1', 'num_tokens': '2.925e+06', 'epoch': '3'}
+saved adapter to ckpt/p2_adapt_k30; wall-clock 0.28 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:36,  9.14it/s]Loading weights:  16%|█▌        | 54/338 [00:00<00:00, 303.75it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 424.89it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 480.40it/s]Loading weights:  65%|██████▌   | 220/338 [00:00<00:00, 449.83it/s]Loading weights:  79%|███████▊  | 266/338 [00:00<00:00, 445.62it/s]Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 442.11it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 422.15it/s]
+  50/250  74s
+  100/250  140s
+  150/250  205s
+  200/250  267s
+  250/250  335s
+done 250 -> preds/p2/e6a_k30_ent_test_sqlite.jsonl  (335s)
+
+preds/p2/e6a_k30_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 44.0%  (110/250)  non-executing = 36  [62s]
+  by difficulty/type:
+    date          21.1%  (4/19)
+    groupby       73.3%  (22/30)
+    having        50.0%  (9/18)
+    join2         32.5%  (13/40)
+    join3         17.2%  (5/29)
+    negation      52.6%  (10/19)
+    nested        10.3%  (3/29)
+    percent       44.4%  (8/18)
+    simple        87.5%  (28/32)
+    topn          50.0%  (8/16)
+  by database:
+    banking                       40.0%  (20/50)  errors 8
+    ecommerce                     48.0%  (24/50)  errors 7
+    hospital                      40.0%  (20/50)  errors 10
+    manufacturing                 44.0%  (22/50)  errors 4
+    university                    48.0%  (24/50)  errors 7
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 507.75it/s]Loading weights:  50%|█████     | 169/338 [00:00<00:00, 892.66it/s]Loading weights:  77%|███████▋  | 259/338 [00:00<00:00, 860.44it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 833.53it/s]
+  50/247  105s
+  100/247  206s
+  150/247  309s
+  200/247  404s
+done 247 -> preds/p2/e6a_k30_ent_test_mysql.jsonl  (501s)
+
+preds/p2/e6a_k30_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 43.7%  (108/247)  non-executing = 26  [57s]
+  by difficulty/type:
+    date          29.4%  (5/17)
+    groupby       60.0%  (18/30)
+    having        66.7%  (12/18)
+    join2         25.0%  (10/40)
+    join3         20.7%  (6/29)
+    negation      47.4%  (9/19)
+    nested        20.7%  (6/29)
+    percent       50.0%  (9/18)
+    simple        75.0%  (24/32)
+    topn          60.0%  (9/15)
+  by database:
+    banking                       32.0%  (16/50)  errors 6
+    ecommerce                     50.0%  (25/50)  errors 6
+    hospital                      49.0%  (24/49)  errors 5
+    manufacturing                 44.9%  (22/49)  errors 2
+    university                    42.9%  (21/49)  errors 7
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 58/338 [00:00<00:00, 579.59it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 832.66it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 793.34it/s]Loading weights:  96%|█████████▌| 323/338 [00:00<00:00, 739.46it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 754.74it/s]
+  50/240  104s
+  100/240  200s
+  150/240  298s
+  200/240  389s
+done 240 -> preds/p2/e6a_k30_ent_test_postgres.jsonl  (483s)
+
+preds/p2/e6a_k30_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 45.4%  (109/240)  non-executing = 35  [2s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       71.4%  (20/28)
+    having        66.7%  (12/18)
+    join2         25.0%  (10/40)
+    join3         17.2%  (5/29)
+    negation      52.6%  (10/19)
+    nested        24.1%  (7/29)
+    percent       52.9%  (9/17)
+    simple        81.2%  (26/32)
+    topn          60.0%  (9/15)
+  by database:
+    banking                       34.7%  (17/49)  errors 10
+    ecommerce                     46.8%  (22/47)  errors 7
+    hospital                      53.2%  (25/47)  errors 5
+    manufacturing                 49.0%  (24/49)  errors 4
+    university                    43.8%  (21/48)  errors 9
+{'loss': '0.01674', 'grad_norm': '0.1904', 'learning_rate': '1.707e-08', 'entropy': '0.02846', 'mean_token_accuracy': '0.9981', 'num_tokens': '1.006e+06', 'epoch': '3'}
+{'train_runtime': '354.4', 'train_samples_per_second': '1.016', 'train_steps_per_second': '0.254', 'train_loss': '0.08792', 'epoch': '3'}
+saved adapter to ckpt/p2_adapt_k10; wall-clock 0.10 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   5%|▍         | 16/338 [00:00<00:02, 155.42it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 536.78it/s]Loading weights:  49%|████▉     | 167/338 [00:00<00:00, 600.89it/s]Loading weights:  67%|██████▋   | 228/338 [00:00<00:00, 594.13it/s]Loading weights:  86%|████████▌ | 291/338 [00:00<00:00, 600.85it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 570.83it/s]
+  50/250  70s
+  100/250  135s
+  150/250  196s
+  200/250  254s
+  250/250  323s
+done 250 -> preds/p2/e7_k10_ent_test_sqlite.jsonl  (323s)
+
+preds/p2/e7_k10_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 25.6%  (64/250)  non-executing = 53  [4s]
+  by difficulty/type:
+    date           5.3%  (1/19)
+    groupby       60.0%  (18/30)
+    having         0.0%  (0/18)
+    join2         25.0%  (10/40)
+    join3          6.9%  (2/29)
+    negation      21.1%  (4/19)
+    nested         6.9%  (2/29)
+    percent       22.2%  (4/18)
+    simple        68.8%  (22/32)
+    topn           6.2%  (1/16)
+  by database:
+    banking                       28.0%  (14/50)  errors 7
+    ecommerce                     20.0%  (10/50)  errors 14
+    hospital                      18.0%  (9/50)  errors 11
+    manufacturing                 30.0%  (15/50)  errors 10
+    university                    32.0%  (16/50)  errors 11
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 41/338 [00:00<00:00, 405.06it/s]Loading weights:  44%|████▍     | 149/338 [00:00<00:00, 786.61it/s]Loading weights:  72%|███████▏  | 244/338 [00:00<00:00, 852.19it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 836.29it/s]
+  50/247  97s
+  100/247  185s
+  150/247  286s
+  200/247  376s
+done 247 -> preds/p2/e7_k10_ent_test_mysql.jsonl  (469s)
+
+preds/p2/e7_k10_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 33.2%  (82/247)  non-executing = 38  [40s]
+  by difficulty/type:
+    date          23.5%  (4/17)
+    groupby       66.7%  (20/30)
+    having        16.7%  (3/18)
+    join2         22.5%  (9/40)
+    join3          3.4%  (1/29)
+    negation      31.6%  (6/19)
+    nested        10.3%  (3/29)
+    percent       27.8%  (5/18)
+    simple        78.1%  (25/32)
+    topn          40.0%  (6/15)
+  by database:
+    banking                       32.0%  (16/50)  errors 7
+    ecommerce                     24.0%  (12/50)  errors 7
+    hospital                      32.7%  (16/49)  errors 8
+    manufacturing                 40.8%  (20/49)  errors 6
+    university                    36.7%  (18/49)  errors 10
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 502.49it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 894.64it/s]Loading weights:  79%|███████▉  | 267/338 [00:00<00:00, 916.59it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 902.59it/s]
+  50/240  100s
+  100/240  189s
+  150/240  293s
+  200/240  384s
+done 240 -> preds/p2/e7_k10_ent_test_postgres.jsonl  (470s)
+
+preds/p2/e7_k10_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 33.3%  (80/240)  non-executing = 47  [1s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       71.4%  (20/28)
+    having        22.2%  (4/18)
+    join2         25.0%  (10/40)
+    join3          6.9%  (2/29)
+    negation      36.8%  (7/19)
+    nested        10.3%  (3/29)
+    percent       17.6%  (3/17)
+    simple        78.1%  (25/32)
+    topn          33.3%  (5/15)
+  by database:
+    banking                       34.7%  (17/49)  errors 8
+    ecommerce                     25.5%  (12/47)  errors 10
+    hospital                      36.2%  (17/47)  errors 10
+    manufacturing                 38.8%  (19/49)  errors 7
+    university                    31.2%  (15/48)  errors 12
+{'train_runtime': '781.4', 'train_samples_per_second': '1.002', 'train_steps_per_second': '0.253', 'train_loss': '0.09069', 'entropy': '0.03557', 'mean_token_accuracy': '0.996', 'num_tokens': '2.228e+06', 'epoch': '3'}
+saved adapter to ckpt/p2_lodo_university; wall-clock 0.22 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 45/338 [00:00<00:00, 441.31it/s]Loading weights:  44%|████▍     | 148/338 [00:00<00:00, 784.73it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 782.98it/s]Loading weights:  93%|█████████▎| 316/338 [00:00<00:00, 807.38it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 798.50it/s]
+  50/250  74s
+  100/250  144s
+  150/250  210s
+  200/250  269s
+  250/250  338s
+done 250 -> preds/p2/e6b_lodo_university_ent_test_sqlite.jsonl  (338s)
+
+preds/p2/e6b_lodo_university_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 41.6%  (104/250)  non-executing = 45  [32s]
+  by difficulty/type:
+    date          36.8%  (7/19)
+    groupby       73.3%  (22/30)
+    having        38.9%  (7/18)
+    join2         35.0%  (14/40)
+    join3         13.8%  (4/29)
+    negation      42.1%  (8/19)
+    nested         3.4%  (1/29)
+    percent       50.0%  (9/18)
+    simple        81.2%  (26/32)
+    topn          37.5%  (6/16)
+  by database:
+    banking                       42.0%  (21/50)  errors 8
+    ecommerce                     40.0%  (20/50)  errors 11
+    hospital                      44.0%  (22/50)  errors 8
+    manufacturing                 44.0%  (22/50)  errors 4
+    university                    38.0%  (19/50)  errors 14
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 493.92it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 877.42it/s]Loading weights:  81%|████████  | 273/338 [00:00<00:00, 938.60it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 918.08it/s]
+  50/247  105s
+  100/247  203s
+  150/247  308s
+  200/247  397s
+done 247 -> preds/p2/e6b_lodo_university_ent_test_mysql.jsonl  (495s)
+
+preds/p2/e6b_lodo_university_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 45.3%  (112/247)  non-executing = 30  [79s]
+  by difficulty/type:
+    date          29.4%  (5/17)
+    groupby       70.0%  (21/30)
+    having        66.7%  (12/18)
+    join2         25.0%  (10/40)
+    join3         24.1%  (7/29)
+    negation      42.1%  (8/19)
+    nested        27.6%  (8/29)
+    percent       55.6%  (10/18)
+    simple        78.1%  (25/32)
+    topn          40.0%  (6/15)
+  by database:
+    banking                       38.0%  (19/50)  errors 5
+    ecommerce                     52.0%  (26/50)  errors 7
+    hospital                      42.9%  (21/49)  errors 5
+    manufacturing                 49.0%  (24/49)  errors 4
+    university                    44.9%  (22/49)  errors 9
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 49/338 [00:00<00:00, 485.09it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 838.76it/s]Loading weights:  75%|███████▍  | 253/338 [00:00<00:00, 873.15it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 858.51it/s]
+  50/240  103s
+  100/240  195s
+  150/240  297s
+  200/240  386s
+done 240 -> preds/p2/e6b_lodo_university_ent_test_postgres.jsonl  (475s)
+
+preds/p2/e6b_lodo_university_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 43.3%  (104/240)  non-executing = 43  [6s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       78.6%  (22/28)
+    having        55.6%  (10/18)
+    join2         27.5%  (11/40)
+    join3         13.8%  (4/29)
+    negation      47.4%  (9/19)
+    nested        20.7%  (6/29)
+    percent       47.1%  (8/17)
+    simple        81.2%  (26/32)
+    topn          46.7%  (7/15)
+  by database:
+    banking                       38.8%  (19/49)  errors 8
+    ecommerce                     44.7%  (21/47)  errors 11
+    hospital                      46.8%  (22/47)  errors 6
+    manufacturing                 46.9%  (23/49)  errors 6
+    university                    39.6%  (19/48)  errors 12
+{'train_runtime': '844.4', 'train_samples_per_second': '1.023', 'train_steps_per_second': '0.256', 'train_loss': '0.08054', 'entropy': '0.03994', 'mean_token_accuracy': '0.9924', 'num_tokens': '2.403e+06', 'epoch': '3'}
+saved adapter to ckpt/p2_lodo_hospital; wall-clock 0.23 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 45/338 [00:00<00:00, 448.03it/s]Loading weights:  44%|████▍     | 148/338 [00:00<00:00, 784.26it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 913.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 877.61it/s]
+  50/250  73s
+  100/250  144s
+  150/250  210s
+  200/250  271s
+  250/250  339s
+done 250 -> preds/p2/e6b_lodo_hospital_ent_test_sqlite.jsonl  (339s)
+
+preds/p2/e6b_lodo_hospital_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 45.2%  (113/250)  non-executing = 39  [32s]
+  by difficulty/type:
+    date          31.6%  (6/19)
+    groupby       60.0%  (18/30)
+    having        50.0%  (9/18)
+    join2         32.5%  (13/40)
+    join3         24.1%  (7/29)
+    negation      47.4%  (9/19)
+    nested        10.3%  (3/29)
+    percent       55.6%  (10/18)
+    simple        84.4%  (27/32)
+    topn          68.8%  (11/16)
+  by database:
+    banking                       46.0%  (23/50)  errors 6
+    ecommerce                     50.0%  (25/50)  errors 9
+    hospital                      38.0%  (19/50)  errors 13
+    manufacturing                 44.0%  (22/50)  errors 4
+    university                    48.0%  (24/50)  errors 7
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 515.77it/s]Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 839.54it/s]Loading weights:  76%|███████▌  | 257/338 [00:00<00:00, 891.72it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 883.06it/s]
+  50/247  109s
+  100/247  205s
+  150/247  312s
+  200/247  402s
+done 247 -> preds/p2/e6b_lodo_hospital_ent_test_mysql.jsonl  (502s)
+
+preds/p2/e6b_lodo_hospital_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 43.7%  (108/247)  non-executing = 34  [40s]
+  by difficulty/type:
+    date          23.5%  (4/17)
+    groupby       66.7%  (20/30)
+    having        66.7%  (12/18)
+    join2         25.0%  (10/40)
+    join3         20.7%  (6/29)
+    negation      47.4%  (9/19)
+    nested        24.1%  (7/29)
+    percent       50.0%  (9/18)
+    simple        71.9%  (23/32)
+    topn          53.3%  (8/15)
+  by database:
+    banking                       38.0%  (19/50)  errors 5
+    ecommerce                     44.0%  (22/50)  errors 12
+    hospital                      46.9%  (23/49)  errors 3
+    manufacturing                 49.0%  (24/49)  errors 4
+    university                    40.8%  (20/49)  errors 10
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 51/338 [00:00<00:00, 503.80it/s]Loading weights:  46%|████▋     | 157/338 [00:00<00:00, 816.12it/s]Loading weights:  71%|███████   | 239/338 [00:00<00:00, 805.36it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 827.04it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 806.05it/s]
+  50/240  112s
+  100/240  212s
+  150/240  322s
+  200/240  417s
+done 240 -> preds/p2/e6b_lodo_hospital_ent_test_postgres.jsonl  (511s)
+
+preds/p2/e6b_lodo_hospital_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 42.1%  (101/240)  non-executing = 41  [2s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       64.3%  (18/28)
+    having        66.7%  (12/18)
+    join2         22.5%  (9/40)
+    join3         13.8%  (4/29)
+    negation      47.4%  (9/19)
+    nested        31.0%  (9/29)
+    percent       47.1%  (8/17)
+    simple        71.9%  (23/32)
+    topn          53.3%  (8/15)
+  by database:
+    banking                       34.7%  (17/49)  errors 10
+    ecommerce                     42.6%  (20/47)  errors 8
+    hospital                      48.9%  (23/47)  errors 6
+    manufacturing                 46.9%  (23/49)  errors 3
+    university                    37.5%  (18/48)  errors 14
+{'train_runtime': '763.2', 'train_samples_per_second': '1.022', 'train_steps_per_second': '0.256', 'train_loss': '0.09683', 'entropy': '0.03939', 'mean_token_accuracy': '0.9983', 'num_tokens': '2.194e+06', 'epoch': '3'}
+saved adapter to ckpt/p2_lodo_ecommerce; wall-clock 0.21 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 47/338 [00:00<00:00, 468.17it/s]Loading weights:  46%|████▌     | 155/338 [00:00<00:00, 825.90it/s]Loading weights:  76%|███████▌  | 256/338 [00:00<00:00, 897.33it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 893.84it/s]
+  50/250  74s
+  100/250  144s
+  150/250  210s
+  200/250  272s
+  250/250  341s
+done 250 -> preds/p2/e6b_lodo_ecommerce_ent_test_sqlite.jsonl  (341s)
+
+preds/p2/e6b_lodo_ecommerce_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 40.8%  (102/250)  non-executing = 44  [32s]
+  by difficulty/type:
+    date          26.3%  (5/19)
+    groupby       73.3%  (22/30)
+    having        16.7%  (3/18)
+    join2         25.0%  (10/40)
+    join3         17.2%  (5/29)
+    negation      57.9%  (11/19)
+    nested         6.9%  (2/29)
+    percent       55.6%  (10/18)
+    simple        84.4%  (27/32)
+    topn          43.8%  (7/16)
+  by database:
+    banking                       36.0%  (18/50)  errors 7
+    ecommerce                     46.0%  (23/50)  errors 10
+    hospital                      38.0%  (19/50)  errors 11
+    manufacturing                 40.0%  (20/50)  errors 4
+    university                    44.0%  (22/50)  errors 12
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 50/338 [00:00<00:00, 491.93it/s]Loading weights:  48%|████▊     | 163/338 [00:00<00:00, 864.72it/s]Loading weights:  80%|████████  | 271/338 [00:00<00:00, 961.73it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 939.31it/s]
+  50/247  102s
+  100/247  200s
+  150/247  301s
+  200/247  391s
+done 247 -> preds/p2/e6b_lodo_ecommerce_ent_test_mysql.jsonl  (490s)
+
+preds/p2/e6b_lodo_ecommerce_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 39.7%  (98/247)  non-executing = 39  [50s]
+  by difficulty/type:
+    date          23.5%  (4/17)
+    groupby       60.0%  (18/30)
+    having        50.0%  (9/18)
+    join2         22.5%  (9/40)
+    join3         20.7%  (6/29)
+    negation      42.1%  (8/19)
+    nested        20.7%  (6/29)
+    percent       50.0%  (9/18)
+    simple        65.6%  (21/32)
+    topn          53.3%  (8/15)
+  by database:
+    banking                       34.0%  (17/50)  errors 7
+    ecommerce                     32.0%  (16/50)  errors 12
+    hospital                      42.9%  (21/49)  errors 10
+    manufacturing                 46.9%  (23/49)  errors 2
+    university                    42.9%  (21/49)  errors 8
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:01, 268.71it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 597.32it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 690.23it/s]Loading weights:  78%|███████▊  | 265/338 [00:00<00:00, 618.73it/s]Loading weights:  97%|█████████▋| 328/338 [00:00<00:00, 600.02it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 604.85it/s]
+  50/240  106s
+  100/240  206s
+  150/240  307s
+  200/240  400s
+done 240 -> preds/p2/e6b_lodo_ecommerce_ent_test_postgres.jsonl  (492s)
+
+preds/p2/e6b_lodo_ecommerce_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 40.8%  (98/240)  non-executing = 43  [1s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       78.6%  (22/28)
+    having        55.6%  (10/18)
+    join2         20.0%  (8/40)
+    join3         20.7%  (6/29)
+    negation      42.1%  (8/19)
+    nested        24.1%  (7/29)
+    percent       52.9%  (9/17)
+    simple        65.6%  (21/32)
+    topn          40.0%  (6/15)
+  by database:
+    banking                       40.8%  (20/49)  errors 11
+    ecommerce                     29.8%  (14/47)  errors 12
+    hospital                      44.7%  (21/47)  errors 7
+    manufacturing                 46.9%  (23/49)  errors 3
+    university                    41.7%  (20/48)  errors 10
+{'train_runtime': '930.5', 'train_samples_per_second': '1.025', 'train_steps_per_second': '0.258', 'train_loss': '0.07356', 'epoch': '3'}
+saved adapter to ckpt/p2_lodo_banking; wall-clock 0.26 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   5%|▍         | 16/338 [00:00<00:02, 154.72it/s]Loading weights:  27%|██▋       | 90/338 [00:00<00:00, 493.81it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 575.94it/s]Loading weights:  64%|██████▍   | 217/338 [00:00<00:00, 573.91it/s]Loading weights:  81%|████████▏ | 275/338 [00:00<00:00, 513.50it/s]Loading weights:  97%|█████████▋| 328/338 [00:00<00:00, 504.16it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 509.85it/s]
+  50/250  71s
+  100/250  140s
+  150/250  203s
+  200/250  265s
+  250/250  332s
+done 250 -> preds/p2/e6b_lodo_banking_ent_test_sqlite.jsonl  (332s)
+
+preds/p2/e6b_lodo_banking_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 42.4%  (106/250)  non-executing = 39  [32s]
+  by difficulty/type:
+    date          31.6%  (6/19)
+    groupby       73.3%  (22/30)
+    having        50.0%  (9/18)
+    join2         30.0%  (12/40)
+    join3         13.8%  (4/29)
+    negation      52.6%  (10/19)
+    nested        13.8%  (4/29)
+    percent       27.8%  (5/18)
+    simple        78.1%  (25/32)
+    topn          56.2%  (9/16)
+  by database:
+    banking                       40.0%  (20/50)  errors 12
+    ecommerce                     48.0%  (24/50)  errors 6
+    hospital                      38.0%  (19/50)  errors 7
+    manufacturing                 42.0%  (21/50)  errors 4
+    university                    44.0%  (22/50)  errors 10
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 39/338 [00:00<00:00, 389.50it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 855.80it/s]Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 959.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 935.11it/s]
+  50/247  104s
+  100/247  200s
+  150/247  305s
+  200/247  398s
+done 247 -> preds/p2/e6b_lodo_banking_ent_test_mysql.jsonl  (502s)
+
+preds/p2/e6b_lodo_banking_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 42.1%  (104/247)  non-executing = 40  [56s]
+  by difficulty/type:
+    date          41.2%  (7/17)
+    groupby       63.3%  (19/30)
+    having        61.1%  (11/18)
+    join2         22.5%  (9/40)
+    join3         10.3%  (3/29)
+    negation      47.4%  (9/19)
+    nested        17.2%  (5/29)
+    percent       44.4%  (8/18)
+    simple        75.0%  (24/32)
+    topn          60.0%  (9/15)
+  by database:
+    banking                       34.0%  (17/50)  errors 9
+    ecommerce                     48.0%  (24/50)  errors 11
+    hospital                      49.0%  (24/49)  errors 4
+    manufacturing                 42.9%  (21/49)  errors 4
+    university                    36.7%  (18/49)  errors 12
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:01, 261.97it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 592.51it/s]Loading weights:  57%|█████▋    | 193/338 [00:00<00:00, 686.40it/s]Loading weights:  83%|████████▎ | 280/338 [00:00<00:00, 757.01it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 719.23it/s]
+  50/240  106s
+  100/240  199s
+  150/240  304s
+  200/240  398s
+done 240 -> preds/p2/e6b_lodo_banking_ent_test_postgres.jsonl  (490s)
+
+preds/p2/e6b_lodo_banking_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 40.8%  (98/240)  non-executing = 43  [1s]
+  by difficulty/type:
+    date          15.4%  (2/13)
+    groupby       67.9%  (19/28)
+    having        61.1%  (11/18)
+    join2         27.5%  (11/40)
+    join3         20.7%  (6/29)
+    negation      47.4%  (9/19)
+    nested        17.2%  (5/29)
+    percent       29.4%  (5/17)
+    simple        68.8%  (22/32)
+    topn          53.3%  (8/15)
+  by database:
+    banking                       34.7%  (17/49)  errors 11
+    ecommerce                     46.8%  (22/47)  errors 8
+    hospital                      44.7%  (21/47)  errors 7
+    manufacturing                 42.9%  (21/49)  errors 4
+    university                    35.4%  (17/48)  errors 13
+{'train_runtime': '764.8', 'train_samples_per_second': '1.039', 'train_steps_per_second': '0.263', 'train_loss': '0.08408', 'entropy': '0.08396', 'mean_token_accuracy': '0.98', 'num_tokens': '2.201e+06', 'epoch': '3'}
+saved adapter to ckpt/p2_lodo_manufacturing; wall-clock 0.21 h; peak VRAM 4.4 GB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:01, 266.96it/s]Loading weights:  35%|███▍      | 118/338 [00:00<00:00, 641.52it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 739.18it/s]Loading weights:  86%|████████▌ | 291/338 [00:00<00:00, 770.51it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 730.39it/s]
+  50/250  71s
+  100/250  139s
+  150/250  200s
+  200/250  258s
+  250/250  327s
+done 250 -> preds/p2/e6b_lodo_manufacturing_ent_test_sqlite.jsonl  (327s)
+
+preds/p2/e6b_lodo_manufacturing_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 44.0%  (110/250)  non-executing = 37  [32s]
+  by difficulty/type:
+    date          21.1%  (4/19)
+    groupby       73.3%  (22/30)
+    having        44.4%  (8/18)
+    join2         37.5%  (15/40)
+    join3         20.7%  (6/29)
+    negation      42.1%  (8/19)
+    nested         6.9%  (2/29)
+    percent       50.0%  (9/18)
+    simple        84.4%  (27/32)
+    topn          56.2%  (9/16)
+  by database:
+    banking                       46.0%  (23/50)  errors 8
+    ecommerce                     48.0%  (24/50)  errors 8
+    hospital                      42.0%  (21/50)  errors 8
+    manufacturing                 34.0%  (17/50)  errors 6
+    university                    50.0%  (25/50)  errors 7
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 44/338 [00:00<00:00, 435.79it/s]Loading weights:  44%|████▍     | 149/338 [00:00<00:00, 795.47it/s]Loading weights:  78%|███████▊  | 262/338 [00:00<00:00, 947.85it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 922.32it/s]
+  50/247  102s
+  100/247  194s
+  150/247  295s
+  200/247  384s
+done 247 -> preds/p2/e6b_lodo_manufacturing_ent_test_mysql.jsonl  (480s)
+
+preds/p2/e6b_lodo_manufacturing_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 43.3%  (107/247)  non-executing = 33  [57s]
+  by difficulty/type:
+    date          17.6%  (3/17)
+    groupby       70.0%  (21/30)
+    having        72.2%  (13/18)
+    join2         20.0%  (8/40)
+    join3         24.1%  (7/29)
+    negation      42.1%  (8/19)
+    nested        17.2%  (5/29)
+    percent       50.0%  (9/18)
+    simple        71.9%  (23/32)
+    topn          66.7%  (10/15)
+  by database:
+    banking                       40.0%  (20/50)  errors 5
+    ecommerce                     48.0%  (24/50)  errors 9
+    hospital                      46.9%  (23/49)  errors 4
+    manufacturing                 34.7%  (17/49)  errors 6
+    university                    46.9%  (23/49)  errors 9
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:01, 261.88it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 647.66it/s]Loading weights:  61%|██████    | 206/338 [00:00<00:00, 708.12it/s]Loading weights:  87%|████████▋ | 294/338 [00:00<00:00, 773.64it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 737.21it/s]
+  50/240  103s
+  100/240  196s
+  150/240  297s
+  200/240  388s
+done 240 -> preds/p2/e6b_lodo_manufacturing_ent_test_postgres.jsonl  (477s)
+
+preds/p2/e6b_lodo_manufacturing_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 40.8%  (98/240)  non-executing = 38  [2s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       67.9%  (19/28)
+    having        77.8%  (14/18)
+    join2         17.5%  (7/40)
+    join3         13.8%  (4/29)
+    negation      47.4%  (9/19)
+    nested        20.7%  (6/29)
+    percent       52.9%  (9/17)
+    simple        68.8%  (22/32)
+    topn          46.7%  (7/15)
+  by database:
+    banking                       36.7%  (18/49)  errors 8
+    ecommerce                     46.8%  (22/47)  errors 8
+    hospital                      44.7%  (21/47)  errors 6
+    manufacturing                 38.8%  (19/49)  errors 5
+    university                    37.5%  (18/48)  errors 11
+E6 DONE

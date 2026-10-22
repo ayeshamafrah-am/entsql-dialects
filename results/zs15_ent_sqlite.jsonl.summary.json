@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/zs15_ent_sqlite.jsonl",
+ "n": 400,
+ "correct": 84,
+ "ex": 21.0,
+ "errors": 132,
+ "by_difficulty": {
+  "simple": [
+   31,
+   50
+  ],
+  "groupby": [
+   18,
+   50
+  ],
+  "join2": [
+   9,
+   60
+  ],
+  "join3": [
+   2,
+   50
+  ],
+  "topn": [
+   1,
+   40
+  ],
+  "nested": [
+   3,
+   40
+  ],
+  "negation": [
+   4,
+   30
+  ],
+  "date": [
+   6,
+   30
+  ],
+  "percent": [
+   8,
+   25
+  ],
+  "having": [
+   2,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   11,
+   80,
+   39
+  ],
+  "hospital": [
+   22,
+   80,
+   13
+  ],
+  "ecommerce": [
+   21,
+   80,
+   26
+  ],
+  "banking": [
+   16,
+   80,
+   26
+  ],
+  "manufacturing": [
+   14,
+   80,
+   28
+  ]
+ }
+}

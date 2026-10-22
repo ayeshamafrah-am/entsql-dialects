@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6b_lodo_university_ent_test_postgres.jsonl",
+ "n": 240,
+ "correct": 104,
+ "ex": 43.33,
+ "errors": 43,
+ "by_difficulty": {
+  "simple": [
+   26,
+   32
+  ],
+  "groupby": [
+   22,
+   28
+  ],
+  "join2": [
+   11,
+   40
+  ],
+  "join3": [
+   4,
+   29
+  ],
+  "topn": [
+   7,
+   15
+  ],
+  "nested": [
+   6,
+   29
+  ],
+  "negation": [
+   9,
+   19
+  ],
+  "date": [
+   1,
+   13
+  ],
+  "percent": [
+   8,
+   17
+  ],
+  "having": [
+   10,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   19,
+   48,
+   12
+  ],
+  "hospital": [
+   22,
+   47,
+   6
+  ],
+  "ecommerce": [
+   21,
+   47,
+   11
+  ],
+  "banking": [
+   19,
+   49,
+   8
+  ],
+  "manufacturing": [
+   23,
+   49,
+   6
+  ]
+ }
+}

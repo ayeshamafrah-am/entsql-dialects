@@ -1,0 +1,57 @@
+
+preds/p2/e6b_lodo_university_ent_test_sqlite.jsonl: n=250 dialect=sqlite  EX = 41.6%  (104/250)  non-executing = 45  [32s]
+  by difficulty/type:
+    date          36.8%  (7/19)
+    groupby       73.3%  (22/30)
+    having        38.9%  (7/18)
+    join2         35.0%  (14/40)
+    join3         13.8%  (4/29)
+    negation      42.1%  (8/19)
+    nested         3.4%  (1/29)
+    percent       50.0%  (9/18)
+    simple        81.2%  (26/32)
+    topn          37.5%  (6/16)
+  by database:
+    banking                       42.0%  (21/50)  errors 8
+    ecommerce                     40.0%  (20/50)  errors 11
+    hospital                      44.0%  (22/50)  errors 8
+    manufacturing                 44.0%  (22/50)  errors 4
+    university                    38.0%  (19/50)  errors 14
+
+preds/p2/e6b_lodo_university_ent_test_mysql.jsonl: n=247 dialect=mysql  EX = 45.3%  (112/247)  non-executing = 30  [79s]
+  by difficulty/type:
+    date          29.4%  (5/17)
+    groupby       70.0%  (21/30)
+    having        66.7%  (12/18)
+    join2         25.0%  (10/40)
+    join3         24.1%  (7/29)
+    negation      42.1%  (8/19)
+    nested        27.6%  (8/29)
+    percent       55.6%  (10/18)
+    simple        78.1%  (25/32)
+    topn          40.0%  (6/15)
+  by database:
+    banking                       38.0%  (19/50)  errors 5
+    ecommerce                     52.0%  (26/50)  errors 7
+    hospital                      42.9%  (21/49)  errors 5
+    manufacturing                 49.0%  (24/49)  errors 4
+    university                    44.9%  (22/49)  errors 9
+
+preds/p2/e6b_lodo_university_ent_test_postgres.jsonl: n=240 dialect=postgres  EX = 43.3%  (104/240)  non-executing = 43  [6s]
+  by difficulty/type:
+    date           7.7%  (1/13)
+    groupby       78.6%  (22/28)
+    having        55.6%  (10/18)
+    join2         27.5%  (11/40)
+    join3         13.8%  (4/29)
+    negation      47.4%  (9/19)
+    nested        20.7%  (6/29)
+    percent       47.1%  (8/17)
+    simple        81.2%  (26/32)
+    topn          46.7%  (7/15)
+  by database:
+    banking                       38.8%  (19/49)  errors 8
+    ecommerce                     44.7%  (21/47)  errors 11
+    hospital                      46.8%  (22/47)  errors 6
+    manufacturing                 46.9%  (23/49)  errors 6
+    university                    39.6%  (19/48)  errors 12

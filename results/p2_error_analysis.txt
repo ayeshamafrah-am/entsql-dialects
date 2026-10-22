@@ -1,0 +1,60 @@
+
+################ zs15
+bird_mysql                 n=1456 correct= 310 | unknown column=691  wrong result=359  syntax=39  group-by rule=25  other error=11  unknown table=9  dialect function/operator=6  timeout=3  subquery rows=2  ambiguous column=1
+bird_postgres              n=1423 correct= 301 | unknown column=631  wrong result=332  dialect function/operator=64  other error=34  group-by rule=23  syntax=21  unknown table=5  type mismatch=5  ambiguous column=4  subquery rows=2  timeout=1
+bird_sqlite                n=1534 correct= 361 | unknown column=683  wrong result=419  syntax=29  dialect function/operator=15  unknown table=11  group-by rule=9  gold error=3  timeout=2  ambiguous column=1  other error=1
+ent_mysql                  n= 392 correct=  93 | wrong result=192  unknown column=87  group-by rule=7  unknown table=7  other error=3  syntax=2  subquery rows=1
+ent_postgres               n= 380 correct=  85 | wrong result=174  unknown column=87  dialect function/operator=11  type mismatch=7  unknown table=6  other error=5  group-by rule=3  syntax=1  subquery rows=1
+ent_sqlite                 n= 400 correct=  84 | wrong result=184  unknown column=107  unknown table=12  group-by rule=6  dialect function/operator=6  syntax=1
+spider_mysql               n= 981 correct= 567 | wrong result=185  unknown column=169  group-by rule=39  other error=7  ambiguous column=5  syntax=5  unknown table=4
+spider_postgres            n= 979 correct= 564 | wrong result=194  unknown column=162  group-by rule=28  other error=12  type mismatch=9  ambiguous column=4  dialect function/operator=4  syntax=1  unknown table=1
+spider_sqlite              n=1034 correct= 631 | wrong result=218  unknown column=166  group-by rule=11  unknown table=6  dialect function/operator=2
+  by dialect (all sources): sqlite: unknown column 956, wrong result 821, syntax 30, unknown table 29 | mysql: unknown column 947, wrong result 736, group-by rule 71, syntax 46 | postgres: unknown column 880, wrong result 700, dialect function/operator 79, group-by rule 54
+
+################ sft_sqlite
+bird_mysql                 n=1456 correct= 436 | wrong result=527  unknown column=299  syntax=77  dialect function/operator=61  group-by rule=26  unknown table=16  other error=6  type mismatch=4  subquery rows=3  ambiguous column=1
+bird_postgres              n=1423 correct= 402 | wrong result=453  unknown column=327  syntax=118  dialect function/operator=61  group-by rule=26  unknown table=14  other error=13  type mismatch=7  timeout=1  subquery rows=1
+bird_sqlite                n=1534 correct= 544 | wrong result=662  unknown column=287  unknown table=15  syntax=14  dialect function/operator=5  gold error=3  other error=2  group-by rule=1  ambiguous column=1
+ent_mysql                  n= 392 correct=  94 | wrong result=194  unknown column=70  group-by rule=15  other error=7  unknown table=7  subquery rows=3  dialect function/operator=2
+ent_postgres               n= 380 correct=  76 | wrong result=183  unknown column=71  dialect function/operator=17  group-by rule=12  type mismatch=11  other error=5  unknown table=3  subquery rows=2
+ent_sqlite                 n= 400 correct=  96 | wrong result=221  unknown column=72  unknown table=5  group-by rule=4  dialect function/operator=1  syntax=1
+spider_mysql               n= 981 correct= 644 | wrong result=178  group-by rule=89  unknown column=58  unknown table=6  syntax=3  other error=1  subquery rows=1  ambiguous column=1
+spider_postgres            n= 979 correct= 661 | wrong result=160  group-by rule=89  unknown column=62  unknown table=3  other error=2  type mismatch=1  dialect function/operator=1
+spider_sqlite              n=1034 correct= 771 | wrong result=203  unknown column=55  unknown table=2  group-by rule=1  other error=1  ambiguous column=1
+  by dialect (all sources): sqlite: wrong result 1086, unknown column 414, unknown table 22, syntax 15 | mysql: wrong result 899, unknown column 427, group-by rule 130, syntax 80 | postgres: wrong result 796, unknown column 460, group-by rule 127, syntax 118
+
+################ sft_multi
+bird_mysql                 n=1456 correct= 565 | wrong result=654  unknown column=180  syntax=17  unknown table=16  other error=13  group-by rule=9  timeout=1  ambiguous column=1
+bird_postgres              n=1423 correct= 550 | wrong result=547  unknown column=178  dialect function/operator=59  other error=34  group-by rule=20  unknown table=14  syntax=12  type mismatch=9
+bird_sqlite                n=1534 correct= 601 | wrong result=681  unknown column=209  syntax=24  unknown table=7  dialect function/operator=4  group-by rule=3  gold error=3  ambiguous column=1  other error=1
+ent_mysql                  n= 392 correct=  94 | wrong result=243  unknown column=47  unknown table=3  group-by rule=2  subquery rows=2  timeout=1
+ent_postgres               n= 380 correct=  90 | wrong result=211  unknown column=45  dialect function/operator=13  type mismatch=7  other error=4  unknown table=4  group-by rule=2  subquery rows=2  timeout=1  syntax=1
+ent_sqlite                 n= 400 correct= 108 | wrong result=229  unknown column=54  unknown table=3  other error=3  group-by rule=1  dialect function/operator=1  syntax=1
+nohints_bird_mysql         n=1456 correct= 516 | wrong result=648  unknown column=252  syntax=14  other error=11  unknown table=8  group-by rule=5  subquery rows=1  ambiguous column=1
+nohints_bird_postgres      n=1423 correct= 493 | wrong result=545  unknown column=281  dialect function/operator=34  other error=28  unknown table=13  group-by rule=11  syntax=10  type mismatch=7  timeout=1
+nohints_bird_sqlite        n=1534 correct= 571 | wrong result=690  unknown column=242  syntax=11  unknown table=9  dialect function/operator=5  gold error=3  other error=2  group-by rule=1
+nohints_ent_mysql          n= 392 correct=  65 | wrong result=284  unknown column=31  subquery rows=4  unknown table=3  group-by rule=2  syntax=2  other error=1
+nohints_ent_postgres       n= 380 correct=  58 | wrong result=227  unknown column=60  dialect function/operator=13  type mismatch=10  unknown table=7  subquery rows=2  group-by rule=1  syntax=1  other error=1
+nohints_ent_sqlite         n= 400 correct=  65 | wrong result=267  unknown column=58  unknown table=5  dialect function/operator=3  group-by rule=1  ambiguous column=1
+nohints_spider_mysql       n= 981 correct= 713 | wrong result=220  unknown column=37  unknown table=5  group-by rule=3  other error=2  subquery rows=1
+nohints_spider_postgres    n= 979 correct= 696 | wrong result=205  unknown column=57  unknown table=8  group-by rule=6  dialect function/operator=4  type mismatch=2  other error=1
+nohints_spider_sqlite      n=1034 correct= 742 | wrong result=213  unknown column=72  unknown table=6  group-by rule=1
+notag_bird_mysql           n=1456 correct= 546 | wrong result=664  unknown column=205  unknown table=14  other error=13  syntax=8  group-by rule=4  subquery rows=1  timeout=1
+notag_bird_postgres        n=1423 correct= 526 | wrong result=601  unknown column=183  dialect function/operator=46  other error=29  unknown table=15  group-by rule=10  syntax=7  type mismatch=5  subquery rows=1
+notag_bird_sqlite          n=1534 correct= 577 | wrong result=708  unknown column=207  syntax=24  unknown table=8  gold error=3  group-by rule=3  dialect function/operator=2  timeout=1  ambiguous column=1
+notag_ent_mysql            n= 392 correct= 104 | wrong result=238  unknown column=46  group-by rule=2  subquery rows=1  other error=1
+notag_ent_postgres         n= 380 correct=  87 | wrong result=236  unknown column=34  dialect function/operator=9  type mismatch=5  syntax=3  unknown table=3  other error=3
+notag_ent_sqlite           n= 400 correct=  98 | wrong result=233  unknown column=55  unknown table=5  group-by rule=4  dialect function/operator=4  other error=1
+notag_spider_mysql         n= 981 correct= 747 | wrong result=205  unknown column=23  group-by rule=4  syntax=1  unknown table=1
+notag_spider_postgres      n= 979 correct= 752 | wrong result=191  unknown column=25  unknown table=3  type mismatch=2  group-by rule=2  dialect function/operator=2  other error=1  syntax=1
+notag_spider_sqlite        n=1034 correct= 774 | wrong result=199  unknown column=56  unknown table=2  syntax=1  group-by rule=1  ambiguous column=1
+spider_mysql               n= 981 correct= 746 | wrong result=194  unknown column=32  group-by rule=5  unknown table=2  other error=1  ambiguous column=1
+spider_postgres            n= 979 correct= 741 | wrong result=181  unknown column=42  unknown table=6  dialect function/operator=5  other error=2  group-by rule=2
+spider_sqlite              n=1034 correct= 794 | wrong result=192  unknown column=41  unknown table=4  syntax=2  ambiguous column=1
+  by dialect (all sources): sqlite: wrong result 3412, unknown column 994, syntax 63, unknown table 49 | mysql: wrong result 3350, unknown column 853, unknown table 52, syntax 42 | postgres: wrong result 2944, unknown column 905, dialect function/operator 185, other error 103
+
+################ e6a_k30
+ent_test_mysql             n= 247 correct= 108 | wrong result=113  unknown column=16  unknown table=4  other error=4  subquery rows=1  syntax=1
+ent_test_postgres          n= 240 correct= 109 | wrong result=96  unknown column=15  unknown table=6  other error=5  dialect function/operator=5  syntax=2  group-by rule=1  subquery rows=1
+ent_test_sqlite            n= 250 correct= 110 | wrong result=104  unknown column=26  unknown table=4  group-by rule=3  timeout=2  ambiguous column=1
+  by dialect (all sources): sqlite: wrong result 104, unknown column 26, unknown table 4, group-by rule 3 | mysql: wrong result 113, unknown column 16, unknown table 4, other error 4 | postgres: wrong result 96, unknown column 15, unknown table 6, other error 5

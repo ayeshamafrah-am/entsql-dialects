@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6b_lodo_manufacturing_ent_test_mysql.jsonl",
+ "n": 247,
+ "correct": 107,
+ "ex": 43.32,
+ "errors": 33,
+ "by_difficulty": {
+  "simple": [
+   23,
+   32
+  ],
+  "groupby": [
+   21,
+   30
+  ],
+  "join2": [
+   8,
+   40
+  ],
+  "join3": [
+   7,
+   29
+  ],
+  "topn": [
+   10,
+   15
+  ],
+  "nested": [
+   5,
+   29
+  ],
+  "negation": [
+   8,
+   19
+  ],
+  "date": [
+   3,
+   17
+  ],
+  "percent": [
+   9,
+   18
+  ],
+  "having": [
+   13,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   23,
+   49,
+   9
+  ],
+  "hospital": [
+   23,
+   49,
+   4
+  ],
+  "ecommerce": [
+   24,
+   50,
+   9
+  ],
+  "banking": [
+   20,
+   50,
+   5
+  ],
+  "manufacturing": [
+   17,
+   49,
+   6
+  ]
+ }
+}

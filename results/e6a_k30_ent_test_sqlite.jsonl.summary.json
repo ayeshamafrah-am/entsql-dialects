@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6a_k30_ent_test_sqlite.jsonl",
+ "n": 250,
+ "correct": 110,
+ "ex": 44.0,
+ "errors": 36,
+ "by_difficulty": {
+  "simple": [
+   28,
+   32
+  ],
+  "groupby": [
+   22,
+   30
+  ],
+  "join2": [
+   13,
+   40
+  ],
+  "join3": [
+   5,
+   29
+  ],
+  "topn": [
+   8,
+   16
+  ],
+  "nested": [
+   3,
+   29
+  ],
+  "negation": [
+   10,
+   19
+  ],
+  "date": [
+   4,
+   19
+  ],
+  "percent": [
+   8,
+   18
+  ],
+  "having": [
+   9,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   24,
+   50,
+   7
+  ],
+  "hospital": [
+   20,
+   50,
+   10
+  ],
+  "ecommerce": [
+   24,
+   50,
+   7
+  ],
+  "banking": [
+   20,
+   50,
+   8
+  ],
+  "manufacturing": [
+   22,
+   50,
+   4
+  ]
+ }
+}

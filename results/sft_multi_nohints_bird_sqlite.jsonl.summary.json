@@ -1,0 +1,78 @@
+{
+ "file": "preds/p2/sft_multi_nohints_bird_sqlite.jsonl",
+ "n": 1534,
+ "correct": 571,
+ "ex": 37.22,
+ "errors": 270,
+ "by_difficulty": {
+  "simple": [
+   403,
+   925
+  ],
+  "moderate": [
+   128,
+   464
+  ],
+  "challenging": [
+   40,
+   145
+  ]
+ },
+ "by_db": {
+  "california_schools": [
+   19,
+   89,
+   25
+  ],
+  "financial": [
+   26,
+   106,
+   27
+  ],
+  "toxicology": [
+   32,
+   145,
+   35
+  ],
+  "card_games": [
+   53,
+   191,
+   30
+  ],
+  "codebase_community": [
+   104,
+   186,
+   19
+  ],
+  "superhero": [
+   83,
+   129,
+   19
+  ],
+  "formula_1": [
+   41,
+   174,
+   36
+  ],
+  "european_football_2": [
+   49,
+   129,
+   24
+  ],
+  "thrombosis_prediction": [
+   54,
+   163,
+   29
+  ],
+  "student_club": [
+   96,
+   158,
+   14
+  ],
+  "debit_card_specializing": [
+   14,
+   64,
+   12
+  ]
+ }
+}

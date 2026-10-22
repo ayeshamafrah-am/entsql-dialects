@@ -1,0 +1,184 @@
+
+=== ent_test_mysql / other error
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT ANY_VALUE(`f`.`fullname`), COUNT(*) FROM `tbl_section` AS `se` JOIN `tbl_faculty` AS `f` ON `se`.`facultyid` = `f`.`facultyid` GROUP BY `f`.`facultyid` HAVING COUNT(*) > (SELECT AVG(COUNT(*)) FROM `tbl_section`);
+   S: error: (1111, 'Invalid use of group function')
+[H011] Q: How many doctors are there in each department?
+   P: SELECT `d`.`dept_nm`, COUNT(*) FROM `dr_mst` AS `d` JOIN `dept_mst` AS `d` ON `d`.`dept_cd` = `d`.`dept_cd` GROUP BY `d`.`dept_nm`;
+   S: error: (1066, "Not unique table/alias: 'd'")
+[E052] Q: Which customers have placed more orders than the average customer?
+   P: SELECT ANY_VALUE(`c`.`full_name`) FROM `orders` AS `o` JOIN `customers` AS `c` ON `o`.`customer_id` = `c`.`customer_id` GROUP BY `c`.`customer_id` HAVING COUNT(*) > (SELECT AVG(COUNT(*)) FROM `orders`);
+   S: error: (1111, 'Invalid use of group function')
+
+=== ent_test_mysql / subquery rows
+[B055] Q: How many card transactions were larger than the average transaction of the same card?
+   P: SELECT COUNT(*) FROM `cardtransactions` AS `t1` JOIN `cards` AS `t2` ON `t1`.`cardid` = `t2`.`cardid` WHERE `amount` > (SELECT AVG(`amount`) FROM `cardtransactions` AS `t3` JOIN `cards` AS `t4` ON `t3`.`cardid` = `t4`.`c
+   S: error: (1242, 'Subquery returns more than 1 row')
+
+=== ent_test_mysql / syntax
+[M068] Q: How many sales orders were shipped more than 10 days late?
+   P: SELECT COUNT(*) FROM `t_sales_order` WHERE (DATEDIFF(`shipped_dt`, '1970-01-01') + 2440587.5) - (DATEDIFF('1970-01-01', '1970-01-01' + INTERVAL `promised_dt`)) > 10;
+   S: error: (1064, "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the rig
+
+=== ent_test_mysql / unknown column
+[U032] Q: Which rooms in Krishna Hostel are currently occupied, and by whom?
+   P: SELECT DISTINCT `e`.`studentid`, `se`.`roomno` FROM `tbl_hostelallocation` AS `hal` JOIN `tbl_section` AS `se` ON `hal`.`sectionid` = `se`.`sectionid` JOIN `tbl_enrollment` AS `e` ON `se`.`enrollmentid` = `e`.`enrollment
+   S: error: (1054, "Unknown column 'se.enrollmentid' in 'on clause'")
+[U040] Q: Show the name, programme and hostel of every student from Bihar who lives in a hostel.
+   P: SELECT DISTINCT `s`.`fullname`, `s`.`programname`, `h`.`hostelname` FROM `tbl_student` AS `s` JOIN `tbl_hostelallocation` AS `ha` ON `s`.`studentid` = `ha`.`studentid` JOIN `tbl_hostel` AS `h` ON `ha`.`hostelid` = `h`.`h
+   S: error: (1054, "Unknown column 's.programname' in 'field list'")
+[U041] Q: What is the average attendance percentage of students in Lab courses?
+   P: SELECT AVG(CASE WHEN `e`.`present` = 1 THEN 1 ELSE 0 END) * 100 / COUNT(*) FROM `tbl_attendance` AS `a` JOIN `tbl_enrollment` AS `e` ON `a`.`enrollmentid` = `e`.`enrollmentid` JOIN `tbl_section` AS `se` ON `e`.`sectionid
+   S: error: (1054, "Unknown column 'e.present' in 'field list'")
+
+=== ent_test_mysql / unknown table
+[U047] Q: Which company offered the highest package, and how much?
+   P: SELECT `c`.`companyname`, `p`.`packagelpa` FROM `tbl_placement` AS `pl` JOIN `tbl_company` AS `c` ON `pl`.`companyname` = `c`.`compname` JOIN `tbl_program` AS `p` ON `pl`.`studentid` = `p`.`programid` ORDER BY `p`.`packa
+   S: error: (1146, "Table 'ent_university.tbl_company' doesn't exist")
+[U063] Q: Which companies had fewer than 75% of their job offers accepted?
+   P: SELECT ANY_VALUE(`c`.`companyname`), COUNT(*) FROM `tbl_placement` AS `pl` JOIN `tbl_company` AS `c` ON `pl`.`companyname` = `c`.`compname` WHERE `pl`.`accepted` = 1 GROUP BY `c`.`compname` HAVING SUM(`pl`.`offerdate`) *
+   S: error: (1146, "Table 'ent_university.tbl_company' doesn't exist")
+[B045] Q: Which three merchants received the most card spend?
+   P: SELECT ANY_VALUE(`mt`.`merchantname`), SUM(`ct`.`amount`) FROM `cardtransactions` AS `ct` JOIN `merchants` AS `mt` ON `ct`.`merchantname` = `mt`.`merchantid` GROUP BY `mt`.`merchantname` ORDER BY SUM(`ct`.`amount`) DESC 
+   S: error: (1146, "Table 'ent_banking.merchants' doesn't exist")
+
+=== ent_test_mysql / wrong result
+[U006] Q: Which hostels have a capacity of more than 85 beds?
+   P: SELECT `hostelname`, `capacity` FROM `tbl_hostel` WHERE `capacity` > 85;
+   S: wrong
+[U009] Q: Which scholarship schemes require a CGPA of at least 8?
+   P: SELECT `s`.`schemename` FROM `tbl_scholarship` AS `s` JOIN `tbl_studentscholarship` AS `ss` ON `s`.`scholarshipid` = `ss`.`scholarshipid` WHERE `ss`.`status` = 'Approved' AND `s`.`mincgpa` >= 8;
+   S: wrong
+[U011] Q: How many students are there in each programme?
+   P: SELECT `p`.`programname`, COUNT(*) FROM `tbl_enrollment` AS `e` JOIN `tbl_student` AS `s` ON `e`.`studentid` = `s`.`studentid` JOIN `tbl_program` AS `p` ON `s`.`programid` = `p`.`programid` GROUP BY `p`.`programname`;
+   S: wrong
+
+=== ent_test_postgres / dialect function/operator
+[U067] Q: Which hostel stays lasted more than three years? Show the student name and the dates.
+   P: SELECT DISTINCT "s"."fullname", "al"."fromdate", "al"."todate" FROM "tbl_hostelallocation" AS "al" JOIN "tbl_student" AS "s" ON "al"."studentid" = "s"."studentid" WHERE "al"."todate" - NULLIF("al"."fromdate", 'null') > 3
+   S: error: operator does not exist: text - text
+[H052] Q: Which admissions lasted longer than the average stay?
+   P: SELECT "pat_id", "adm_dt", "dis_dt" FROM "admission" WHERE "dis_dt" - "adm_dt" > (SELECT AVG("dis_dt" - "adm_dt") FROM "admission");
+   S: error: operator does not exist: text - text
+[B033] Q: Which branch has the highest total loan outstanding?
+   P: SELECT ANY_VALUE("b"."branchname") FROM "loans" AS "l" JOIN "accounts" AS "a" ON "l"."loanaccountno" = "a"."accountno" JOIN "branches" AS "b" ON "a"."branchid" = "b"."branchid" GROUP BY "b"."branchid" ORDER BY SUM("l"."o
+   S: error: operator does not exist: text = bigint
+
+=== ent_test_postgres / group-by rule
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT ANY_VALUE("f"."fullname"), COUNT(*) FROM "tbl_section" AS "se" JOIN "tbl_faculty" AS "f" ON "se"."facultyid" = "f"."facultyid" GROUP BY "f"."facultyid" HAVING COUNT(*) > (SELECT AVG(COUNT(*)) FROM "tbl_section");
+   S: error: aggregate function calls cannot be nested
+
+=== ent_test_postgres / other error
+[U033] Q: What is the average grade point of Computer Science students in core courses?
+   P: SELECT AVG("g"."gradepoint") FROM "tbl_enrollment" AS "e" JOIN "tbl_student" AS "s" ON "e"."studentid" = "s"."studentid" JOIN "tbl_section" AS "se" ON "e"."sectionid" = "se"."sectionid" JOIN "tbl_course" AS "c" ON "se"."
+   S: error: missing FROM-clause entry for table "g"
+[H011] Q: How many doctors are there in each department?
+   P: SELECT "d"."dept_nm", COUNT(*) FROM "dr_mst" AS "d" JOIN "dept_mst" AS "d" ON "d"."dept_cd" = "d"."dept_cd" GROUP BY "d"."dept_nm";
+   S: error: table name "d" specified more than once
+[H021] Q: List the patients diagnosed with dengue fever.
+   P: SELECT DISTINCT "p"."pat_nm" FROM "visit_diag" AS "v" JOIN "pat_mst" AS "p" ON "v"."appt_id" = "a"."appt_id" WHERE "v"."icd_cd" = 'DENGUE';
+   S: error: missing FROM-clause entry for table "a"
+
+=== ent_test_postgres / subquery rows
+[B055] Q: How many card transactions were larger than the average transaction of the same card?
+   P: SELECT COUNT(*) FROM "cardtransactions" AS "t1" JOIN "cards" AS "t2" ON "t1"."cardid" = "t2"."cardid" WHERE "amount" > (SELECT AVG("amount") FROM "cardtransactions" AS "s" JOIN "cards" AS "r" ON "s"."cardid" = "r"."cardi
+   S: error: more than one row returned by a subquery used as an expression
+
+=== ent_test_postgres / syntax
+[E066] Q: Which shipments took more than 7 days to deliver?
+   P: SELECT "shipped_date", "delivered_date" FROM "shipments" WHERE "delivered_date" - NULLIF("shipped_date", '') > '7' DAY;
+   S: error: syntax error at or near "DAY"
+[M016] Q: What is the average lead time of suppliers by state?
+   P: SELECT "s"."state", AVG("l"."lead_time_days") FROM "t_supplier" AS "s" JOIN "t_purchase_order" AS "o" ON "s"."supp_id" = "o"."supp_id" JOIN "t_grn" AS "g" ON "o"."po_id" = "g"."po_id" ON "s"."supp_id" = "g"."supp_id" GRO
+   S: error: syntax error at or near "ON"
+
+=== ent_test_postgres / unknown column
+[U032] Q: Which rooms in Krishna Hostel are currently occupied, and by whom?
+   P: SELECT DISTINCT "e"."studentid", "se"."roomno" FROM "tbl_hostelallocation" AS "hal" JOIN "tbl_section" AS "se" ON "hal"."sectionid" = "se"."sectionid" JOIN "tbl_enrollment" AS "e" ON "se"."enrollmentid" = "e"."enrollment
+   S: error: column hal.sectionid does not exist
+[U040] Q: Show the name, programme and hostel of every student from Bihar who lives in a hostel.
+   P: SELECT DISTINCT "s"."fullname", "p"."programname", "ha"."hostelname" FROM "tbl_student" AS "s" JOIN "tbl_hostelallocation" AS "ha" ON "s"."studentid" = "ha"."studentid" JOIN "tbl_placement" AS "pl" ON "s"."studentid" = "
+   S: error: column ha.hostelname does not exist
+[U041] Q: What is the average attendance percentage of students in Lab courses?
+   P: SELECT AVG(CASE WHEN "e"."present" = 1 THEN 1 ELSE 0 END) * 100 / NULLIF(COUNT(*), 0) FROM "tbl_attendance" AS "a" JOIN "tbl_enrollment" AS "e" ON "a"."enrollmentid" = "e"."enrollmentid" JOIN "tbl_section" AS "se" ON "e"
+   S: error: column e.present does not exist
+
+=== ent_test_postgres / unknown table
+[U047] Q: Which company offered the highest package, and how much?
+   P: SELECT "c"."companyname", "p"."packagelpa" FROM "tbl_placement" AS "pl" JOIN "tbl_company" AS "c" ON "pl"."companyname" = "c"."compname" JOIN "tbl_program" AS "p" ON "pl"."studentid" = "p"."programid" ORDER BY "p"."packa
+   S: error: relation "tbl_company" does not exist
+[U063] Q: Which companies had fewer than 75% of their job offers accepted?
+   P: SELECT ANY_VALUE("c"."companyname"), COUNT(*) FROM "tbl_placement" AS "pl" JOIN "tbl_company" AS "c" ON "pl"."companyname" = "c"."compname" WHERE "pl"."accepted" = 1 GROUP BY "c"."compname" HAVING COUNT(*) * 100 / NULLIF
+   S: error: relation "tbl_company" does not exist
+[B045] Q: Which three merchants received the most card spend?
+   P: SELECT ANY_VALUE("mt"."merchantname"), SUM("ct"."amount") FROM "cardtransactions" AS "ct" JOIN "merchants" AS "mt" ON "ct"."merchantname" = "mt"."merchantid" GROUP BY "mt"."merchantid" ORDER BY SUM("ct"."amount") DESC NU
+   S: error: relation "merchants" does not exist
+
+=== ent_test_postgres / wrong result
+[U006] Q: Which hostels have a capacity of more than 85 beds?
+   P: SELECT "hostelname", "capacity" FROM "tbl_hostel" WHERE "capacity" > 85;
+   S: wrong
+[U009] Q: Which scholarship schemes require a CGPA of at least 8?
+   P: SELECT "s"."schemename" FROM "tbl_scholarship" AS "s" JOIN "tbl_studentscholarship" AS "ss" ON "s"."scholarshipid" = "ss"."scholarshipid" WHERE "s"."mincgpa" >= 8;
+   S: wrong
+[U011] Q: How many students are there in each programme?
+   P: SELECT "p"."programname", COUNT(*) FROM "tbl_enrollment" AS "e" JOIN "tbl_student" AS "s" ON "e"."studentid" = "s"."studentid" JOIN "tbl_program" AS "p" ON "s"."programid" = "p"."programid" GROUP BY "p"."programname";
+   S: wrong
+
+=== ent_test_sqlite / ambiguous column
+[H011] Q: How many doctors are there in each department?
+   P: SELECT d.dept_nm, COUNT(*) FROM dr_mst d JOIN dept_mst d ON d.dept_cd = d.dept_cd GROUP BY d.dept_nm;
+   S: error: ambiguous column name: d.dept_cd
+
+=== ent_test_sqlite / group-by rule
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT F.FullName, COUNT(*) FROM tbl_Section SE JOIN tbl_Faculty F ON SE.FacultyID = F.FacultyID GROUP BY F.FacultyID HAVING COUNT(*) > (SELECT AVG(COUNT(*)) FROM tbl_Section);
+   S: error: misuse of aggregate function COUNT()
+[B053] Q: Which branches have more customers than the average branch?
+   P: SELECT b.BranchName FROM Customers c JOIN Branches b ON c.HomeBranchId = b.BranchId GROUP BY b.BranchId HAVING COUNT(*) > (SELECT AVG(COUNT(*)) FROM Customers);
+   S: error: misuse of aggregate function COUNT()
+[M055] Q: Which products have a list price above the average of their family?
+   P: SELECT p.prod_name, p.list_price FROM t_product p WHERE p.list_price > (SELECT AVG(l.list_price) FROM t_product l JOIN t_bom b ON l.prod_id = b.prod_id GROUP BY l.prod_id HAVING AVG(l.list_price) > AVG(p.list_price));
+   S: error: misuse of aggregate: AVG()
+
+=== ent_test_sqlite / timeout
+[B055] Q: How many card transactions were larger than the average transaction of the same card?
+   P: SELECT COUNT(*) FROM CardTransactions AS T1 JOIN Cards AS T2 ON T1.CardId = T2.CardId WHERE T1.Amount > (SELECT AVG(Amount) FROM CardTransactions WHERE CardId = T2.CardId);
+   S: error: interrupted
+[B061] Q: Which active accounts had no transaction in 2025?
+   P: SELECT a.AccountNo FROM Accounts a WHERE a.Status = 'Active' AND NOT EXISTS (SELECT 1 FROM Transactions t WHERE t.AccountId = a.AccountId AND t.TxnDate = '2025-12-31');
+   S: error: interrupted
+
+=== ent_test_sqlite / unknown column
+[U043] Q: Who are the five students with the highest total marks in any course in 2024-25?
+   P: SELECT S.FullName, SUM(E.TotalMarks) AS tot FROM tbl_Enrollment E JOIN tbl_Student S ON E.StudentID = S.StudentID WHERE E.AcademicYear = '2024-25' GROUP BY S.StudentID ORDER BY tot DESC LIMIT 5;
+   S: error: no such column: E.AcademicYear
+[U056] Q: Who received the single largest scholarship amount?
+   P: SELECT T1.FullName, T2.AmountAwarded FROM tbl_StudentScholarship AS T1 JOIN tbl_Scholarship AS T2 ON T1.ScholarshipID = T2.ScholarshipID ORDER BY T2.AmountAwarded DESC LIMIT 1;
+   S: error: no such column: T1.FullName
+[U067] Q: Which hostel stays lasted more than three years? Show the student name and the dates.
+   P: SELECT DISTINCT T1.FullName, T2.FromDate, T2.ToDate FROM tbl_StudentScholarship AS T1 JOIN tbl_HostelAllocation AS T2 ON T1.StudentID = T2.StudentID WHERE T2.ToDate - T2.FromDate > 3 AND T1.Status = 'Approved';
+   S: error: no such column: T1.FullName
+
+=== ent_test_sqlite / unknown table
+[U063] Q: Which companies had fewer than 75% of their job offers accepted?
+   P: SELECT CompanyName FROM Placements WHERE ACCEPTED = 1 GROUP BY CompanyName HAVING COUNT(*) * 100 / ( SELECT COUNT(*) FROM Placement ) < 75;
+   S: error: no such table: Placements
+[H035] Q: List the patients who had an abnormal HbA1c result and were diagnosed with type 2 diabetes.
+   P: SELECT DISTINCT p.pat_nm FROM lab_order l JOIN diagnosis d ON l.icd_cd = d.icd_cd JOIN appt a ON l.appt_id = a.appt_id JOIN pat_mst p ON a.pat_id = p.pat_id WHERE d.diag_desc = 'Type 2 diabetes' AND l.abnormal_flg = 1 AN
+   S: error: no such table: diagnosis
+[E072] Q: What is the cash-on-delivery share of orders in each state?
+   P: SELECT s.state, 100.0 * SUM(CASE WHEN o.payment_status = 'Pending' THEN 1 ELSE 0 END) / COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id JOIN states s ON c.state = s.state GROUP BY s.state;
+   S: error: no such table: states
+
+=== ent_test_sqlite / wrong result
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT AnnualFeeINR FROM tbl_Program WHERE ProgramCode = 'MBA';
+   S: wrong
+[U009] Q: Which scholarship schemes require a CGPA of at least 8?
+   P: SELECT SchemeName FROM tbl_Scholarship WHERE MinCGPA = 8;
+   S: wrong
+[U021] Q: Names of MBA students who stay in a hostel.
+   P: SELECT DISTINCT S.FullName FROM tbl_Student S JOIN tbl_Placement PL ON S.StudentID = PL.StudentID WHERE S.Status = 'Graduated' AND S.ProgramID IN (SELECT ProgramID FROM tbl_Program WHERE Level = 'MBA') AND S.StudentID IN
+   S: wrong

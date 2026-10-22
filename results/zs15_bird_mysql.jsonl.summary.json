@@ -1,0 +1,78 @@
+{
+ "file": "preds/p2/zs15_bird_mysql.jsonl",
+ "n": 1456,
+ "correct": 310,
+ "ex": 21.29,
+ "errors": 787,
+ "by_difficulty": {
+  "simple": [
+   241,
+   885
+  ],
+  "moderate": [
+   54,
+   435
+  ],
+  "challenging": [
+   15,
+   136
+  ]
+ },
+ "by_db": {
+  "california_schools": [
+   5,
+   72,
+   60
+  ],
+  "financial": [
+   16,
+   102,
+   54
+  ],
+  "toxicology": [
+   29,
+   141,
+   73
+  ],
+  "card_games": [
+   27,
+   184,
+   89
+  ],
+  "codebase_community": [
+   61,
+   180,
+   62
+  ],
+  "superhero": [
+   52,
+   127,
+   64
+  ],
+  "formula_1": [
+   28,
+   167,
+   79
+  ],
+  "european_football_2": [
+   19,
+   118,
+   74
+  ],
+  "thrombosis_prediction": [
+   9,
+   148,
+   124
+  ],
+  "student_club": [
+   51,
+   154,
+   75
+  ],
+  "debit_card_specializing": [
+   13,
+   63,
+   33
+  ]
+ }
+}

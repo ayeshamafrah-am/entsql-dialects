@@ -1,0 +1,275 @@
+{
+ "bird_mysql": {
+  "correct": 565,
+  "wrong result": 654,
+  "unknown column": 180,
+  "group-by rule": 9,
+  "syntax": 17,
+  "unknown table": 16,
+  "other error": 13,
+  "timeout": 1,
+  "ambiguous column": 1
+ },
+ "bird_postgres": {
+  "wrong result": 547,
+  "correct": 550,
+  "type mismatch": 9,
+  "unknown column": 178,
+  "group-by rule": 20,
+  "other error": 34,
+  "unknown table": 14,
+  "dialect function/operator": 59,
+  "syntax": 12
+ },
+ "bird_sqlite": {
+  "wrong result": 681,
+  "correct": 601,
+  "unknown column": 209,
+  "syntax": 24,
+  "group-by rule": 3,
+  "unknown table": 7,
+  "gold error": 3,
+  "dialect function/operator": 4,
+  "ambiguous column": 1,
+  "other error": 1
+ },
+ "ent_mysql": {
+  "correct": 94,
+  "wrong result": 243,
+  "unknown column": 47,
+  "group-by rule": 2,
+  "subquery rows": 2,
+  "timeout": 1,
+  "unknown table": 3
+ },
+ "ent_postgres": {
+  "correct": 90,
+  "wrong result": 211,
+  "dialect function/operator": 13,
+  "unknown column": 45,
+  "group-by rule": 2,
+  "type mismatch": 7,
+  "subquery rows": 2,
+  "other error": 4,
+  "timeout": 1,
+  "syntax": 1,
+  "unknown table": 4
+ },
+ "ent_sqlite": {
+  "correct": 108,
+  "wrong result": 229,
+  "unknown column": 54,
+  "unknown table": 3,
+  "group-by rule": 1,
+  "other error": 3,
+  "dialect function/operator": 1,
+  "syntax": 1
+ },
+ "nohints_bird_mysql": {
+  "wrong result": 648,
+  "unknown column": 252,
+  "correct": 516,
+  "unknown table": 8,
+  "other error": 11,
+  "subquery rows": 1,
+  "syntax": 14,
+  "group-by rule": 5,
+  "ambiguous column": 1
+ },
+ "nohints_bird_postgres": {
+  "correct": 493,
+  "wrong result": 545,
+  "group-by rule": 11,
+  "unknown column": 281,
+  "other error": 28,
+  "syntax": 10,
+  "timeout": 1,
+  "unknown table": 13,
+  "dialect function/operator": 34,
+  "type mismatch": 7
+ },
+ "nohints_bird_sqlite": {
+  "correct": 571,
+  "syntax": 11,
+  "wrong result": 690,
+  "unknown column": 242,
+  "group-by rule": 1,
+  "unknown table": 9,
+  "other error": 2,
+  "gold error": 3,
+  "dialect function/operator": 5
+ },
+ "nohints_ent_mysql": {
+  "correct": 65,
+  "wrong result": 284,
+  "unknown table": 3,
+  "unknown column": 31,
+  "subquery rows": 4,
+  "group-by rule": 2,
+  "syntax": 2,
+  "other error": 1
+ },
+ "nohints_ent_postgres": {
+  "correct": 58,
+  "wrong result": 227,
+  "unknown table": 7,
+  "unknown column": 60,
+  "dialect function/operator": 13,
+  "group-by rule": 1,
+  "type mismatch": 10,
+  "subquery rows": 2,
+  "syntax": 1,
+  "other error": 1
+ },
+ "nohints_ent_sqlite": {
+  "correct": 65,
+  "wrong result": 267,
+  "unknown column": 58,
+  "unknown table": 5,
+  "group-by rule": 1,
+  "dialect function/operator": 3,
+  "ambiguous column": 1
+ },
+ "nohints_spider_mysql": {
+  "correct": 713,
+  "wrong result": 220,
+  "unknown column": 37,
+  "unknown table": 5,
+  "other error": 2,
+  "group-by rule": 3,
+  "subquery rows": 1
+ },
+ "nohints_spider_postgres": {
+  "correct": 696,
+  "wrong result": 205,
+  "unknown column": 57,
+  "unknown table": 8,
+  "type mismatch": 2,
+  "group-by rule": 6,
+  "other error": 1,
+  "dialect function/operator": 4
+ },
+ "nohints_spider_sqlite": {
+  "correct": 742,
+  "wrong result": 213,
+  "unknown column": 72,
+  "unknown table": 6,
+  "group-by rule": 1
+ },
+ "notag_bird_mysql": {
+  "correct": 546,
+  "wrong result": 664,
+  "unknown column": 205,
+  "unknown table": 14,
+  "syntax": 8,
+  "group-by rule": 4,
+  "other error": 13,
+  "subquery rows": 1,
+  "timeout": 1
+ },
+ "notag_bird_postgres": {
+  "correct": 526,
+  "wrong result": 601,
+  "unknown column": 183,
+  "other error": 29,
+  "unknown table": 15,
+  "dialect function/operator": 46,
+  "type mismatch": 5,
+  "syntax": 7,
+  "group-by rule": 10,
+  "subquery rows": 1
+ },
+ "notag_bird_sqlite": {
+  "wrong result": 708,
+  "correct": 577,
+  "unknown column": 207,
+  "syntax": 24,
+  "dialect function/operator": 2,
+  "unknown table": 8,
+  "timeout": 1,
+  "gold error": 3,
+  "group-by rule": 3,
+  "ambiguous column": 1
+ },
+ "notag_ent_mysql": {
+  "correct": 104,
+  "wrong result": 238,
+  "unknown column": 46,
+  "group-by rule": 2,
+  "subquery rows": 1,
+  "other error": 1
+ },
+ "notag_ent_postgres": {
+  "correct": 87,
+  "wrong result": 236,
+  "unknown column": 34,
+  "syntax": 3,
+  "dialect function/operator": 9,
+  "unknown table": 3,
+  "other error": 3,
+  "type mismatch": 5
+ },
+ "notag_ent_sqlite": {
+  "correct": 98,
+  "wrong result": 233,
+  "unknown column": 55,
+  "group-by rule": 4,
+  "dialect function/operator": 4,
+  "unknown table": 5,
+  "other error": 1
+ },
+ "notag_spider_mysql": {
+  "correct": 747,
+  "wrong result": 205,
+  "unknown column": 23,
+  "syntax": 1,
+  "group-by rule": 4,
+  "unknown table": 1
+ },
+ "notag_spider_postgres": {
+  "correct": 752,
+  "wrong result": 191,
+  "unknown column": 25,
+  "other error": 1,
+  "type mismatch": 2,
+  "syntax": 1,
+  "group-by rule": 2,
+  "dialect function/operator": 2,
+  "unknown table": 3
+ },
+ "notag_spider_sqlite": {
+  "correct": 774,
+  "wrong result": 199,
+  "unknown column": 56,
+  "syntax": 1,
+  "group-by rule": 1,
+  "ambiguous column": 1,
+  "unknown table": 2
+ },
+ "spider_mysql": {
+  "correct": 746,
+  "wrong result": 194,
+  "unknown column": 32,
+  "other error": 1,
+  "group-by rule": 5,
+  "unknown table": 2,
+  "ambiguous column": 1
+ },
+ "spider_postgres": {
+  "correct": 741,
+  "wrong result": 181,
+  "unknown column": 42,
+  "unknown table": 6,
+  "dialect function/operator": 5,
+  "other error": 2,
+  "group-by rule": 2
+ },
+ "spider_sqlite": {
+  "correct": 794,
+  "wrong result": 192,
+  "unknown column": 41,
+  "syntax": 2,
+  "ambiguous column": 1,
+  "unknown table": 4
+ }
+}

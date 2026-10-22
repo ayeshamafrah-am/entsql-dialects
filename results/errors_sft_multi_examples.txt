@@ -1,0 +1,205 @@
+
+=== ent_mysql / group-by rule
+[U047] Q: Which company offered the highest package, and how much?
+   P: SELECT `companyname`, MAX(`packagelpa`) FROM `tbl_placement`;
+   S: error: (1140, "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'ent_university
+[M034] Q: What is the material cost of one unit of each product according to its bill of materials?
+   P: SELECT ANY_VALUE(`t1`.`mat_desc`) * `t2`.`qty_per_unit` FROM `t_material` AS `t1` JOIN `t_bom` AS `t2` ON `t1`.`mat_id` = `t2`.`mat_id` GROUP BY `t2`.`mat_id`;
+   S: error: (1055, "Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'ent_manufacturing.t2.q
+
+=== ent_mysql / subquery rows
+[H056] Q: List the staff members who earn more than the average salary of their own role.
+   P: SELECT `staff_nm` FROM `staff_mst` WHERE `salary` > (SELECT AVG(`salary`) FROM `staff_mst` GROUP BY `role`);
+   S: error: (1242, 'Subquery returns more than 1 row')
+[B054] Q: Which customers earn more than the average income of their state?
+   P: SELECT `customername` FROM `customers` WHERE `annualincome` > (SELECT AVG(`annualincome`) FROM `customers` GROUP BY `state`);
+   S: error: (1242, 'Subquery returns more than 1 row')
+
+=== ent_mysql / timeout
+[E025] Q: What is the total revenue from Mobiles (delivered orders)?
+   P: SELECT SUM(`t1`.`selling_price`) FROM `products` AS `t1` JOIN `orders` AS `t2` ON TRUE JOIN `order_items` AS `t3` ON TRUE JOIN `inventory` AS `t4` ON `t1`.`product_id` = `t4`.`product_id` WHERE `t1`.`category_id` IN (SEL
+   S: error: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')
+
+=== ent_mysql / unknown column
+[U021] Q: Names of MBA students who stay in a hostel.
+   P: SELECT `t1`.`fullname` FROM `tbl_student` AS `t1` JOIN `tbl_hostelallocation` AS `t2` ON TRUE JOIN `tbl_section` AS `t3` ON TRUE JOIN `tbl_enrollment` AS `t4` ON `t1`.`studentid` = `t2`.`studentid` AND `t2`.`sectionid` =
+   S: error: (1054, "Unknown column 't2.sectionid' in 'on clause'")
+[U032] Q: Which rooms in Krishna Hostel are currently occupied, and by whom?
+   P: SELECT `t1`.`roomno`, `t2`.`fullname` FROM `tbl_hostelallocation` AS `t1` JOIN `tbl_faculty` AS `t2` ON `t1`.`facultyid` = `t2`.`facultyid` JOIN `tbl_hostel` AS `t3` ON `t1`.`hostelid` = `t3`.`hostelid` WHERE `t3`.`hoste
+   S: error: (1054, "Unknown column 't1.facultyid' in 'on clause'")
+[U034] Q: Which campus has the most students receiving scholarships?
+   P: SELECT ANY_VALUE(`t1`.`campusname`) FROM `tbl_campus` AS `t1` JOIN `tbl_student` AS `t2` ON TRUE JOIN `tbl_studentscholarship` AS `t3` ON `t1`.`campusid` = `t2`.`campusid` AND `t2`.`studentid` = `t3`.`studentid` GROUP BY
+   S: error: (1054, "Unknown column 't2.campusid' in 'on clause'")
+
+=== ent_mysql / unknown table
+[M031] Q: Which quality checks on Gearbox products failed?
+   P: SELECT `t3`.`prod_name`, `t2`.`defect_type` FROM `t_quality_check` AS `t1` JOIN `t_wo_line` AS `t2` ON `t1`.`wo_id` = `t2`.`wo_id` JOIN `t_product` AS `t3` ON `t2`.`prod_id` = `t3`.`prod_id` WHERE `t3`.`prod_name` = 'Gea
+   S: error: (1146, "Table 'ent_manufacturing.t_wo_line' doesn't exist")
+[M061] Q: Which products have never been sold?
+   P: SELECT `prod_name` FROM `t_product` WHERE NOT `prod_id` IN (SELECT `prod_id` FROM `t_sale_order`);
+   S: error: (1146, "Table 'ent_manufacturing.t_sale_order' doesn't exist")
+[M077] Q: For each plant, how many work orders are completed, in progress and planned?
+   P: SELECT COUNT(*), `t1`.`plant_id`, 'Completed' FROM `t_work_order` AS `t1` JOIN `t_wo_status` AS `t2` ON `t1`.`wo_status` = `t2`.`wo_status_id` WHERE `t2`.`status_name` = 'Completed' GROUP BY `t1`.`plant_id` UNION ALL SEL
+   S: error: (1146, "Table 'ent_manufacturing.t_wo_status' doesn't exist")
+
+=== ent_mysql / wrong result
+[U002] Q: List the names of faculty members who joined in 2021 or later.
+   P: SELECT `fullname` FROM `tbl_faculty` WHERE LOWER(`joindate`) LIKE LOWER('2021%');
+   S: wrong
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT `coursetitle` FROM `tbl_course` WHERE `coursetype` = 'Elective' AND `credits` = 4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT `annualfeeinr` FROM `tbl_program` WHERE `programname` = 'MBA';
+   S: wrong
+
+=== ent_postgres / dialect function/operator
+[U008] Q: Show the roll numbers and names of students admitted in 2025.
+   P: SELECT "t1"."rollno", "t1"."fullname" FROM "tbl_student" AS "t1" JOIN "tbl_enrollment" AS "t2" ON "t1"."studentid" = "t2"."studentid" WHERE LOWER("t1"."admissionyear") LIKE LOWER('2025');
+   S: error: function lower(bigint) does not exist
+[U033] Q: What is the average grade point of Computer Science students in core courses?
+   P: SELECT AVG("t1"."grade") FROM "tbl_enrollment" AS "t1" JOIN "tbl_section" AS "t2" ON "t1"."sectionid" = "t2"."sectionid" JOIN "tbl_course" AS "t3" ON "t2"."courseid" = "t3"."courseid" JOIN "tbl_department" AS "t4" ON "t3
+   S: error: function avg(text) does not exist
+[U067] Q: Which hostel stays lasted more than three years? Show the student name and the dates.
+   P: SELECT "t1"."fullname", "t2"."fromdate", "t2"."todate" FROM "tbl_student" AS "t1" JOIN "tbl_hostelallocation" AS "t2" ON "t1"."studentid" = "t2"."studentid" WHERE "t2"."todate" - "t2"."fromdate" > 365*3;
+   S: error: operator does not exist: text - text
+
+=== ent_postgres / group-by rule
+[U047] Q: Which company offered the highest package, and how much?
+   P: SELECT "companyname", MAX("packagelpa") FROM "tbl_placement";
+   S: error: column "tbl_placement.companyname" must appear in the GROUP BY clause or be used in an aggregate function
+[E057] Q: Which products have never been reviewed but have been sold at least 10 times?
+   P: SELECT ANY_VALUE("t1"."product_name") FROM "products" AS "t1" JOIN "inventory" AS "t2" ON "t1"."product_id" = "t2"."product_id" GROUP BY "t1"."product_id" HAVING COUNT(*) >= 10 INTERSECT SELECT "t3"."product_name" FROM "
+   S: error: column "t3.product_name" must appear in the GROUP BY clause or be used in an aggregate function
+
+=== ent_postgres / other error
+[H063] Q: Which chronic diagnoses have never been the admitting diagnosis in the Intensive Care Unit?
+   P: SELECT "t1"."diag_desc" FROM "diag_mst" AS "t1" JOIN "admission" AS "t2" ON "t1"."icd_cd" = "t2"."icd_cd" EXCEPT SELECT "t1"."diag_desc", "t2"."icd_cd" FROM "diag_mst" AS "t1" JOIN "admission" AS "t2" ON "t1"."icd_cd" = 
+   S: error: each EXCEPT query must have the same number of columns
+[B057] Q: Which employees manage a branch that has at least one NPA loan?
+   P: SELECT "t1"."empname" FROM "employees" AS "t1" JOIN "branches" AS "t2" ON "t1"."branchid" = "t2"."branchid" WHERE "t2"."branchid" IN (SELECT DISTINCT "t3"."branchid" FROM "loans" AS "t3") AND "t3"."status" = 'NPA';
+   S: error: missing FROM-clause entry for table "t3"
+[M030] Q: What is the total quantity ordered of Bearing 6204 across all purchase orders?
+   P: SELECT SUM("t_po_line"."qty_ordered") FROM "t_purchase_order" AS "t1" JOIN "t_po_line" AS "t2" ON "t1"."po_id" = "t2"."po_id" WHERE "t_product"."prod_name" = 'Bearing 6204';
+   S: error: invalid reference to FROM-clause entry for table "t_po_line"
+
+=== ent_postgres / subquery rows
+[H056] Q: List the staff members who earn more than the average salary of their own role.
+   P: SELECT "staff_nm" FROM "staff_mst" WHERE "salary" > (SELECT AVG("salary") FROM "staff_mst" GROUP BY "role");
+   S: error: more than one row returned by a subquery used as an expression
+[B054] Q: Which customers earn more than the average income of their state?
+   P: SELECT "customername" FROM "customers" WHERE "annualincome" > (SELECT AVG("annualincome") FROM "customers" GROUP BY "state");
+   S: error: more than one row returned by a subquery used as an expression
+
+=== ent_postgres / syntax
+[B039] Q: What is the average resolution time in days of complaints handled by each employee designation?
+   P: SELECT ANY_VALUE("t1"."designation"), AVG(("julianday(now())" - "julianday("t2"."resolveddate")) / NULLIF(24 * 60 * 60, 0) FROM "employees" AS "t1" JOIN "complaints" AS "t2" ON "t1"."empid" = "t2"."assignedempid" GROUP B
+   S: error: syntax error at or near "t2"
+
+=== ent_postgres / timeout
+[E025] Q: What is the total revenue from Mobiles (delivered orders)?
+   P: SELECT SUM("t1"."selling_price") FROM "products" AS "t1" INNER JOIN "orders" AS "t2" ON TRUE INNER JOIN "order_items" AS "t3" ON TRUE INNER JOIN "inventory" AS "t4" ON "t1"."product_id" = "t4"."product_id" WHERE "t1"."ca
+   S: error: canceling statement due to statement timeout
+
+=== ent_postgres / type mismatch
+[H026] Q: Which lab results were abnormal for patient UH0000001?
+   P: SELECT "t1"."test_nm", "t2"."result_val" FROM "lab_test_mst" AS "t1" JOIN "lab_order" AS "t2" ON "t1"."test_cd" = "t2"."test_cd" WHERE "t2"."result_val" > "t1"."normal_high" OR "t2"."result_val" < "t1"."normal_low" AND "
+   S: error: invalid input syntax for type bigint: "UH0000001"
+[H066] Q: Which patients are older than 70 years as of 1 January 2026?
+   P: SELECT "pat_id" FROM "pat_mst" WHERE "dob" < '2026-01-01' - INTERVAL '70' YEAR;
+   S: error: invalid input syntax for type interval: "2026-01-01"
+[H073] Q: What share of lab results were abnormal for each test?
+   P: SELECT COUNT(*) * 100 / NULLIF(COUNT(DISTINCT "test_cd"), 0) FROM "lab_order" WHERE "abnormal_flg" = 'Y';
+   S: error: invalid input syntax for type bigint: "Y"
+
+=== ent_postgres / unknown column
+[U011] Q: How many students are there in each programme?
+   P: SELECT COUNT(*), "t1"."programname" FROM "tbl_program" AS "t1" JOIN "tbl_studentscholarship" AS "t2" ON "t1"."programid" = "t2"."programid" GROUP BY "t1"."programname";
+   S: error: column t2.programid does not exist
+[U021] Q: Names of MBA students who stay in a hostel.
+   P: SELECT DISTINCT "t1"."fullname" FROM "tbl_student" AS "t1" JOIN "tbl_hostelallocation" AS "t2" ON TRUE JOIN "tbl_section" AS "t3" ON TRUE JOIN "tbl_enrollment" AS "t4" ON "t1"."studentid" = "t2"."studentid" AND "t2"."sec
+   S: error: column t2.sectionid does not exist
+[U029] Q: Which students got grade O in the course CSE101-type courses of the Computer Science department? (list student names and course codes)
+   P: SELECT "t3"."fullname", "t2"."coursecode" FROM "tbl_enrollment" AS "t1" JOIN "tbl_section" AS "t2" ON "t1"."sectionid" = "t2"."sectionid" JOIN "tbl_student" AS "t3" ON "t1"."studentid" = "t3"."studentid" JOIN "tbl_course
+   S: error: column t2.coursecode does not exist
+
+=== ent_postgres / unknown table
+[M031] Q: Which quality checks on Gearbox products failed?
+   P: SELECT DISTINCT "t1"."defect_type" FROM "t_quality_check" AS "t1" JOIN "t_wo" AS "t2" ON "t1"."wo_id" = "t2"."wo_id" JOIN "t_work_order" AS "t3" ON "t2"."wo_id" = "t3"."wo_id" JOIN "t_product" AS "t4" ON "t3"."prod_id" =
+   S: error: relation "t_wo" does not exist
+[M042] Q: How many defective units were found per product family?
+   P: SELECT COUNT(*), "t_product"."prod_family" FROM "t_product" JOIN "t_so_line" ON TRUE JOIN "t_sales_order" ON TRUE JOIN "t_order_item" ON "t_product"."prod_id" = "t_so_line"."prod_id" AND "t_so_line"."so_id" = "t_sales_or
+   S: error: relation "t_order_item" does not exist
+[M061] Q: Which products have never been sold?
+   P: SELECT "prod_code" FROM "t_product" EXCEPT SELECT "prod_code" FROM "t_sale_order";
+   S: error: relation "t_sale_order" does not exist
+
+=== ent_postgres / wrong result
+[U002] Q: List the names of faculty members who joined in 2021 or later.
+   P: SELECT "fullname" FROM "tbl_faculty" WHERE LOWER("joindate") LIKE LOWER('2021%');
+   S: wrong
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT "coursetitle" FROM "tbl_course" WHERE "coursetype" = 'Elective' AND "credits" = 4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT "annualfeeinr" FROM "tbl_program" WHERE "programname" = 'MBA';
+   S: wrong
+
+=== ent_sqlite / dialect function/operator
+[H069] Q: How many doctors joined the hospital in each year?
+   P: SELECT YEAR(join_dt) ,  count(*) FROM dr_mst GROUP BY YEAR(join_dt);
+   S: error: no such function: YEAR
+
+=== ent_sqlite / group-by rule
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT T1.FullName FROM tbl_Faculty AS T1 JOIN tbl_Section AS T2 ON T1.FacultyID  =  T2.FacultyID GROUP BY T1.FullName HAVING count(*)  >  (SELECT avg(count(*)) FROM tbl_Section);
+   S: error: misuse of aggregate function count()
+
+=== ent_sqlite / other error
+[H064] Q: Which prescriptions were not purchased from the hospital pharmacy?
+   P: SELECT * FROM prescription EXCEPT SELECT * FROM pharmacy_sale;
+   S: error: SELECTs to the left and right of EXCEPT do not have the same number of result columns
+[M062] Q: Which completed work orders had no quality check?
+   P: SELECT * FROM t_work_order WHERE wo_status = 'Completed' EXCEPT SELECT * FROM t_work_order JOIN t_quality_check ON t_work_order.wo_id  =  t_quality_check.wo_id;
+   S: error: SELECTs to the left and right of EXCEPT do not have the same number of result columns
+[M064] Q: Which closed purchase orders have no goods receipt?
+   P: SELECT * FROM t_purchase_order WHERE po_status = 'Closed' EXCEPT SELECT * FROM t_grn;
+   S: error: SELECTs to the left and right of EXCEPT do not have the same number of result columns
+
+=== ent_sqlite / syntax
+[M031] Q: Which quality checks on Gearbox products failed?
+   P: SELECT T1.cust_name FROM t_customer AS T1 JOIN t_sales_order AS T2 ON T1.cust_id = T2.cust_id JOIN t_product AS T3 ON T2.prod_id = T3.prod_id WHERE T3.prod_name = "Gearbox" AND T1.segment = "Retail" INTERSECT SELECT T1.c
+   S: error: near "INNER": syntax error
+
+=== ent_sqlite / unknown column
+[U008] Q: Show the roll numbers and names of students admitted in 2025.
+   P: SELECT T1.RollNo ,  T1.FullName FROM tbl_student AS T1 JOIN tbl_enrollment AS T2 ON T1.StudentID = T2.StudentID WHERE T2.AcademicYear = "2025";
+   S: error: no such column: T2.AcademicYear
+[U012] Q: What is the average annual fee for each programme level?
+   P: SELECT avg(TotalFee) ,  LEVEL FROM tbl_program GROUP BY LEVEL;
+   S: error: no such column: TotalFee
+[U032] Q: Which rooms in Krishna Hostel are currently occupied, and by whom?
+   P: SELECT T2.RoomNo ,  T3.FullName FROM tbl_hostel AS T1 JOIN tbl_hostelallocation AS T2 ON T1.HostelID  =  T2.HostelID JOIN tbl_faculty AS T3 ON T2.FacultyID  =  T3.FacultyID WHERE T1.HostelName  =  "Krishna Hostel";
+   S: error: no such column: T2.FacultyID
+
+=== ent_sqlite / unknown table
+[U042] Q: Which female students of the North Campus have been awarded a Central Government scholarship?
+   P: SELECT T3.FullName FROM tbl_Campus AS T1 JOIN tbl_Dept AS T2 ON T1.campusid = T2.campusid JOIN tbl_student AS T3 ON T2.deptid = T3.deptid JOIN tbl_studentscholarship AS T4 ON T3.studentid = T4.studentid JOIN tbl_scholars
+   S: error: no such table: tbl_Dept
+[B045] Q: Which three merchants received the most card spend?
+   P: SELECT T2.merchantname FROM cardtransactions AS T1 JOIN merchantlist AS T2 ON T1.merchantcategory  =  T2.merchantid GROUP BY T2.merchantname ORDER BY sum(T1.amount) DESC LIMIT 3;
+   S: error: no such table: merchantlist
+[M061] Q: Which products have never been sold?
+   P: SELECT prod_name FROM t_product WHERE prod_id NOT IN (SELECT prod_id FROM t_sale_order);
+   S: error: no such table: t_sale_order
+
+=== ent_sqlite / wrong result
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT coursecode FROM tbl_course WHERE coursetype  =  "Elective" AND credits  =  4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT AnnualFeeINR FROM tbl_program WHERE ProgramName = "MBA";
+   S: wrong
+[U011] Q: How many students are there in each programme?
+   P: SELECT count(*) ,  T1.programname FROM tbl_program AS T1 JOIN tbl_student AS T2 ON T1.programid  =  T2.programid GROUP BY T1.programname;
+   S: wrong

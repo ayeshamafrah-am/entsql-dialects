@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/sft_sqlite_ent_mysql.jsonl",
+ "n": 392,
+ "correct": 94,
+ "ex": 23.98,
+ "errors": 104,
+ "by_difficulty": {
+  "simple": [
+   36,
+   50
+  ],
+  "groupby": [
+   12,
+   50
+  ],
+  "join2": [
+   13,
+   60
+  ],
+  "join3": [
+   5,
+   49
+  ],
+  "topn": [
+   2,
+   35
+  ],
+  "nested": [
+   4,
+   40
+  ],
+  "negation": [
+   7,
+   30
+  ],
+  "date": [
+   8,
+   28
+  ],
+  "percent": [
+   6,
+   25
+  ],
+  "having": [
+   1,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   21,
+   78,
+   19
+  ],
+  "hospital": [
+   16,
+   78,
+   18
+  ],
+  "ecommerce": [
+   23,
+   80,
+   22
+  ],
+  "banking": [
+   18,
+   79,
+   22
+  ],
+  "manufacturing": [
+   16,
+   77,
+   23
+  ]
+ }
+}

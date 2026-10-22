@@ -1,0 +1,213 @@
+
+=== ent_mysql / dialect function/operator
+[H036] Q: How many distinct patients did each Orthopaedics doctor see in 2024?
+   P: SELECT count(DISTINCT t1.pat_id) ,  t2.dr_cd FROM pat_mst AS t1 JOIN admission AS t2 ON t1.pat_id = t2.pat_id WHERE STRFTIME('%Y', t1.reg_dt) = '2024' AND t2.dr_cd IN ( SELECT dr_cd FROM dr_mst WHERE dept_cd = 'ORTH' ) G
+   S: error: (1305, 'FUNCTION ent_hospital.STRFTIME does not exist')
+[H065] Q: How many appointments were booked in each month of 2024?
+   P: SELECT DATE_FORMAT(appt_dt, '%M') ,  COUNT(*) FROM appt WHERE STRFTIME('%Y', appt_dt) = '2024' GROUP BY DATE_FORMAT(appt_dt, '%M');
+   S: error: (1305, 'FUNCTION ent_hospital.STRFTIME does not exist')
+
+=== ent_mysql / group-by rule
+[U046] Q: Which faculty member has taught the most sections?
+   P: SELECT T1.fullname FROM tbl_faculty AS T1 JOIN tbl_section AS T2 ON T1.facultyid = T2.facultyid GROUP BY T1.facultyid ORDER BY count(*) DESC LIMIT 1;
+   S: error: (1055, "Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'ent_university.T1.full
+[H043] Q: Which five doctors handled the most appointments?
+   P: SELECT T1.dr_nm FROM dr_mst AS T1 JOIN appt AS T2 ON T1.dr_cd = T2.dr_cd GROUP BY T1.dr_cd ORDER BY count(*) DESC LIMIT 5;
+   S: error: (1055, "Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'ent_hospital.T1.dr_nm'
+[H072] Q: What percentage of patients are insured, by state?
+   P: SELECT CAST(ins_flg AS UNSIGNED) * 100 / COUNT(*) FROM pat_mst GROUP BY state;
+   S: error: (1055, "Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'ent_hospital.pat_mst.i
+
+=== ent_mysql / other error
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT T1.fullname FROM tbl_faculty AS T1 JOIN tbl_section AS T2 ON T1.facultyid = T2.facultyid GROUP BY T1.facultyid HAVING count(*)  >  ( SELECT avg(count(*)) FROM tbl_section );
+   S: error: (1111, 'Invalid use of group function')
+[H038] Q: Which drugs were prescribed most often to patients diagnosed with hypertension? Show the top three.
+   P: SELECT T1.drug_nm FROM drug_mst AS T1 JOIN prescription AS T2 ON T1.drug_cd = T2.drug_cd WHERE T2.drug_cd IN ( SELECT T3.drug_cd FROM visit_diag AS T3 WHERE T3.primary_flg = 1 AND T3.icd_cd = 'I50' GROUP BY T3.drug_cd OR
+   S: error: (1235, "This version of MySQL doesn't yet support 'LIMIT & IN/ALL/ANY/SOME subquery'")
+[H058] Q: Which patients were seen by the doctor who has completed the most appointments?
+   P: SELECT t1.pat_nm FROM pat_mst AS t1 JOIN appt AS t2 ON t1.pat_id = t2.pat_id WHERE t2.dr_cd IN ( SELECT dr_cd FROM appt GROUP BY dr_cd ORDER BY count(*) DESC LIMIT 1 );
+   S: error: (1235, "This version of MySQL doesn't yet support 'LIMIT & IN/ALL/ANY/SOME subquery'")
+
+=== ent_mysql / subquery rows
+[B032] Q: What is the total amount of salary credits received by customer CIF00000250?
+   P: SELECT sum(T1.amount) FROM transactions AS T1 JOIN accounts AS T2 ON T1.accountid = T2.accountid WHERE T2.balance > 0 AND T1.txntype = "Credit" AND T2.currency = "INR" AND T2.accountno = ( SELECT accountno FROM accounts 
+   S: error: (1242, 'Subquery returns more than 1 row')
+[B054] Q: Which customers earn more than the average income of their state?
+   P: SELECT customername FROM customers WHERE annualincome  >  ( SELECT avg(annualincome) FROM customers GROUP BY state );
+   S: error: (1242, 'Subquery returns more than 1 row')
+[M055] Q: Which products have a list price above the average of their family?
+   P: SELECT prod_name FROM t_product WHERE list_price  >  ( SELECT avg(list_price) FROM t_product GROUP BY prod_family );
+   S: error: (1242, 'Subquery returns more than 1 row')
+
+=== ent_mysql / unknown column
+[U008] Q: Show the roll numbers and names of students admitted in 2025.
+   P: SELECT T1.rollno ,  T1.fullname FROM tbl_student AS T1 JOIN tbl_enrollment AS T2 ON T1.studentid = T2.studentid WHERE T2.academicyear = "2025";
+   S: error: (1054, "Unknown column 'T2.academicyear' in 'where clause'")
+[U011] Q: How many students are there in each programme?
+   P: SELECT count(*) ,  T1.programname FROM tbl_program AS T1 JOIN tbl_studentscholarship AS T2 ON T1.programid = T2.programid GROUP BY T1.programname;
+   S: error: (1054, "Unknown column 'T2.programid' in 'on clause'")
+[U022] Q: Which courses did faculty member F0007 teach in 2023-24?
+   P: SELECT T1.coursetitle FROM tbl_course AS T1 JOIN tbl_section AS T2 ON T1.courseid = T2.courseid WHERE T2.semester = 2023 AND T2.academicyear = "2023-24" AND T2.facultyid = ( SELECT facultyid FROM tbl_faculty WHERE empcod
+   S: error: (1054, "Unknown column 'T2.semester' in 'where clause'")
+
+=== ent_mysql / unknown table
+[H071] Q: What percentage of appointments were cancelled or no-shows?
+   P: SELECT CAST(SUM(CASE WHEN appt_sts = 'Cancelled' THEN 1 ELSE 0 END) + SUM(CASE WHEN appt_sts = 'No-show' THEN 1 ELSE 0 END) AS DECIMAL(10, 2)) * 100 / COUNT(*) FROM APPT;
+   S: error: (1146, "Table 'ent_hospital.APPT' doesn't exist")
+[B013] Q: How many transactions were made through each channel in 2025?
+   P: SELECT count(*) ,  channel FROM TRANSACTIONS WHERE txndate LIKE "2025%" GROUP BY channel;
+   S: error: (1146, "Table 'ent_banking.TRANSACTIONS' doesn't exist")
+[B030] Q: List the failed ATM withdrawals at ATMs located in malls.
+   P: SELECT t1.atmcode FROM atm AS t1 JOIN atmwithdrawals AS t2 ON t1.atmid = t2.atmid WHERE t1.location = "Mall" AND t2.status = "Failed";
+   S: error: (1146, "Table 'ent_banking.atm' doesn't exist")
+
+=== ent_mysql / wrong result
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT coursetitle FROM tbl_course WHERE coursetype = "Elective" AND credits = 4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT annualfeeinr FROM tbl_program WHERE programname = "MBA";
+   S: wrong
+[U012] Q: What is the average annual fee for each programme level?
+   P: SELECT avg(annualfeeinr) ,  LEVEL FROM tbl_program GROUP BY LEVEL;
+   S: wrong
+
+=== ent_postgres / dialect function/operator
+[U067] Q: Which hostel stays lasted more than three years? Show the student name and the dates.
+   P: SELECT T1.studentid ,  T1.fullname ,  T2.fromdate ,  T2.todate FROM tbl_student AS T1 JOIN tbl_hostelallocation AS T2 ON T1.studentid  =  T2.studentid WHERE T2.todate - T2.fromdate > 3;
+   S: error: operator does not exist: text - text
+[H023] Q: How many appointments did Dr. DR005 complete in 2024?
+   P: SELECT count(*) FROM appt WHERE dr_cd = 'DR005' AND appt_sts = 'Completed' AND EXTRACT(YEAR FROM appt_dt) = 2024;
+   S: error: function pg_catalog.extract(unknown, text) does not exist
+[H024] Q: Which patients were admitted to the ICU in 2025?
+   P: SELECT t1.pat_id FROM pat_mst AS t1 JOIN admission AS t2 ON t1.pat_id = t2.pat_id WHERE EXTRACT(YEAR FROM t2.adm_dt) = 2025 AND t2.adm_type = 'Emergency';
+   S: error: function pg_catalog.extract(unknown, text) does not exist
+
+=== ent_postgres / group-by rule
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT T1.fullname FROM tbl_faculty AS T1 JOIN tbl_section AS T2 ON T1.facultyid  =  T2.facultyid GROUP BY T1.fullname HAVING count(*)  >  ( SELECT avg(count(*)) FROM tbl_section );
+   S: error: aggregate function calls cannot be nested
+[H022] Q: Which doctors head a department?
+   P: SELECT dept_cd ,  dr_nm FROM dr_mst GROUP BY dept_cd;
+   S: error: column "dr_mst.dr_nm" must appear in the GROUP BY clause or be used in an aggregate function
+[H043] Q: Which five doctors handled the most appointments?
+   P: SELECT T1.dr_nm FROM dr_mst AS T1 JOIN appt AS T2 ON T1.dr_cd = T2.dr_cd GROUP BY T1.dr_cd ORDER BY count(*) DESC LIMIT 5;
+   S: error: column "t1.dr_nm" must appear in the GROUP BY clause or be used in an aggregate function
+
+=== ent_postgres / other error
+[H042] Q: List each department with the number of completed appointments and the total fee collected in 2025.
+   P: SELECT dept_mst.dept_nm ,  count(*) ,  sum(appt.fee) FROM dept_mst JOIN appt ON dr_mst.dept_cd = dept_mst.dept_cd WHERE EXTRACT(YEAR FROM appt.appt_dt) = 2025 GROUP BY dept_mst.dept_nm;
+   S: error: missing FROM-clause entry for table "dr_mst"
+[H046] Q: Which patient has the largest outstanding bill amount (total minus claim minus paid)?
+   P: SELECT pat_id FROM bill WHERE total_amt - ins_claim_amt - paid_amt ORDER BY total_amt - ins_claim_amt - paid_amt DESC LIMIT 1;
+   S: error: argument of WHERE must be type boolean, not type double precision
+[M030] Q: What is the total quantity ordered of Bearing 6204 across all purchase orders?
+   P: SELECT sum(t_po_line.qty_ordered) FROM t_po_line JOIN t_purchase_order ON t_po_line.po_id  =  t_purchase_order.po_id WHERE t_product.prod_code  =  'Bearing 6204';
+   S: error: missing FROM-clause entry for table "t_product"
+
+=== ent_postgres / subquery rows
+[B054] Q: Which customers earn more than the average income of their state?
+   P: SELECT customername FROM customers WHERE annualincome  >  ( SELECT avg(annualincome) FROM customers GROUP BY state );
+   S: error: more than one row returned by a subquery used as an expression
+[M055] Q: Which products have a list price above the average of their family?
+   P: SELECT prod_name FROM t_product WHERE list_price  >  ( SELECT avg(list_price) FROM t_product GROUP BY prod_family );
+   S: error: more than one row returned by a subquery used as an expression
+
+=== ent_postgres / type mismatch
+[H005] Q: Which diagnoses are classified as chronic?
+   P: SELECT diag_desc FROM diag_mst WHERE chronic_flg = 'Y';
+   S: error: invalid input syntax for type bigint: "Y"
+[H026] Q: Which lab results were abnormal for patient UH0000001?
+   P: SELECT result_val FROM lab_order WHERE pat_id = 'UH0000001' AND abnormal_flg = 'Y';
+   S: error: invalid input syntax for type bigint: "UH0000001"
+[H035] Q: List the patients who had an abnormal HbA1c result and were diagnosed with type 2 diabetes.
+   P: SELECT t1.pat_nm FROM pat_mst AS t1 JOIN lab_order AS t2 ON t1.pat_id = t2.pat_id WHERE t2.abnormal_flg = 'Y' AND t2.test_cd = 'HBA1C' AND t1.ins_provider != 'Star Health';
+   S: error: invalid input syntax for type bigint: "Y"
+
+=== ent_postgres / unknown column
+[U008] Q: Show the roll numbers and names of students admitted in 2025.
+   P: SELECT T1.rollno ,  T1.fullname FROM tbl_student AS T1 JOIN tbl_enrollment AS T2 ON T1.studentid = T2.studentid WHERE T2.academicyear = '2025';
+   S: error: column t2.academicyear does not exist
+[U011] Q: How many students are there in each programme?
+   P: SELECT count(*) ,  T1.programname FROM tbl_program AS T1 JOIN tbl_studentscholarship AS T2 ON T1.programid = T2.programid GROUP BY T1.programname;
+   S: error: column t2.programid does not exist
+[U022] Q: Which courses did faculty member F0007 teach in 2023-24?
+   P: SELECT T1.coursetitle FROM tbl_course AS T1 JOIN tbl_section AS T2 ON T1.courseid = T2.courseid WHERE T2.semester = 2023 AND T2.academicyear = '2023-24' AND T2.facultyid IN ( SELECT T3.facultyid FROM tbl_faculty AS T3 WH
+   S: error: column t2.semester does not exist
+
+=== ent_postgres / unknown table
+[B030] Q: List the failed ATM withdrawals at ATMs located in malls.
+   P: SELECT t1.atmcode FROM atm AS t1 JOIN atmwithdrawals AS t2 ON t1.atmid  =  t2.atmid WHERE t1.location  =  'Mall' AND t2.status  =  'Failed';
+   S: error: relation "atm" does not exist
+[B040] Q: Which zone had the most successful ATM withdrawals in 2025?
+   P: SELECT T1.zone FROM branches AS T1 JOIN atm AS T2 ON T1.branchid = T2.branchid WHERE strftime('%Y', T2.txndate) = '2025' GROUP BY T1.zone ORDER BY count(*) DESC LIMIT 1;
+   S: error: relation "atm" does not exist
+[B047] Q: Which ATM had the most withdrawals?
+   P: SELECT t1.atmcode FROM atm AS t1 JOIN atmwithdrawals AS t2 ON t1.atmid  =  t2.atmid GROUP BY t1.atmcode ORDER BY count(*) DESC LIMIT 1;
+   S: error: relation "atm" does not exist
+
+=== ent_postgres / wrong result
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT coursetitle FROM tbl_course WHERE coursetype  =  'Elective' AND credits  =  4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT annualfeeinr FROM tbl_program WHERE programname = 'MBA';
+   S: wrong
+[U012] Q: What is the average annual fee for each programme level?
+   P: SELECT avg(annualfeeinr) ,  LEVEL FROM tbl_program GROUP BY LEVEL;
+   S: wrong
+
+=== ent_sqlite / dialect function/operator
+[U065] Q: How many faculty members joined in each year since 2015?
+   P: SELECT JOINDATE ,  YEAR(REPLACE(JOINDATE ,  '-', '')) AS YEAR FROM tbl_Faculty WHERE SUBSTR(REPLACE(JOINDATE ,  '-', '') , 1 , 4) >= 2015 GROUP BY YEAR;
+   S: error: no such function: YEAR
+
+=== ent_sqlite / group-by rule
+[U052] Q: Which faculty members teach more sections than the average faculty member?
+   P: SELECT T1.FullName FROM tbl_Faculty AS T1 JOIN tbl_Section AS T2 ON T1.FacultyID = T2.FacultyID GROUP BY T1.FullName HAVING count(*)  >  ( SELECT avg(count(*)) FROM tbl_Section );
+   S: error: misuse of aggregate function count()
+[E052] Q: Which customers have placed more orders than the average customer?
+   P: SELECT T1.full_name FROM customers AS T1 JOIN orders AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id HAVING count(*)  >  ( SELECT avg(count(*)) FROM orders );
+   S: error: misuse of aggregate function count()
+[B053] Q: Which branches have more customers than the average branch?
+   P: SELECT T1.branchname FROM branches AS T1 JOIN customers AS T2 ON T1.branchid = T2.homebranchid GROUP BY T1.branchname HAVING count(*)  >  ( SELECT avg(count(*)) FROM customers );
+   S: error: misuse of aggregate function count()
+
+=== ent_sqlite / syntax
+[H056] Q: List the staff members who earn more than the average salary of their own role.
+   P: SELECT T1.staff_nm FROM staff_mst AS T1 JOIN ( SELECT role ,  avg(salary) FROM staff_mst GROUP BY role ) AS T2 ON T1.role = T2.role AND T1.salary > T2.avg(salary);
+   S: error: near "(": syntax error
+
+=== ent_sqlite / unknown column
+[U008] Q: Show the roll numbers and names of students admitted in 2025.
+   P: SELECT T1.rollno ,  T1.FullName FROM tbl_student AS T1 JOIN tbl_enrollment AS T2 ON T1.StudentID  =  T2.StudentID WHERE T2.AdmissionYear  =  2025;
+   S: error: no such column: T2.AdmissionYear
+[U012] Q: What is the average annual fee for each programme level?
+   P: SELECT avg(TotalFee) ,  LEVEL FROM tbl_program GROUP BY LEVEL;
+   S: error: no such column: TotalFee
+[U013] Q: What is the total scholarship amount disbursed under each scheme?
+   P: SELECT sum(AmountAwarded) ,  SchemeName FROM tbl_studentscholarship GROUP BY SchemeName;
+   S: error: no such column: SchemeName
+
+=== ent_sqlite / unknown table
+[H034] Q: Which doctor's patients generated the highest total billing?
+   P: SELECT T1.dr_nm FROM dr_mst AS T1 JOIN appointment AS T2 ON T1.dr_cd = T2.dr_cd JOIN bill AS T3 ON T2.adm_id = T3.adm_id GROUP BY T1.dr_cd ORDER BY sum(T3.total_amt) DESC LIMIT 1;
+   S: error: no such table: appointment
+[H038] Q: Which drugs were prescribed most often to patients diagnosed with hypertension? Show the top three.
+   P: SELECT T1.drug_nm FROM drug_mst AS T1 JOIN prescription AS T2 ON T1.drug_cd = T2.drug_cd WHERE T2.drug_cd IN ( SELECT T3.drug_cd FROM diagnosis AS T3 JOIN visit_diag AS T4 ON T3.icd_cd = T4.icd_cd WHERE T3.category = "Ci
+   S: error: no such table: diagnosis
+[E014] Q: What is the average order value by payment method?
+   P: SELECT T1.payment_method ,  avg(T2.subtotal) FROM orders AS T1 JOIN orders_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.payment_method;
+   S: error: no such table: orders_items
+
+=== ent_sqlite / wrong result
+[U002] Q: List the names of faculty members who joined in 2021 or later.
+   P: SELECT FullName FROM tbl_Faculty WHERE JoinDate LIKE '%2021%' OR JoinDate LIKE '%/%/2021';
+   S: wrong
+[U003] Q: Which courses are electives worth 4 credits?
+   P: SELECT coursecode FROM tbl_course WHERE coursetype  =  "Elective" AND credits  =  4;
+   S: wrong
+[U005] Q: What is the annual fee of the MBA programme?
+   P: SELECT AnnualFeeINR FROM tbl_program WHERE ProgramName = "MBA";
+   S: wrong

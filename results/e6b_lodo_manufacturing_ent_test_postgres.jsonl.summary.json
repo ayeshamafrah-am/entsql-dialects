@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e6b_lodo_manufacturing_ent_test_postgres.jsonl",
+ "n": 240,
+ "correct": 98,
+ "ex": 40.83,
+ "errors": 38,
+ "by_difficulty": {
+  "simple": [
+   22,
+   32
+  ],
+  "groupby": [
+   19,
+   28
+  ],
+  "join2": [
+   7,
+   40
+  ],
+  "join3": [
+   4,
+   29
+  ],
+  "topn": [
+   7,
+   15
+  ],
+  "nested": [
+   6,
+   29
+  ],
+  "negation": [
+   9,
+   19
+  ],
+  "date": [
+   1,
+   13
+  ],
+  "percent": [
+   9,
+   17
+  ],
+  "having": [
+   14,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   18,
+   48,
+   11
+  ],
+  "hospital": [
+   21,
+   47,
+   6
+  ],
+  "ecommerce": [
+   22,
+   47,
+   8
+  ],
+  "banking": [
+   18,
+   49,
+   8
+  ],
+  "manufacturing": [
+   19,
+   49,
+   5
+  ]
+ }
+}

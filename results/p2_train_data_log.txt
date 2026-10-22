@@ -1,0 +1,31 @@
+spider train 7000 questions, 140 databases
+bird train 9428 questions, 69 databases; 56 databases <= 300 MB; excluded: [('authors', 616), ('bike_share_1', 5209), ('codebase_comments', 4498), ('coinmarketcap', 1508), ('donor', 4498), ('language_corpus', 2383), ('movie_platform', 4311), ('music_platform_2', 1554), ('retails', 1028), ('sales_in_weather', 464), ('software_company', 342), ('talkingdata', 1904), ('world_development_indicators', 2452)]
+bird subset: 4000 questions on 56 databases, total 1639 MB; difficulty Counter({'unlabeled': 4000})
+=== porting Spider train databases
+  wrestler                            tables=  2 rows=       16     0.1s
+manifest -> data/ported/spider_manifest.json
+=== porting BIRD train subset databases
+  world                               tables=  3 rows=     5302     0.2s
+manifest -> data/ported/bird_manifest.json
+=== verifying gold queries
+dialect     match   mism    tie  barecol  exec_err  transp   match%
+mysql        6714     76     88       87        32       0    95.9
+postgres     6654     52     66       74       151       0    95.1
+tie = ORDER BY ... LIMIT with equal keys (engine may pick a different row); barecol = SQLite-only bare-column semantics rewritten with ANY_VALUE
+dialect     match   mism    tie  barecol  exec_err  transp   match%
+mysql        3583     75     79       17        54       0    89.6
+postgres     3183     24     39       20       542       0    79.6
+tie = ORDER BY ... LIMIT with equal keys (engine may pick a different row); barecol = SQLite-only bare-column semantics rewritten with ANY_VALUE
+=== building training files
+data/p2/spider_sqlite.jsonl         1034 questions
+Traceback (most recent call last):
+  File "/home/ayesha/t2sql/make_p2_data.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/home/ayesha/t2sql/make_p2_data.py", line 72, in main
+    schema, sql, ref = ddl_from_manifest(m, d), it["sql_" + d], m["target_db"]
+                       ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/ayesha/t2sql/make_p2_data.py", line 51, in ddl_from_manifest
+    for tl, cols in entry["tables"]:
+                    ~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

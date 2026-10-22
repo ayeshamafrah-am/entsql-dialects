@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/zs15_ent_mysql.jsonl",
+ "n": 392,
+ "correct": 93,
+ "ex": 23.72,
+ "errors": 107,
+ "by_difficulty": {
+  "simple": [
+   32,
+   50
+  ],
+  "groupby": [
+   26,
+   50
+  ],
+  "join2": [
+   8,
+   60
+  ],
+  "join3": [
+   5,
+   49
+  ],
+  "topn": [
+   1,
+   35
+  ],
+  "nested": [
+   3,
+   40
+  ],
+  "negation": [
+   2,
+   30
+  ],
+  "date": [
+   8,
+   28
+  ],
+  "percent": [
+   4,
+   25
+  ],
+  "having": [
+   4,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   19,
+   78,
+   29
+  ],
+  "hospital": [
+   20,
+   78,
+   17
+  ],
+  "ecommerce": [
+   22,
+   80,
+   19
+  ],
+  "banking": [
+   16,
+   79,
+   18
+  ],
+  "manufacturing": [
+   16,
+   77,
+   24
+  ]
+ }
+}

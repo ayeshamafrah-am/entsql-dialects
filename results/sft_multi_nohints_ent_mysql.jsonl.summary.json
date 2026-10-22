@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/sft_multi_nohints_ent_mysql.jsonl",
+ "n": 392,
+ "correct": 65,
+ "ex": 16.58,
+ "errors": 43,
+ "by_difficulty": {
+  "simple": [
+   19,
+   50
+  ],
+  "groupby": [
+   11,
+   50
+  ],
+  "join2": [
+   9,
+   60
+  ],
+  "join3": [
+   8,
+   49
+  ],
+  "topn": [
+   1,
+   35
+  ],
+  "nested": [
+   1,
+   40
+  ],
+  "negation": [
+   4,
+   30
+  ],
+  "date": [
+   9,
+   28
+  ],
+  "percent": [
+   3,
+   25
+  ],
+  "having": [
+   0,
+   25
+  ]
+ },
+ "by_db": {
+  "university": [
+   16,
+   78,
+   8
+  ],
+  "hospital": [
+   14,
+   78,
+   8
+  ],
+  "ecommerce": [
+   15,
+   80,
+   10
+  ],
+  "banking": [
+   5,
+   79,
+   9
+  ],
+  "manufacturing": [
+   15,
+   77,
+   8
+  ]
+ }
+}

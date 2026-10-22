@@ -1,0 +1,76 @@
+{
+ "file": "preds/p2/e7_k10_ent_test_postgres.jsonl",
+ "n": 240,
+ "correct": 80,
+ "ex": 33.33,
+ "errors": 47,
+ "by_difficulty": {
+  "simple": [
+   25,
+   32
+  ],
+  "groupby": [
+   20,
+   28
+  ],
+  "join2": [
+   10,
+   40
+  ],
+  "join3": [
+   2,
+   29
+  ],
+  "topn": [
+   5,
+   15
+  ],
+  "nested": [
+   3,
+   29
+  ],
+  "negation": [
+   7,
+   19
+  ],
+  "date": [
+   1,
+   13
+  ],
+  "percent": [
+   3,
+   17
+  ],
+  "having": [
+   4,
+   18
+  ]
+ },
+ "by_db": {
+  "university": [
+   15,
+   48,
+   12
+  ],
+  "hospital": [
+   17,
+   47,
+   10
+  ],
+  "ecommerce": [
+   12,
+   47,
+   10
+  ],
+  "banking": [
+   17,
+   49,
+   8
+  ],
+  "manufacturing": [
+   19,
+   49,
+   7
+  ]
+ }
+}
