@@ -1,0 +1,533 @@
+{
+ "SFT multi-dialect | sqlite": {
+  "ex": 27.6,
+  "ci": [
+   22.0,
+   33.6
+  ],
+  "n": 250
+ },
+ "+ adapt 10 | sqlite": {
+  "ex": 25.6,
+  "ci": [
+   20.4,
+   31.2
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   -2.0,
+   -6.8,
+   3.2
+  ]
+ },
+ "+ adapt 20 | sqlite": {
+  "ex": 36.4,
+  "ci": [
+   30.8,
+   42.4
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   8.8,
+   3.2,
+   14.8
+  ]
+ },
+ "+ adapt 30 | sqlite": {
+  "ex": 44.0,
+  "ci": [
+   37.6,
+   50.4
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   16.4,
+   10.8,
+   22.4
+  ]
+ },
+ "+ adapt 30 (seed 2) | sqlite": {
+  "ex": 46.4,
+  "ci": [
+   40.4,
+   52.4
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   18.8,
+   12.8,
+   25.2
+  ]
+ },
+ "+ adapt 30 (seed 3) | sqlite": {
+  "ex": 44.8,
+  "ci": [
+   38.4,
+   50.8
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   17.2,
+   11.2,
+   23.2
+  ]
+ },
+ "7B zero-shot | sqlite": {
+  "ex": 40.8,
+  "ci": [
+   34.8,
+   46.8
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   13.2,
+   7.2,
+   19.2
+  ]
+ },
+ "7B 3-shot | sqlite": {
+  "ex": 41.6,
+  "ci": [
+   35.6,
+   47.6
+  ],
+  "n": 250,
+  "gain_vs_multi": [
+   14.0,
+   8.8,
+   20.0
+  ]
+ },
+ "LODO banking | sqlite": {
+  "ex": 40.0,
+  "ci": [
+   28.0,
+   54.0
+  ],
+  "gain_vs_multi": [
+   12.0,
+   0.0,
+   24.0
+  ],
+  "n": 50
+ },
+ "LODO ecommerce | sqlite": {
+  "ex": 46.0,
+  "ci": [
+   32.0,
+   60.0
+  ],
+  "gain_vs_multi": [
+   12.0,
+   -4.0,
+   26.0
+  ],
+  "n": 50
+ },
+ "LODO hospital | sqlite": {
+  "ex": 38.0,
+  "ci": [
+   24.0,
+   52.0
+  ],
+  "gain_vs_multi": [
+   18.0,
+   6.0,
+   32.0
+  ],
+  "n": 50
+ },
+ "LODO manufacturing | sqlite": {
+  "ex": 34.0,
+  "ci": [
+   22.0,
+   46.0
+  ],
+  "gain_vs_multi": [
+   6.0,
+   -6.0,
+   18.0
+  ],
+  "n": 50
+ },
+ "LODO university | sqlite": {
+  "ex": 38.0,
+  "ci": [
+   24.0,
+   52.0
+  ],
+  "gain_vs_multi": [
+   10.0,
+   -2.0,
+   22.0
+  ],
+  "n": 50
+ },
+ "LODO pooled | sqlite": {
+  "ex": 39.2,
+  "ci": [
+   33.2,
+   45.6
+  ],
+  "gain_vs_multi": [
+   11.6,
+   6.0,
+   17.2
+  ],
+  "n": 250
+ },
+ "SFT multi-dialect | mysql": {
+  "ex": 22.7,
+  "ci": [
+   17.4,
+   27.9
+  ],
+  "n": 247
+ },
+ "+ adapt 10 | mysql": {
+  "ex": 33.2,
+  "ci": [
+   27.9,
+   38.9
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   10.5,
+   4.9,
+   16.2
+  ]
+ },
+ "+ adapt 20 | mysql": {
+  "ex": 40.1,
+  "ci": [
+   34.8,
+   46.2
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   17.4,
+   10.9,
+   23.9
+  ]
+ },
+ "+ adapt 30 | mysql": {
+  "ex": 43.7,
+  "ci": [
+   37.7,
+   49.8
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   21.1,
+   15.0,
+   27.5
+  ]
+ },
+ "+ adapt 30 (seed 2) | mysql": {
+  "ex": 48.6,
+  "ci": [
+   42.5,
+   54.7
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   25.9,
+   19.0,
+   32.4
+  ]
+ },
+ "+ adapt 30 (seed 3) | mysql": {
+  "ex": 46.6,
+  "ci": [
+   40.5,
+   52.6
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   23.9,
+   17.4,
+   31.2
+  ]
+ },
+ "7B zero-shot | mysql": {
+  "ex": 39.3,
+  "ci": [
+   32.8,
+   45.3
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   16.6,
+   11.3,
+   22.3
+  ]
+ },
+ "7B 3-shot | mysql": {
+  "ex": 42.1,
+  "ci": [
+   36.0,
+   47.8
+  ],
+  "n": 247,
+  "gain_vs_multi": [
+   19.4,
+   14.2,
+   25.5
+  ]
+ },
+ "LODO banking | mysql": {
+  "ex": 34.0,
+  "ci": [
+   22.0,
+   48.0
+  ],
+  "gain_vs_multi": [
+   16.0,
+   4.0,
+   30.0
+  ],
+  "n": 50
+ },
+ "LODO ecommerce | mysql": {
+  "ex": 32.0,
+  "ci": [
+   20.0,
+   46.0
+  ],
+  "gain_vs_multi": [
+   4.0,
+   -10.0,
+   18.0
+  ],
+  "n": 50
+ },
+ "LODO hospital | mysql": {
+  "ex": 46.9,
+  "ci": [
+   34.7,
+   61.2
+  ],
+  "gain_vs_multi": [
+   26.5,
+   12.2,
+   40.8
+  ],
+  "n": 49
+ },
+ "LODO manufacturing | mysql": {
+  "ex": 34.7,
+  "ci": [
+   22.4,
+   46.9
+  ],
+  "gain_vs_multi": [
+   14.3,
+   0.0,
+   26.5
+  ],
+  "n": 49
+ },
+ "LODO university | mysql": {
+  "ex": 44.9,
+  "ci": [
+   32.7,
+   59.2
+  ],
+  "gain_vs_multi": [
+   18.4,
+   2.0,
+   34.7
+  ],
+  "n": 49
+ },
+ "LODO pooled | mysql": {
+  "ex": 38.5,
+  "ci": [
+   32.8,
+   44.5
+  ],
+  "gain_vs_multi": [
+   15.8,
+   9.3,
+   22.7
+  ],
+  "n": 247
+ },
+ "SFT multi-dialect | postgres": {
+  "ex": 22.9,
+  "ci": [
+   17.5,
+   28.3
+  ],
+  "n": 240
+ },
+ "+ adapt 10 | postgres": {
+  "ex": 33.3,
+  "ci": [
+   27.1,
+   39.2
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   10.4,
+   4.2,
+   16.2
+  ]
+ },
+ "+ adapt 20 | postgres": {
+  "ex": 40.4,
+  "ci": [
+   34.6,
+   46.2
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   17.5,
+   11.2,
+   23.3
+  ]
+ },
+ "+ adapt 30 | postgres": {
+  "ex": 45.4,
+  "ci": [
+   39.2,
+   52.1
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   22.5,
+   15.4,
+   29.6
+  ]
+ },
+ "+ adapt 30 (seed 2) | postgres": {
+  "ex": 42.1,
+  "ci": [
+   35.4,
+   48.3
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   19.2,
+   12.9,
+   25.8
+  ]
+ },
+ "+ adapt 30 (seed 3) | postgres": {
+  "ex": 43.8,
+  "ci": [
+   37.5,
+   50.8
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   20.8,
+   13.8,
+   28.3
+  ]
+ },
+ "7B zero-shot | postgres": {
+  "ex": 37.9,
+  "ci": [
+   31.7,
+   44.2
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   15.0,
+   9.2,
+   20.8
+  ]
+ },
+ "7B 3-shot | postgres": {
+  "ex": 35.8,
+  "ci": [
+   30.0,
+   41.7
+  ],
+  "n": 240,
+  "gain_vs_multi": [
+   12.9,
+   7.1,
+   18.8
+  ]
+ },
+ "LODO banking | postgres": {
+  "ex": 34.7,
+  "ci": [
+   22.4,
+   49.0
+  ],
+  "gain_vs_multi": [
+   10.2,
+   -4.1,
+   26.5
+  ],
+  "n": 49
+ },
+ "LODO ecommerce | postgres": {
+  "ex": 29.8,
+  "ci": [
+   17.0,
+   42.6
+  ],
+  "gain_vs_multi": [
+   4.3,
+   -12.8,
+   19.1
+  ],
+  "n": 47
+ },
+ "LODO hospital | postgres": {
+  "ex": 48.9,
+  "ci": [
+   34.0,
+   63.8
+  ],
+  "gain_vs_multi": [
+   25.5,
+   8.5,
+   40.4
+  ],
+  "n": 47
+ },
+ "LODO manufacturing | postgres": {
+  "ex": 38.8,
+  "ci": [
+   24.5,
+   53.1
+  ],
+  "gain_vs_multi": [
+   18.4,
+   8.2,
+   30.6
+  ],
+  "n": 49
+ },
+ "LODO university | postgres": {
+  "ex": 39.6,
+  "ci": [
+   27.1,
+   54.2
+  ],
+  "gain_vs_multi": [
+   18.8,
+   6.2,
+   33.3
+  ],
+  "n": 48
+ },
+ "LODO pooled | postgres": {
+  "ex": 38.3,
+  "ci": [
+   32.1,
+   45.0
+  ],
+  "gain_vs_multi": [
+   15.4,
+   8.8,
+   21.2
+  ],
+  "n": 240
+ }
+}

@@ -1,0 +1,1530 @@
+{
+ "zs15_bird_mysql": {
+  "model": "Zero-shot 1.5B",
+  "source": "bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "syntax / other": 55,
+   "schema: column": 751,
+   "correct": 310,
+   "schema: table": 164,
+   "dialect function": 21,
+   "filter / value / other": 69,
+   "aggregation / grouping": 65,
+   "joins": 21
+  }
+ },
+ "zs15_bird_postgres": {
+  "model": "Zero-shot 1.5B",
+  "source": "bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "syntax / other": 58,
+   "schema: column": 693,
+   "correct": 301,
+   "dialect function": 79,
+   "schema: table": 146,
+   "aggregation / grouping": 59,
+   "joins": 20,
+   "filter / value / other": 67
+  }
+ },
+ "zs15_bird_sqlite": {
+  "model": "Zero-shot 1.5B",
+  "source": "bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "schema: column": 733,
+   "schema: table": 199,
+   "syntax / other": 32,
+   "correct": 361,
+   "aggregation / grouping": 70,
+   "dialect function": 27,
+   "filter / value / other": 77,
+   "joins": 32,
+   "gold error": 3
+  }
+ },
+ "zs15_ent_mysql": {
+  "model": "Zero-shot 1.5B",
+  "source": "ent",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 57,
+   "schema: column": 92,
+   "aggregation / grouping": 33,
+   "schema: table": 31,
+   "syntax / other": 5,
+   "joins": 14,
+   "dialect function": 7,
+   "filter / value / other": 8
+  },
+  "by_db": {
+   "university": {
+    "correct": 14,
+    "schema: column": 18,
+    "aggregation / grouping": 8,
+    "schema: table": 5,
+    "syntax / other": 2,
+    "joins": 1,
+    "dialect function": 1
+   },
+   "hospital": {
+    "correct": 7,
+    "filter / value / other": 3,
+    "schema: column": 18,
+    "schema: table": 7,
+    "aggregation / grouping": 9,
+    "dialect function": 3,
+    "joins": 2
+   },
+   "ecommerce": {
+    "schema: column": 21,
+    "correct": 13,
+    "joins": 4,
+    "schema: table": 5,
+    "syntax / other": 2,
+    "aggregation / grouping": 4,
+    "filter / value / other": 1
+   },
+   "banking": {
+    "correct": 13,
+    "schema: table": 5,
+    "filter / value / other": 3,
+    "schema: column": 18,
+    "joins": 4,
+    "aggregation / grouping": 5,
+    "dialect function": 2
+   },
+   "manufacturing": {
+    "correct": 10,
+    "schema: table": 9,
+    "schema: column": 17,
+    "joins": 3,
+    "syntax / other": 1,
+    "aggregation / grouping": 7,
+    "filter / value / other": 1,
+    "dialect function": 1
+   }
+  }
+ },
+ "zs15_ent_postgres": {
+  "model": "Zero-shot 1.5B",
+  "source": "ent",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 52,
+   "schema: column": 85,
+   "aggregation / grouping": 34,
+   "dialect function": 13,
+   "schema: table": 30,
+   "joins": 13,
+   "filter / value / other": 9,
+   "syntax / other": 4
+  },
+  "by_db": {
+   "university": {
+    "correct": 14,
+    "schema: column": 19,
+    "aggregation / grouping": 8,
+    "dialect function": 1,
+    "schema: table": 5,
+    "joins": 1
+   },
+   "hospital": {
+    "correct": 8,
+    "filter / value / other": 3,
+    "dialect function": 5,
+    "schema: table": 6,
+    "aggregation / grouping": 7,
+    "schema: column": 15,
+    "joins": 2,
+    "syntax / other": 1
+   },
+   "ecommerce": {
+    "schema: column": 20,
+    "correct": 10,
+    "joins": 2,
+    "schema: table": 4,
+    "dialect function": 3,
+    "filter / value / other": 2,
+    "aggregation / grouping": 6
+   },
+   "banking": {
+    "correct": 12,
+    "schema: table": 5,
+    "filter / value / other": 3,
+    "schema: column": 17,
+    "joins": 4,
+    "aggregation / grouping": 5,
+    "syntax / other": 1,
+    "dialect function": 2
+   },
+   "manufacturing": {
+    "correct": 8,
+    "schema: table": 10,
+    "schema: column": 14,
+    "joins": 4,
+    "dialect function": 2,
+    "syntax / other": 2,
+    "aggregation / grouping": 8,
+    "filter / value / other": 1
+   }
+  }
+ },
+ "zs15_ent_sqlite": {
+  "model": "Zero-shot 1.5B",
+  "source": "ent",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 50,
+   "schema: column": 100,
+   "schema: table": 35,
+   "filter / value / other": 11,
+   "aggregation / grouping": 27,
+   "joins": 14,
+   "dialect function": 13
+  },
+  "by_db": {
+   "university": {
+    "correct": 7,
+    "schema: column": 26,
+    "schema: table": 7,
+    "filter / value / other": 2,
+    "aggregation / grouping": 6,
+    "joins": 2
+   },
+   "hospital": {
+    "correct": 10,
+    "filter / value / other": 3,
+    "schema: table": 9,
+    "aggregation / grouping": 5,
+    "schema: column": 17,
+    "joins": 2,
+    "dialect function": 4
+   },
+   "ecommerce": {
+    "schema: column": 22,
+    "correct": 10,
+    "schema: table": 5,
+    "joins": 1,
+    "aggregation / grouping": 8,
+    "filter / value / other": 2,
+    "dialect function": 2
+   },
+   "banking": {
+    "correct": 13,
+    "schema: table": 6,
+    "schema: column": 18,
+    "dialect function": 3,
+    "filter / value / other": 2,
+    "joins": 5,
+    "aggregation / grouping": 3
+   },
+   "manufacturing": {
+    "correct": 10,
+    "schema: table": 8,
+    "schema: column": 17,
+    "filter / value / other": 2,
+    "dialect function": 4,
+    "aggregation / grouping": 5,
+    "joins": 4
+   }
+  }
+ },
+ "zs15_spider_mysql": {
+  "model": "Zero-shot 1.5B",
+  "source": "spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 567,
+   "schema: column": 194,
+   "aggregation / grouping": 66,
+   "filter / value / other": 37,
+   "schema: table": 77,
+   "joins": 24,
+   "dialect function": 4,
+   "syntax / other": 12
+  }
+ },
+ "zs15_spider_postgres": {
+  "model": "Zero-shot 1.5B",
+  "source": "spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 564,
+   "schema: column": 184,
+   "aggregation / grouping": 62,
+   "filter / value / other": 49,
+   "schema: table": 67,
+   "joins": 27,
+   "dialect function": 13,
+   "syntax / other": 13
+  }
+ },
+ "zs15_spider_sqlite": {
+  "model": "Zero-shot 1.5B",
+  "source": "spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 631,
+   "schema: column": 205,
+   "schema: table": 95,
+   "aggregation / grouping": 43,
+   "filter / value / other": 30,
+   "joins": 28,
+   "dialect function": 2
+  }
+ },
+ "sft_sqlite_bird_mysql": {
+  "model": "SFT SQLite-only",
+  "source": "bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "schema: table": 235,
+   "syntax / other": 86,
+   "schema: column": 400,
+   "correct": 436,
+   "aggregation / grouping": 89,
+   "dialect function": 87,
+   "filter / value / other": 96,
+   "joins": 27
+  }
+ },
+ "sft_sqlite_bird_postgres": {
+  "model": "SFT SQLite-only",
+  "source": "bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "syntax / other": 133,
+   "schema: column": 411,
+   "correct": 402,
+   "dialect function": 82,
+   "schema: table": 178,
+   "aggregation / grouping": 88,
+   "filter / value / other": 102,
+   "joins": 27
+  }
+ },
+ "sft_sqlite_bird_sqlite": {
+  "model": "SFT SQLite-only",
+  "source": "bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "schema: table": 263,
+   "schema: column": 404,
+   "dialect function": 34,
+   "correct": 544,
+   "aggregation / grouping": 96,
+   "syntax / other": 16,
+   "filter / value / other": 145,
+   "joins": 29,
+   "gold error": 3
+  }
+ },
+ "sft_sqlite_ent_mysql": {
+  "model": "SFT SQLite-only",
+  "source": "ent",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 57,
+   "schema: column": 68,
+   "filter / value / other": 21,
+   "aggregation / grouping": 38,
+   "schema: table": 33,
+   "joins": 13,
+   "syntax / other": 8,
+   "dialect function": 9
+  },
+  "by_db": {
+   "university": {
+    "correct": 12,
+    "schema: column": 16,
+    "filter / value / other": 4,
+    "aggregation / grouping": 7,
+    "schema: table": 5,
+    "joins": 2,
+    "syntax / other": 1,
+    "dialect function": 2
+   },
+   "hospital": {
+    "correct": 6,
+    "filter / value / other": 6,
+    "schema: table": 12,
+    "schema: column": 11,
+    "aggregation / grouping": 9,
+    "dialect function": 3,
+    "syntax / other": 1,
+    "joins": 1
+   },
+   "ecommerce": {
+    "schema: column": 12,
+    "correct": 13,
+    "filter / value / other": 3,
+    "schema: table": 6,
+    "joins": 2,
+    "aggregation / grouping": 11,
+    "syntax / other": 2,
+    "dialect function": 1
+   },
+   "banking": {
+    "correct": 14,
+    "filter / value / other": 6,
+    "schema: column": 13,
+    "schema: table": 5,
+    "syntax / other": 2,
+    "joins": 4,
+    "aggregation / grouping": 4,
+    "dialect function": 2
+   },
+   "manufacturing": {
+    "correct": 12,
+    "schema: table": 5,
+    "schema: column": 16,
+    "filter / value / other": 2,
+    "dialect function": 1,
+    "joins": 4,
+    "aggregation / grouping": 7,
+    "syntax / other": 2
+   }
+  }
+ },
+ "sft_sqlite_ent_postgres": {
+  "model": "SFT SQLite-only",
+  "source": "ent",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 45,
+   "schema: column": 65,
+   "filter / value / other": 23,
+   "aggregation / grouping": 38,
+   "schema: table": 31,
+   "joins": 12,
+   "dialect function": 21,
+   "syntax / other": 5
+  },
+  "by_db": {
+   "university": {
+    "correct": 11,
+    "schema: column": 18,
+    "filter / value / other": 3,
+    "aggregation / grouping": 9,
+    "schema: table": 4,
+    "joins": 2,
+    "dialect function": 1
+   },
+   "hospital": {
+    "correct": 6,
+    "filter / value / other": 5,
+    "dialect function": 9,
+    "schema: table": 9,
+    "schema: column": 10,
+    "syntax / other": 1,
+    "aggregation / grouping": 6,
+    "joins": 1
+   },
+   "ecommerce": {
+    "schema: column": 12,
+    "correct": 12,
+    "filter / value / other": 5,
+    "dialect function": 2,
+    "schema: table": 4,
+    "joins": 1,
+    "aggregation / grouping": 11
+   },
+   "banking": {
+    "correct": 8,
+    "filter / value / other": 8,
+    "schema: column": 13,
+    "schema: table": 6,
+    "joins": 2,
+    "aggregation / grouping": 6,
+    "dialect function": 6
+   },
+   "manufacturing": {
+    "dialect function": 3,
+    "correct": 8,
+    "schema: table": 8,
+    "schema: column": 12,
+    "filter / value / other": 2,
+    "joins": 6,
+    "syntax / other": 4,
+    "aggregation / grouping": 6
+   }
+  }
+ },
+ "sft_sqlite_ent_sqlite": {
+  "model": "SFT SQLite-only",
+  "source": "ent",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 59,
+   "schema: column": 81,
+   "filter / value / other": 19,
+   "aggregation / grouping": 34,
+   "schema: table": 29,
+   "joins": 15,
+   "dialect function": 13
+  },
+  "by_db": {
+   "university": {
+    "correct": 12,
+    "schema: column": 19,
+    "filter / value / other": 4,
+    "aggregation / grouping": 8,
+    "schema: table": 4,
+    "joins": 3
+   },
+   "hospital": {
+    "correct": 9,
+    "filter / value / other": 5,
+    "schema: table": 12,
+    "aggregation / grouping": 6,
+    "schema: column": 14,
+    "dialect function": 3,
+    "joins": 1
+   },
+   "ecommerce": {
+    "schema: column": 17,
+    "correct": 13,
+    "schema: table": 5,
+    "filter / value / other": 2,
+    "joins": 4,
+    "aggregation / grouping": 7,
+    "dialect function": 2
+   },
+   "banking": {
+    "correct": 13,
+    "filter / value / other": 5,
+    "schema: column": 14,
+    "dialect function": 6,
+    "joins": 4,
+    "schema: table": 3,
+    "aggregation / grouping": 5
+   },
+   "manufacturing": {
+    "schema: column": 17,
+    "correct": 12,
+    "schema: table": 5,
+    "filter / value / other": 3,
+    "dialect function": 2,
+    "aggregation / grouping": 8,
+    "joins": 3
+   }
+  }
+ },
+ "sft_sqlite_spider_mysql": {
+  "model": "SFT SQLite-only",
+  "source": "spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 644,
+   "filter / value / other": 45,
+   "schema: column": 90,
+   "aggregation / grouping": 111,
+   "schema: table": 73,
+   "joins": 13,
+   "syntax / other": 5
+  }
+ },
+ "sft_sqlite_spider_postgres": {
+  "model": "SFT SQLite-only",
+  "source": "spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 661,
+   "filter / value / other": 43,
+   "schema: column": 90,
+   "aggregation / grouping": 111,
+   "joins": 13,
+   "schema: table": 57,
+   "dialect function": 2,
+   "syntax / other": 2
+  }
+ },
+ "sft_sqlite_spider_sqlite": {
+  "model": "SFT SQLite-only",
+  "source": "spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 771,
+   "filter / value / other": 28,
+   "aggregation / grouping": 29,
+   "joins": 16,
+   "schema: column": 107,
+   "schema: table": 82,
+   "syntax / other": 1
+  }
+ },
+ "sft_multi_bird_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "correct": 565,
+   "schema: column": 318,
+   "dialect function": 22,
+   "joins": 19,
+   "schema: table": 265,
+   "filter / value / other": 124,
+   "aggregation / grouping": 112,
+   "syntax / other": 31
+  }
+ },
+ "sft_multi_bird_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "schema: table": 222,
+   "schema: column": 288,
+   "correct": 550,
+   "dialect function": 80,
+   "joins": 15,
+   "filter / value / other": 114,
+   "aggregation / grouping": 108,
+   "syntax / other": 46
+  }
+ },
+ "sft_multi_bird_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "aggregation / grouping": 101,
+   "schema: table": 268,
+   "schema: column": 315,
+   "correct": 601,
+   "dialect function": 35,
+   "filter / value / other": 150,
+   "syntax / other": 25,
+   "joins": 36,
+   "gold error": 3
+  }
+ },
+ "sft_multi_ent_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "ent",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 56,
+   "schema: column": 57,
+   "filter / value / other": 23,
+   "aggregation / grouping": 33,
+   "schema: table": 51,
+   "joins": 15,
+   "dialect function": 12
+  },
+  "by_db": {
+   "university": {
+    "correct": 13,
+    "schema: column": 15,
+    "filter / value / other": 6,
+    "aggregation / grouping": 6,
+    "schema: table": 7,
+    "joins": 2
+   },
+   "hospital": {
+    "correct": 10,
+    "filter / value / other": 5,
+    "schema: table": 17,
+    "dialect function": 2,
+    "joins": 3,
+    "schema: column": 5,
+    "aggregation / grouping": 7
+   },
+   "ecommerce": {
+    "schema: column": 11,
+    "correct": 14,
+    "schema: table": 13,
+    "joins": 2,
+    "filter / value / other": 2,
+    "aggregation / grouping": 7,
+    "dialect function": 1
+   },
+   "banking": {
+    "correct": 9,
+    "filter / value / other": 7,
+    "schema: column": 11,
+    "aggregation / grouping": 6,
+    "dialect function": 7,
+    "joins": 5,
+    "schema: table": 5
+   },
+   "manufacturing": {
+    "filter / value / other": 3,
+    "correct": 10,
+    "schema: table": 9,
+    "schema: column": 15,
+    "dialect function": 2,
+    "aggregation / grouping": 7,
+    "joins": 3
+   }
+  }
+ },
+ "sft_multi_ent_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "ent",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 55,
+   "schema: column": 60,
+   "filter / value / other": 22,
+   "aggregation / grouping": 29,
+   "schema: table": 43,
+   "dialect function": 16,
+   "joins": 12,
+   "syntax / other": 3
+  },
+  "by_db": {
+   "university": {
+    "correct": 10,
+    "schema: column": 18,
+    "filter / value / other": 5,
+    "aggregation / grouping": 6,
+    "schema: table": 5,
+    "dialect function": 3,
+    "joins": 1
+   },
+   "hospital": {
+    "correct": 11,
+    "filter / value / other": 5,
+    "schema: table": 12,
+    "schema: column": 7,
+    "dialect function": 4,
+    "aggregation / grouping": 6,
+    "joins": 1,
+    "syntax / other": 1
+   },
+   "ecommerce": {
+    "schema: column": 12,
+    "correct": 12,
+    "schema: table": 10,
+    "joins": 3,
+    "filter / value / other": 3,
+    "aggregation / grouping": 6,
+    "dialect function": 1
+   },
+   "banking": {
+    "correct": 12,
+    "filter / value / other": 7,
+    "schema: column": 12,
+    "dialect function": 5,
+    "schema: table": 5,
+    "joins": 3,
+    "aggregation / grouping": 5
+   },
+   "manufacturing": {
+    "dialect function": 3,
+    "correct": 10,
+    "schema: table": 11,
+    "schema: column": 11,
+    "aggregation / grouping": 6,
+    "filter / value / other": 2,
+    "syntax / other": 2,
+    "joins": 4
+   }
+  }
+ },
+ "sft_multi_ent_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "ent",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 69,
+   "schema: column": 66,
+   "filter / value / other": 20,
+   "aggregation / grouping": 31,
+   "schema: table": 41,
+   "joins": 11,
+   "dialect function": 9,
+   "syntax / other": 3
+  },
+  "by_db": {
+   "university": {
+    "correct": 14,
+    "schema: column": 12,
+    "filter / value / other": 4,
+    "aggregation / grouping": 8,
+    "schema: table": 9,
+    "joins": 2,
+    "dialect function": 1
+   },
+   "hospital": {
+    "correct": 10,
+    "filter / value / other": 6,
+    "schema: column": 11,
+    "schema: table": 14,
+    "dialect function": 2,
+    "aggregation / grouping": 5,
+    "joins": 1,
+    "syntax / other": 1
+   },
+   "ecommerce": {
+    "schema: column": 14,
+    "correct": 17,
+    "joins": 4,
+    "schema: table": 6,
+    "filter / value / other": 2,
+    "aggregation / grouping": 6,
+    "dialect function": 1
+   },
+   "banking": {
+    "correct": 14,
+    "filter / value / other": 5,
+    "schema: column": 12,
+    "dialect function": 5,
+    "schema: table": 6,
+    "joins": 3,
+    "aggregation / grouping": 5
+   },
+   "manufacturing": {
+    "correct": 14,
+    "schema: table": 6,
+    "schema: column": 17,
+    "filter / value / other": 3,
+    "syntax / other": 2,
+    "aggregation / grouping": 7,
+    "joins": 1
+   }
+  }
+ },
+ "sft_multi_nohints_bird_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "schema: table": 276,
+   "schema: column": 373,
+   "dialect function": 21,
+   "correct": 516,
+   "joins": 25,
+   "filter / value / other": 121,
+   "aggregation / grouping": 98,
+   "syntax / other": 26
+  }
+ },
+ "sft_multi_nohints_bird_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "correct": 493,
+   "schema: table": 256,
+   "schema: column": 381,
+   "dialect function": 53,
+   "aggregation / grouping": 77,
+   "joins": 19,
+   "filter / value / other": 105,
+   "syntax / other": 39
+  }
+ },
+ "sft_multi_nohints_bird_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "correct": 571,
+   "syntax / other": 13,
+   "schema: column": 346,
+   "schema: table": 316,
+   "dialect function": 35,
+   "aggregation / grouping": 92,
+   "joins": 34,
+   "filter / value / other": 124,
+   "gold error": 3
+  }
+ },
+ "sft_multi_nohints_ent_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_ent",
+  "dialect": "mysql",
+  "n": 392,
+  "counts": {
+   "correct": 65,
+   "filter / value / other": 50,
+   "schema: column": 78,
+   "schema: table": 79,
+   "aggregation / grouping": 72,
+   "joins": 25,
+   "syntax / other": 7,
+   "dialect function": 16
+  }
+ },
+ "sft_multi_nohints_ent_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_ent",
+  "dialect": "postgres",
+  "n": 380,
+  "counts": {
+   "correct": 58,
+   "filter / value / other": 42,
+   "schema: column": 112,
+   "schema: table": 67,
+   "aggregation / grouping": 52,
+   "dialect function": 28,
+   "joins": 17,
+   "syntax / other": 4
+  }
+ },
+ "sft_multi_nohints_ent_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_ent",
+  "dialect": "sqlite",
+  "n": 400,
+  "counts": {
+   "correct": 65,
+   "filter / value / other": 43,
+   "schema: column": 124,
+   "schema: table": 67,
+   "aggregation / grouping": 57,
+   "joins": 23,
+   "dialect function": 21
+  }
+ },
+ "sft_multi_nohints_spider_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 713,
+   "filter / value / other": 58,
+   "schema: table": 79,
+   "aggregation / grouping": 55,
+   "schema: column": 59,
+   "syntax / other": 3,
+   "joins": 14
+  }
+ },
+ "sft_multi_nohints_spider_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 696,
+   "filter / value / other": 53,
+   "schema: column": 81,
+   "aggregation / grouping": 60,
+   "joins": 17,
+   "schema: table": 65,
+   "dialect function": 6,
+   "syntax / other": 1
+  }
+ },
+ "sft_multi_nohints_spider_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "nohints_spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 742,
+   "filter / value / other": 46,
+   "aggregation / grouping": 41,
+   "schema: column": 114,
+   "schema: table": 69,
+   "joins": 22
+  }
+ },
+ "sft_multi_notag_bird_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "notag_bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "correct": 546,
+   "schema: column": 360,
+   "dialect function": 21,
+   "joins": 21,
+   "schema: table": 253,
+   "filter / value / other": 128,
+   "aggregation / grouping": 104,
+   "syntax / other": 23
+  }
+ },
+ "sft_multi_notag_bird_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "notag_bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "correct": 526,
+   "schema: table": 242,
+   "schema: column": 317,
+   "dialect function": 74,
+   "joins": 19,
+   "filter / value / other": 118,
+   "aggregation / grouping": 90,
+   "syntax / other": 37
+  }
+ },
+ "sft_multi_notag_bird_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "notag_bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "aggregation / grouping": 106,
+   "dialect function": 34,
+   "schema: column": 337,
+   "correct": 577,
+   "joins": 32,
+   "syntax / other": 25,
+   "schema: table": 264,
+   "filter / value / other": 156,
+   "gold error": 3
+  }
+ },
+ "sft_multi_notag_ent_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "notag_ent",
+  "dialect": "mysql",
+  "n": 392,
+  "counts": {
+   "correct": 104,
+   "filter / value / other": 40,
+   "schema: column": 94,
+   "schema: table": 48,
+   "aggregation / grouping": 68,
+   "joins": 21,
+   "dialect function": 15,
+   "syntax / other": 2
+  }
+ },
+ "sft_multi_notag_ent_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "notag_ent",
+  "dialect": "postgres",
+  "n": 380,
+  "counts": {
+   "correct": 87,
+   "filter / value / other": 40,
+   "schema: column": 85,
+   "aggregation / grouping": 60,
+   "schema: table": 62,
+   "joins": 19,
+   "syntax / other": 6,
+   "dialect function": 21
+  }
+ },
+ "sft_multi_notag_ent_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "notag_ent",
+  "dialect": "sqlite",
+  "n": 400,
+  "counts": {
+   "correct": 98,
+   "schema: column": 119,
+   "filter / value / other": 36,
+   "aggregation / grouping": 56,
+   "schema: table": 52,
+   "joins": 20,
+   "dialect function": 18,
+   "syntax / other": 1
+  }
+ },
+ "sft_multi_notag_spider_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "notag_spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 747,
+   "filter / value / other": 55,
+   "schema: table": 69,
+   "aggregation / grouping": 54,
+   "schema: column": 37,
+   "syntax / other": 1,
+   "joins": 18
+  }
+ },
+ "sft_multi_notag_spider_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "notag_spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 752,
+   "filter / value / other": 55,
+   "aggregation / grouping": 48,
+   "schema: table": 61,
+   "schema: column": 39,
+   "syntax / other": 2,
+   "dialect function": 4,
+   "joins": 18
+  }
+ },
+ "sft_multi_notag_spider_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "notag_spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 774,
+   "filter / value / other": 47,
+   "aggregation / grouping": 38,
+   "schema: table": 60,
+   "joins": 16,
+   "schema: column": 98,
+   "syntax / other": 1
+  }
+ },
+ "sft_multi_spider_mysql": {
+  "model": "SFT multi-dialect",
+  "source": "spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 746,
+   "filter / value / other": 47,
+   "aggregation / grouping": 60,
+   "schema: column": 56,
+   "schema: table": 57,
+   "syntax / other": 1,
+   "joins": 14
+  }
+ },
+ "sft_multi_spider_postgres": {
+  "model": "SFT multi-dialect",
+  "source": "spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 741,
+   "filter / value / other": 45,
+   "schema: column": 61,
+   "aggregation / grouping": 60,
+   "schema: table": 55,
+   "dialect function": 5,
+   "syntax / other": 2,
+   "joins": 10
+  }
+ },
+ "sft_multi_spider_sqlite": {
+  "model": "SFT multi-dialect",
+  "source": "spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 794,
+   "filter / value / other": 45,
+   "aggregation / grouping": 35,
+   "schema: column": 78,
+   "schema: table": 63,
+   "syntax / other": 2,
+   "joins": 17
+  }
+ },
+ "e6a_k30_ent_test_mysql": {
+  "model": "+ adapt 30 q/db",
+  "source": "",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 108,
+   "filter / value / other": 23,
+   "schema: table": 35,
+   "joins": 15,
+   "schema: column": 47,
+   "aggregation / grouping": 12,
+   "syntax / other": 6,
+   "dialect function": 1
+  }
+ },
+ "e6a_k30_ent_test_postgres": {
+  "model": "+ adapt 30 q/db",
+  "source": "",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 109,
+   "filter / value / other": 17,
+   "schema: table": 34,
+   "aggregation / grouping": 11,
+   "schema: column": 43,
+   "syntax / other": 8,
+   "joins": 12,
+   "dialect function": 6
+  }
+ },
+ "e6a_k30_ent_test_sqlite": {
+  "model": "+ adapt 30 q/db",
+  "source": "",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 110,
+   "schema: column": 51,
+   "filter / value / other": 22,
+   "schema: table": 32,
+   "aggregation / grouping": 18,
+   "joins": 12,
+   "dialect function": 3,
+   "syntax / other": 2
+  }
+ },
+ "qc7b_zs_bird_mysql": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "bird",
+  "dialect": "mysql",
+  "n": 1456,
+  "counts": {
+   "correct": 635,
+   "schema: column": 258,
+   "filter / value / other": 139,
+   "syntax / other": 38,
+   "schema: table": 207,
+   "dialect function": 29,
+   "joins": 36,
+   "aggregation / grouping": 114
+  }
+ },
+ "qc7b_zs_bird_postgres": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "bird",
+  "dialect": "postgres",
+  "n": 1423,
+  "counts": {
+   "correct": 589,
+   "schema: table": 193,
+   "syntax / other": 43,
+   "schema: column": 276,
+   "filter / value / other": 145,
+   "dialect function": 50,
+   "aggregation / grouping": 90,
+   "joins": 37
+  }
+ },
+ "qc7b_zs_bird_sqlite": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "bird",
+  "dialect": "sqlite",
+  "n": 1534,
+  "counts": {
+   "correct": 739,
+   "schema: column": 238,
+   "dialect function": 27,
+   "aggregation / grouping": 103,
+   "joins": 47,
+   "schema: table": 200,
+   "syntax / other": 3,
+   "filter / value / other": 174,
+   "gold error": 3
+  }
+ },
+ "qc7b_zs_ent_mysql": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "ent",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 97,
+   "schema: column": 49,
+   "schema: table": 22,
+   "filter / value / other": 17,
+   "aggregation / grouping": 41,
+   "joins": 10,
+   "dialect function": 9,
+   "syntax / other": 2
+  },
+  "by_db": {
+   "university": {
+    "correct": 20,
+    "schema: column": 11,
+    "schema: table": 3,
+    "filter / value / other": 3,
+    "aggregation / grouping": 9,
+    "joins": 1,
+    "dialect function": 2
+   },
+   "hospital": {
+    "correct": 21,
+    "filter / value / other": 5,
+    "schema: table": 8,
+    "joins": 4,
+    "schema: column": 4,
+    "dialect function": 2,
+    "aggregation / grouping": 5
+   },
+   "ecommerce": {
+    "schema: column": 13,
+    "correct": 18,
+    "schema: table": 6,
+    "joins": 2,
+    "filter / value / other": 3,
+    "aggregation / grouping": 8
+   },
+   "banking": {
+    "correct": 20,
+    "filter / value / other": 4,
+    "aggregation / grouping": 10,
+    "dialect function": 4,
+    "joins": 2,
+    "schema: column": 6,
+    "schema: table": 3,
+    "syntax / other": 1
+   },
+   "manufacturing": {
+    "correct": 18,
+    "schema: table": 2,
+    "schema: column": 15,
+    "filter / value / other": 2,
+    "dialect function": 1,
+    "joins": 1,
+    "aggregation / grouping": 9,
+    "syntax / other": 1
+   }
+  }
+ },
+ "qc7b_zs_ent_postgres": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "ent",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 91,
+   "schema: column": 50,
+   "schema: table": 20,
+   "filter / value / other": 16,
+   "aggregation / grouping": 32,
+   "syntax / other": 6,
+   "dialect function": 16,
+   "joins": 9
+  },
+  "by_db": {
+   "university": {
+    "correct": 18,
+    "schema: column": 12,
+    "schema: table": 3,
+    "filter / value / other": 2,
+    "aggregation / grouping": 7,
+    "syntax / other": 1,
+    "dialect function": 5
+   },
+   "hospital": {
+    "correct": 19,
+    "filter / value / other": 6,
+    "schema: table": 8,
+    "joins": 2,
+    "dialect function": 3,
+    "schema: column": 4,
+    "aggregation / grouping": 4,
+    "syntax / other": 1
+   },
+   "ecommerce": {
+    "schema: column": 13,
+    "correct": 16,
+    "schema: table": 4,
+    "joins": 4,
+    "filter / value / other": 2,
+    "aggregation / grouping": 7,
+    "dialect function": 1
+   },
+   "banking": {
+    "correct": 19,
+    "filter / value / other": 4,
+    "schema: column": 8,
+    "dialect function": 4,
+    "joins": 3,
+    "schema: table": 2,
+    "aggregation / grouping": 7,
+    "syntax / other": 2
+   },
+   "manufacturing": {
+    "correct": 19,
+    "schema: table": 3,
+    "schema: column": 13,
+    "dialect function": 3,
+    "filter / value / other": 2,
+    "aggregation / grouping": 7,
+    "syntax / other": 2
+   }
+  }
+ },
+ "qc7b_zs_ent_sqlite": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "ent",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 102,
+   "schema: column": 47,
+   "schema: table": 26,
+   "filter / value / other": 28,
+   "joins": 11,
+   "aggregation / grouping": 22,
+   "dialect function": 12,
+   "syntax / other": 2
+  },
+  "by_db": {
+   "university": {
+    "correct": 21,
+    "schema: column": 11,
+    "schema: table": 6,
+    "filter / value / other": 4,
+    "joins": 3,
+    "aggregation / grouping": 3,
+    "dialect function": 2
+   },
+   "hospital": {
+    "correct": 21,
+    "filter / value / other": 6,
+    "schema: table": 10,
+    "joins": 1,
+    "schema: column": 6,
+    "dialect function": 2,
+    "syntax / other": 1,
+    "aggregation / grouping": 3
+   },
+   "ecommerce": {
+    "schema: column": 11,
+    "correct": 23,
+    "filter / value / other": 6,
+    "joins": 2,
+    "schema: table": 4,
+    "aggregation / grouping": 4
+   },
+   "banking": {
+    "correct": 16,
+    "filter / value / other": 6,
+    "schema: column": 12,
+    "schema: table": 2,
+    "dialect function": 4,
+    "joins": 3,
+    "aggregation / grouping": 6,
+    "syntax / other": 1
+   },
+   "manufacturing": {
+    "correct": 21,
+    "schema: table": 4,
+    "schema: column": 7,
+    "filter / value / other": 6,
+    "dialect function": 4,
+    "joins": 2,
+    "aggregation / grouping": 6
+   }
+  }
+ },
+ "qc7b_zs_spider_mysql": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "spider",
+  "dialect": "mysql",
+  "n": 981,
+  "counts": {
+   "correct": 715,
+   "aggregation / grouping": 96,
+   "syntax / other": 7,
+   "filter / value / other": 57,
+   "joins": 21,
+   "schema: column": 40,
+   "schema: table": 42,
+   "dialect function": 3
+  }
+ },
+ "qc7b_zs_spider_postgres": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "spider",
+  "dialect": "postgres",
+  "n": 979,
+  "counts": {
+   "correct": 749,
+   "aggregation / grouping": 50,
+   "syntax / other": 3,
+   "filter / value / other": 61,
+   "joins": 29,
+   "schema: column": 36,
+   "schema: table": 45,
+   "dialect function": 6
+  }
+ },
+ "qc7b_zs_spider_sqlite": {
+  "model": "Qwen2.5-Coder-7B zero-shot",
+  "source": "spider",
+  "dialect": "sqlite",
+  "n": 1034,
+  "counts": {
+   "correct": 824,
+   "aggregation / grouping": 32,
+   "filter / value / other": 48,
+   "joins": 24,
+   "schema: table": 51,
+   "schema: column": 55
+  }
+ },
+ "qc7b_fs_ent_test_mysql": {
+  "model": "Qwen2.5-Coder-7B 3-shot",
+  "source": "",
+  "dialect": "mysql",
+  "n": 247,
+  "counts": {
+   "correct": 104,
+   "schema: column": 52,
+   "schema: table": 21,
+   "filter / value / other": 15,
+   "dialect function": 6,
+   "aggregation / grouping": 33,
+   "joins": 12,
+   "syntax / other": 4
+  }
+ },
+ "qc7b_fs_ent_test_postgres": {
+  "model": "Qwen2.5-Coder-7B 3-shot",
+  "source": "",
+  "dialect": "postgres",
+  "n": 240,
+  "counts": {
+   "correct": 86,
+   "schema: column": 49,
+   "schema: table": 26,
+   "dialect function": 18,
+   "aggregation / grouping": 26,
+   "filter / value / other": 21,
+   "joins": 9,
+   "syntax / other": 5
+  }
+ },
+ "qc7b_fs_ent_test_sqlite": {
+  "model": "Qwen2.5-Coder-7B 3-shot",
+  "source": "",
+  "dialect": "sqlite",
+  "n": 250,
+  "counts": {
+   "correct": 104,
+   "schema: column": 51,
+   "schema: table": 29,
+   "filter / value / other": 22,
+   "aggregation / grouping": 22,
+   "joins": 14,
+   "dialect function": 6,
+   "syntax / other": 2
+  }
+ }
+}
