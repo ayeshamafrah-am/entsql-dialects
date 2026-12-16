@@ -17,34 +17,34 @@ OUT = "/home/claude/p2rev/figs/"
 def box(ax, x, y, w, h, color, title, lines, title_color=None):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.03",
                                 fc="white", ec=color, lw=1.6))
-    ax.text(x + 0.03, y + h - 0.06, title, color=title_color or color, fontsize=7.8, fontweight="bold", va="top")
+    ax.text(x + 0.03, y + h - 0.06, title, color=title_color or color, fontsize=7.2, fontweight="bold", va="top")
     for i, ln in enumerate(lines):
-        ax.text(x + w / 2, y + h - 0.17 - i * 0.085, ln, ha="center", va="top", fontsize=6.6, color="#222")
+        ax.text(x + w / 2, y + h - 0.17 - i * 0.085, ln, ha="center", va="top", fontsize=6.2, color="#222")
 
-fig, ax = plt.subplots(figsize=(7.4, 2.7))
-ax.set_xlim(0, 4.25); ax.set_ylim(0, 1.3); ax.axis("off")
-box(ax, 0.05, 0.72, 0.92, 0.5, BLUE, "A  Benchmarks (SQLite)",
-    ["Spider 7,000 / 1,034", "BIRD 4,000 / 1,534", "160 + 67 databases"])
-box(ax, 0.05, 0.08, 0.92, 0.5, ORANGE, "B  EntSQL generator",
+fig, ax = plt.subplots(figsize=(7.6, 2.9))
+ax.set_xlim(0, 4.55); ax.set_ylim(0, 1.3); ax.axis("off")
+box(ax, 0.05, 0.72, 1.00, 0.5, BLUE, "A  Benchmarks",
+    ["Spider 7,000 / 1,034 (SQLite)", "BIRD 4,000 / 1,534 (SQLite)", "160 + 67 databases"])
+box(ax, 0.05, 0.08, 1.00, 0.5, ORANGE, "B  EntSQL generator",
     ["5 business domains", "79 tables · 810k rows", "400 reviewed questions"])
-box(ax, 1.17, 0.30, 1.02, 0.68, AQUA, "C  Port & verify",
+box(ax, 1.25, 0.30, 1.10, 0.68, AQUA, "C  Port & verify",
     ["data-driven typing", "sqlglot transpile + rewrites", "execute on 3 engines,", "keep gold if results match"])
 for y, col, name in [(0.95, GRAY, "SQLite"), (0.56, VIOLET, "MySQL 8.4"), (0.17, YELLOW, "PostgreSQL 18")]:
-    box(ax, 2.40, y, 0.70, 0.3, col, name, ["36 databases"])
-box(ax, 3.30, 0.72, 0.90, 0.5, RED, "D  Train / adapt",
+    box(ax, 2.55, y, 0.74, 0.3, col, name, ["36 databases"])
+box(ax, 3.50, 0.72, 1.00, 0.5, RED, "D  Train / adapt",
     ["1.5B + LoRA", "multi-dialect SFT", "30 q/db adapt, LODO"])
-box(ax, 3.30, 0.04, 0.90, 0.56, "#333333", "E  Evaluate",
+box(ax, 3.50, 0.04, 1.00, 0.56, "#333333", "E  Evaluate",
     ["execution accuracy on", "3 dev sets × 3 engines", "= 9 evaluation sets"])
 
 def arrow(a, b, color="#444"):
     ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=9, color=color, lw=1.0))
-arrow((0.98, 0.95), (1.17, 0.70)); arrow((0.98, 0.33), (1.17, 0.58))
+arrow((1.06, 0.95), (1.25, 0.70)); arrow((1.06, 0.33), (1.25, 0.58))
 for y in (1.10, 0.71, 0.32):
-    arrow((2.20, 0.64), (2.40, y))
-arrow((3.11, 1.10), (3.30, 1.00)); arrow((3.11, 0.71), (3.30, 0.92)); arrow((3.11, 0.32), (3.30, 0.84))
-arrow((3.75, 0.72), (3.75, 0.60))
+    arrow((2.36, 0.64), (2.55, y))
+arrow((3.30, 1.10), (3.50, 1.00)); arrow((3.30, 0.71), (3.50, 0.92)); arrow((3.30, 0.32), (3.50, 0.84))
+arrow((4.00, 0.72), (4.00, 0.60))
 for y in (1.10, 0.71, 0.32):
-    arrow((3.11, y), (3.30, 0.30))
+    arrow((3.30, y), (3.50, 0.30))
 fig.savefig(OUT + "fig1_framework.pdf", bbox_inches="tight"); fig.savefig(OUT + "fig1_framework.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
