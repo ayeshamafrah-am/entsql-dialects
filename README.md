@@ -2,7 +2,7 @@
 
 Code, data and logs for the paper *From Benchmarks to Real Databases: Cross-Dialect and Cross-Domain Generalization of a Small Text-to-SQL Model*.
 
-Everything was run on a single laptop (NVIDIA RTX 5070 Ti, 12 GB) with Qwen2.5-Coder-1.5B-Instruct. LoRA adapters (ten, ~74 MB each): https://huggingface.co/ayeshmaffi/entsql-adapters
+Everything was run on a single laptop (NVIDIA RTX 5070 Ti, 12 GB) with Qwen2.5-Coder-1.5B-Instruct. LoRA adapters (thirteen, ~74 MB each): https://huggingface.co/ayeshmaffi/entsql-adapters
 
 ## What is here
 
@@ -18,7 +18,14 @@ Everything was run on a single laptop (NVIDIA RTX 5070 Ti, 12 GB) with Qwen2.5-C
 | `score_ent_split.py`, `analyze_errors.py`, `strip_hints.py` | re-scoring on the test split, failure classification, the no-hints ablation |
 | `run_*.sh` | the exact chains that produced every number in the paper |
 | `results/` | experiment log (date, config, wall-clock, VRAM for every run), evaluation summaries, error analysis |
-| `content_hash.py` | content fingerprint of a SQLite database (EntSQL hashes are in the paper, Table 2) |
+| `content_hash.py` | content fingerprint of a SQLite database (EntSQL hashes are in the paper, Table II) |
+| `infer_fewshot_p2.py`, `run_rev_p2.sh` | revision experiments: Qwen2.5-Coder-7B-Instruct (4-bit) zero-shot on the 9 sets and 3-shot on EntSQL test, k = 20 adaptation, k = 30 with seeds 2 and 3 |
+| `rev_analysis_p2.py` | structural error categories (wrong table / column, joins, aggregation, dialect function, filter, syntax) via sqlglot, and paired bootstrap 95% confidence intervals (1,000 resamples) |
+| `make_agreement_sheet_p2.py`, `results/revision/entsql_recheck_completed.xlsx` | the 80-question stratified sheet used for the independent gold re-check (74/80 agreed) |
+| `patch_entsql_questions.py` | the six gold corrections that followed the re-check (B013, H042, H060, M067, B063, E052); already applied to `entsql_questions.jsonl` |
+| `splits/ent_adapt_k20_*.jsonl` | the 20-question adaptation subsets (first 20 of the k = 30 adaptation ids, per engine) |
+| `results/revision/` | 7B, k = 20 and seed results, bootstrap CIs (`rev_boot.json`), error categories (`rev_errors.json`), log of the revision runs |
+| `make_fig1_fig2.py` | regenerates the framework and portability figures |
 
 ## Reproduce
 
@@ -60,6 +67,12 @@ Spider and BIRD are not redistributed. EntSQL regenerates from `gen_enterprise.p
 | SFT multi-dialect | 76.8 / 76.0 / 75.7 | 39.2 / 38.8 / 38.7 | 27.0 / 24.0 / 23.7 |
 | + 30 in-domain q/db (EntSQL test, 250 q) | — | — | 44.0 / 43.7 / 45.4 |
 
+## Revision (IJCDS, December 2026)
+
+The revision added a 7B reference model (zero-shot and 3-shot), a k = 20 adaptation point, two extra seeds for k = 30, bootstrap confidence intervals, structural error categories and an independent re-check of 80 gold queries. Reproduce with `./run_rev_p2.sh` followed by `python rev_analysis_p2.py`. Adapters `p2_adapt_k20`, `p2_adapt_k30_s2` and `p2_adapt_k30_s3` are on Hugging Face next to the original ten.
+
 ## License
 
-Code and EntSQL: MIT. Spider and BIRD retain their original licenses.
+Code (all `.py` and `.sh` files): MIT, see `LICENSE`.
+EntSQL data (`schemas/`, `entsql_questions.jsonl`, `splits/`, and the databases produced by `gen_enterprise.py`): CC BY 4.0, see `LICENSE-DATA`; please cite the paper when you use it.
+Spider and BIRD are not redistributed here and retain their original licenses.

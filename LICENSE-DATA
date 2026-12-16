@@ -1,0 +1,19 @@
+EntSQL benchmark data
+Copyright (c) 2026 Ayesha Mafrah A M and Suresha Mallappa, University of Mysore
+
+The EntSQL schemas (schemas/), the 400 natural-language questions with gold SQL
+(entsql_questions.jsonl), the adaptation/test splits (splits/) and the database
+contents produced by gen_enterprise.py are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided that you give appropriate credit by citing:
+
+  A. Mafrah A M and S. Mallappa, "From Benchmarks to Real Databases:
+  Cross-Dialect and Cross-Domain Generalization of a Small Text-to-SQL Model,"
+  International Journal of Computing and Digital Systems, 2026.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Spider and BIRD are not redistributed in this repository and remain under
+their original licenses.
